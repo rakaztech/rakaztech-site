@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ركاز تك | Rakaz Tech — مواقع، متاجر، أنظمة وتطبيقات في الكويت</title>
-<meta name="description" content="ركاز تك شركة تقنية كويتية: نبني مواقع إلكترونية، متاجر، أنظمة محاسبة وحجوزات، تطبيقات جوال، وأتمتة بالذكاء الاصطناعي.">
+<meta name="description" content="ركاز تك شركة تقنية كويتية: نبني مواقع إلكترونية، متاجر، أنظمة مبيعات ومحاسبة وحجوزات، تطبيقات جوال، ونشغّل السوشال ميديا. استشارتك الأولى مجانية.">
 <meta property="og:title" content="ركاز تك | Rakaz Tech">
-<meta property="og:description" content="نبني أساس شغلك الرقمي — مواقع، متاجر، أنظمة، تطبيقات وأتمتة بالذكاء الاصطناعي.">
+<meta property="og:description" content="نبني أساس شغلك الرقمي — مواقع، متاجر، أنظمة وتطبيقات في الكويت.">
 <meta property="og:image" content="https://rakaztech.com/assets/og.jpg">
 <meta property="og:url" content="https://rakaztech.com/">
 <meta property="og:type" content="website">
@@ -28,421 +28,298 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbfbfd; --bg2:#f5f5f7; --ink:#1d1d1f; --ink2:#6e6e73; --line:#d2d2d7;
-  --blue:#2D7CFF; --blue2:#0a5cff; --navy:#0B1A3A; --black:#000;
-  --ar:"IBM Plex Sans Arabic",-apple-system,"SF Pro Text",system-ui,sans-serif;
-  --en:"Inter",-apple-system,"SF Pro Display",system-ui,sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  --bg:#fbfbfd; --bg2:#f3f5fa; --ink:#0B1A3A; --ink2:#5b6478; --line:#e3e7f0;
+  --blue:#2D7CFF; --blue2:#1f6bf0; --sky:#5CC8FF; --navy:#0B1A3A; --deep:#060D1F;
+  --ar:"Readex Pro","IBM Plex Sans Arabic",-apple-system,system-ui,sans-serif;
+  --en:"Sora","Inter",-apple-system,system-ui,sans-serif;
+  --r:24px; --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ar);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .en{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
+section{padding:110px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 54px}
+.k{font-size:15px;font-weight:600;color:var(--blue)}
+.head h2{font-size:clamp(32px,5vw,52px);line-height:1.15;margin:8px 0 0;font-weight:700;letter-spacing:-.01em}
+.head p{font-size:18px;color:var(--ink2);margin:14px auto 0;max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--blue2);color:#fff;padding:0 26px;border-radius:999px;font-weight:500;font-size:17px;transition:transform .15s var(--ease),background .15s}
+.btn:hover{background:var(--blue)}.btn:active{transform:scale(.97)}
+.link{color:var(--blue2);font-size:17px;display:inline-flex;align-items:center;min-height:44px}
+.link:hover{text-decoration:underline}
 
-/* nav — Apple-style glass */
-nav{position:sticky;top:0;z-index:50;height:62px;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
-nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
-nav .logo{display:flex;align-items:center;gap:10px;direction:ltr}nav .logo svg{height:26px!important;width:auto}nav .logo .tech{font:600 12px var(--en);letter-spacing:.35em;color:var(--blue);padding-top:4px}
-nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:13.5px;color:#424245}
-nav ul a:hover{color:var(--ink)}
-.pill{background:var(--blue);color:#fff;font-size:13px;font-weight:500;padding:6px 14px;border-radius:999px}
-@media(max-width:760px){nav ul{display:none}}
+/* nav */
+nav{position:sticky;top:0;z-index:50;height:64px;background:rgba(251,251,253,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(11,26,58,.06)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav .logo{display:flex;align-items:center;gap:10px;direction:ltr;min-height:44px}
+nav .logo svg{height:24px;width:auto}
+nav .logo .tech{font:600 11px var(--en);letter-spacing:.35em;color:var(--blue);padding-top:4px}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;font-size:15px;color:#3b4560}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px}
+nav ul a:hover{color:var(--ink);background:rgba(11,26,58,.05)}
+.pill{display:inline-flex;align-items:center;min-height:40px;background:var(--blue2);color:#fff;font-size:14px;font-weight:500;padding:0 16px;border-radius:999px}
+@media(max-width:820px){nav ul{display:none}}
 
 /* hero */
-.hero{text-align:center;padding:110px 0 0;overflow:hidden}
-.eyebrow{font-size:19px;font-weight:600;color:var(--blue)}
-.hero h1{font-size:clamp(46px,8.4vw,96px);line-height:1.06;font-weight:700;letter-spacing:-.02em;margin:10px auto 0;max-width:13ch}
-.hero p{font-size:clamp(19px,2.4vw,26px);color:var(--ink2);max-width:34ch;margin:22px auto 0;line-height:1.45;font-weight:400}
-.links{display:flex;gap:30px;justify-content:center;margin-top:30px;font-size:19px;flex-wrap:wrap}
-.links a{color:var(--blue2)}
-.links a:hover{text-decoration:underline}
-.links .btn{background:var(--blue2);color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none!important}
-.stage{position:relative;height:clamp(300px,52vw,560px);margin:70px auto 0;max-width:1000px;perspective:1600px}
-.laptop{position:absolute;left:50%;top:0;width:82%;transform:translateX(-50%) rotateX(var(--tilt,14deg));transform-origin:50% 100%;transition:transform .1s linear}
-.laptop .screen{border-radius:18px 18px 0 0;background:#111;padding:12px 12px 0;box-shadow:0 40px 80px rgba(0,0,0,.18)}
+.hero{text-align:center;padding:96px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(42px,8vw,88px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:10px auto 0;max-width:13ch}
+.hero .sub{font-size:clamp(18px,2.3vw,23px);color:var(--ink2);max-width:36ch;margin:20px auto 0;line-height:1.55}
+.hero .ctas{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:30px;flex-wrap:wrap}
+.proof{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.proof li{font-size:14px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.stage{position:relative;height:clamp(260px,50vw,540px);margin:64px auto 0;max-width:1000px;perspective:1600px}
+.laptop{position:absolute;left:50%;top:0;width:80%;transform:translateX(-50%) rotateX(var(--tilt,12deg));transform-origin:50% 100%}
+.laptop .screen{border-radius:18px 18px 0 0;background:#111;padding:12px 12px 0;box-shadow:0 40px 80px rgba(11,26,58,.18)}
 .laptop .screen img{border-radius:8px 8px 0 0;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .laptop .base{height:16px;background:linear-gradient(#e3e3e6,#c7c7cc);border-radius:0 0 18px 18px;margin:0 -5%}
-.phone{position:absolute;width:21%;bottom:-6%;border-radius:34px;background:#000;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.28);transition:transform .1s linear}
-.phone img{border-radius:27px;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
-.phone.l{left:2%;transform:translateY(var(--py,40px)) rotate(-4deg)}
-.phone.r{right:2%;transform:translateY(var(--py,40px)) rotate(4deg)}
+.phone{position:absolute;width:20%;bottom:-6%;border-radius:34px;background:#000;padding:7px;box-shadow:0 30px 60px rgba(11,26,58,.28)}
+.phone img{border-radius:28px;aspect-ratio:9/19.5;object-fit:cover;object-position:top}
+.phone.l{left:3%;transform:translateY(var(--py,30px)) rotate(-4deg)}
+.phone.r{right:3%;transform:translateY(var(--py,30px)) rotate(4deg)}
 
-/* section shells */
-section{padding:130px 0}
-.head{text-align:center;max-width:780px;margin:0 auto 64px}
-.head .k{font-size:19px;font-weight:600;color:var(--blue)}
-.head h2{font-size:clamp(36px,5.6vw,64px);line-height:1.1;letter-spacing:-.015em;margin:8px 0 0;font-weight:700}
-.head p{font-size:clamp(17px,2vw,21px);color:var(--ink2);margin:18px auto 0;max-width:40ch}
-.dark{background:#000;color:#f5f5f7}
-.dark .head p{color:#a1a1a6}
-.gray{background:var(--bg2)}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.tile{position:relative;border-radius:28px;background:#fff;padding:34px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.tile h3{font-size:28px;margin:0;letter-spacing:-.01em}
-.tile p{color:var(--ink2);margin:8px 0 0;font-size:16.5px;max-width:30ch}
-.t-web{grid-column:span 4}.t-shop{grid-column:span 2}.t-sys{grid-column:span 2}.t-app{grid-column:span 2}.t-ai{grid-column:span 2}
-.tile.ink{background:var(--navy);color:#fff}.tile.ink p{color:#b8c6e6}
-@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.t-web{grid-column:span 2}.t-shop,.t-sys,.t-app,.t-ai{grid-column:span 1}}
-@media(max-width:600px){.bento{grid-template-columns:1fr}.tile{grid-column:span 1!important}}
-.demo{margin-top:auto;padding-top:26px}
-
-/* web demo: browser loading skeleton -> content */
-.mini-browser{border:1px solid #e5e5ea;border-radius:14px;overflow:hidden;background:#fff;direction:ltr}
-.mini-browser .bar{height:28px;background:#f2f2f5;display:flex;align-items:center;gap:6px;padding:0 10px}
-.mini-browser .bar i{width:9px;height:9px;border-radius:50%;background:#d1d1d6}
-.mini-browser .bar span{margin-left:10px;font:12px var(--en);color:#8e8e93;background:#fff;border-radius:6px;padding:1px 10px}
-.mini-browser .body{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;padding:16px;height:170px}
-.sk{border-radius:8px;background:linear-gradient(90deg,#eef0f4 25%,#f8f9fb 50%,#eef0f4 75%);background-size:200% 100%;animation:sh 1.6s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.mb-l{display:flex;flex-direction:column;gap:10px}
-.mb-l .sk:nth-child(1){height:22px;width:80%}.mb-l .sk:nth-child(2){height:12px}.mb-l .sk:nth-child(3){height:12px;width:70%}
-.mb-l .cta{height:30px;width:46%;border-radius:999px;background:var(--blue);opacity:.0;animation:pop 4s infinite}
-.mb-r{border-radius:12px;background:linear-gradient(135deg,#2D7CFF,#0B1A3A);animation:pulse 4s infinite}
-@keyframes pop{0%,35%{opacity:0;transform:scale(.9)}45%,100%{opacity:1;transform:none}}
-@keyframes pulse{0%,30%{filter:grayscale(1) brightness(1.6)}45%,100%{filter:none}}
-
-/* shop demo */
-.cart{background:var(--bg2);border-radius:16px;padding:16px}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:6px 0}
-.paid{margin-top:10px;display:flex;align-items:center;gap:8px;justify-content:center;background:#1d1d1f;color:#fff;border-radius:12px;padding:10px;font-size:15px;position:relative;overflow:hidden}
-.paid .ok{position:absolute;inset:0;background:#28a745;display:flex;align-items:center;justify-content:center;gap:8px;transform:translateX(100%);animation:pay 4s infinite}
-@keyframes pay{0%,40%{transform:translateX(100%)}52%,90%{transform:none}100%{transform:translateX(-100%)}}
-
-/* systems demo */
-.bars{display:flex;align-items:flex-end;gap:10px;height:150px;direction:ltr}
-.bars i{flex:1;border-radius:8px 8px 4px 4px;background:#e5ecff;transform-origin:bottom;animation:grow 3.6s var(--ease) infinite}
-.bars i:last-child{background:var(--blue)}
-@keyframes grow{0%{transform:scaleY(.15)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
-
-/* app demo */
-.app-demo{position:relative;height:170px;display:flex;justify-content:center}
-.app-demo .ph{width:120px;height:220px;border-radius:26px;background:#0b0b0d;border:6px solid #1c1c1e;position:relative;overflow:hidden}
-.notif{position:absolute;top:14px;left:8px;right:8px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px;font-size:10.5px;color:#1d1d1f;transform:translateY(-140%);animation:nt 4s var(--ease) infinite;text-align:right}
-.notif b{display:block;font-size:11px}
-@keyframes nt{0%,20%{transform:translateY(-140%)}32%,80%{transform:none}92%,100%{transform:translateY(-140%)}}
-
-/* ai demo */
-.chat{display:flex;flex-direction:column;gap:8px}
-.msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;opacity:0;animation:in 6s infinite}
-.msg.me{align-self:flex-start;background:#3a4a6e;color:#fff;border-bottom-right-radius:5px}
-.msg.bot{align-self:flex-end;background:#fff;color:#1d1d1f;border-bottom-left-radius:5px}
-.msg:nth-child(1){animation-delay:0s}.msg:nth-child(2){animation-delay:1.2s}.msg:nth-child(3){animation-delay:2.4s}
-@keyframes in{0%{opacity:0;transform:translateY(8px)}8%,75%{opacity:1;transform:none}90%,100%{opacity:0}}
-.typing{display:inline-flex;gap:3px}.typing i{width:5px;height:5px;border-radius:50%;background:#8e8e93;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bl{50%{opacity:.25}}
-
-
-/* more services */
-.more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
-@media(max-width:900px){.more{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.more{grid-template-columns:1fr}}
-.more div{background:#fff;border-radius:22px;padding:24px 24px 26px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
-.more i{font-style:normal;font-size:26px;display:block}
-.more h4{margin:10px 0 4px;font-size:18px}
-.more p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5}
-.social{grid-column:span 6;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#0B1A3A,#14295A);color:#fff;min-height:auto}
-.social p{color:#b8c6e6}
-.social ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:16px}
-.social li:before{content:"";display:inline-block;width:9px;height:9px;background:#2D7CFF;border-radius:2px;margin-left:10px}
-.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
-.feed img{border-radius:10px;aspect-ratio:4/5;object-fit:cover;width:100%}
-@media(max-width:900px){.social{grid-column:span 2;grid-template-columns:1fr}}
-@media(max-width:600px){.social{grid-column:span 1}}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.svc{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.ic{width:48px;height:48px;border-radius:14px;background:#EEF3FF;color:var(--blue);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:21px;margin:18px 0 0;line-height:1.3}
+.card p{font-size:16px;color:var(--ink2);margin:8px 0 0;flex:1}
+.price{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.price b{font:600 22px var(--en);color:var(--ink)}
+.price em{font-style:normal;color:var(--blue2);font-weight:500}
+.extras{margin-top:34px;text-align:center}
+.extras small{display:block;color:var(--ink2);font-size:15px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0;margin:0}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+.note{text-align:center;color:var(--ink2);font-size:14.5px;margin-top:26px}
 
 /* work */
-.work{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.work+.work{margin-top:120px}
-@media(max-width:860px){.work{grid-template-columns:1fr;gap:36px}}
-.work .k{font-size:17px;color:var(--blue);font-weight:600}
-.work h3{font-size:clamp(34px,4.6vw,52px);margin:6px 0 0;letter-spacing:-.015em;line-height:1.1}
-.work p{font-size:19px;color:#a1a1a6;margin:16px 0 0;max-width:34ch}
-.light .work p{color:var(--ink2)}
-.facts{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
-.facts div{border-top:1px solid #333;padding-top:10px;min-width:120px}
-.light .facts div{border-color:var(--line)}
-.facts b{display:block;font-size:22px}
-.facts span{font-size:14px;color:#86868b}
-.work .go{display:inline-block;margin-top:28px;color:#2997ff;font-size:18px}
-.light .work .go{color:var(--blue2)}
-.gallery{display:flex;gap:16px;justify-content:center;align-items:flex-end}
-.gallery img{border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.gallery .icon{width:26%;border-radius:22%;align-self:center;background:#111;border:1px solid #2a2a2a;padding:4px;box-shadow:0 20px 50px rgba(255,255,255,.06)}
-.gallery .shot{width:36%}
-.gallery .shot.up{transform:translateY(-34px)}
-.aura-vis{position:relative}
-.aura-vis .browser{border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.18);border:1px solid #e5e5ea;background:#fff}
-.aura-vis .browser .bar{height:30px;background:#f2f2f5;display:flex;align-items:center;gap:6px;padding:0 12px;direction:ltr}
-.aura-vis .browser .bar i{width:10px;height:10px;border-radius:50%;background:#d1d1d6}
-.aura-vis .browser .bar span{margin-left:10px;font:12.5px var(--en);color:#6e6e73;background:#fff;border-radius:6px;padding:1px 10px}
-.aura-vis .m{position:absolute;right:-4%;bottom:-12%;width:28%;border-radius:22px;border:6px solid #000;box-shadow:0 24px 50px rgba(0,0,0,.3)}
-.more-work{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.more-work{grid-template-columns:1fr}}
-.mw{background:#141416;border:1px solid #232326;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
-.mw .vis{aspect-ratio:16/10;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:34px}
-.mw .vis img{width:42%;border-radius:22px 22px 0 0;border:5px solid #000;border-bottom:0;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.mw .vis.wide{padding:34px 34px 0}
-.mw .vis.wide img{width:100%;border-radius:12px 12px 0 0;border:0}
-.mw .txt{padding:24px 28px 28px}
-.mw .k{font-size:15px;color:#2997ff;font-weight:600}
-.mw h3{font-size:26px;margin:6px 0 0;line-height:1.2}
-.mw p{font-size:16.5px;color:#a1a1a6;margin:8px 0 0}
-.mw .go{display:inline-block;margin-top:14px;color:#2997ff;font-size:16px}
+.dark{background:var(--deep);color:#fff}
+.dark .head p{color:#9aa6c2}
+.dark .k{color:var(--sky)}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.works{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.works{grid-template-columns:1fr}}
+.w{background:#0f1830;border:1px solid #1c2846;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.w .vis{aspect-ratio:5/4;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:30px}
+.w .vis img{width:46%;border-radius:22px 22px 0 0;border:5px solid #000;border-bottom:0;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.w .vis.wide{padding:30px 26px 0;align-items:flex-start}
+.w .vis.wide img{width:100%;border-radius:12px 12px 0 0;border:0}
+.w .txt{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.w .t{font-size:14px;color:var(--sky);font-weight:500}
+.w h3{font-size:23px;margin:4px 0 0;line-height:1.25}
+.w p{font-size:15.5px;color:#a7b2cc;margin:8px 0 0;flex:1}
+.w .link{color:var(--sky);font-size:15.5px;margin-top:6px;align-self:flex-start}
 
-/* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
-.steps:before{content:"";position:absolute;top:27px;right:12%;left:12%;height:2px;background:linear-gradient(90deg,var(--blue),#c9d8ff)}
-@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;gap:34px}.steps:before{display:none}}
-.step{text-align:center;padding:0 12px;position:relative}
-.step b{display:grid;place-items:center;margin:0 auto;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--blue);color:var(--blue);font:700 20px var(--en)}
-.step h3{margin:18px 0 6px;font-size:21px}
-.step p{margin:0;color:var(--ink2);font-size:15.5px}
-
-/* stack marquee */
-.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);margin-top:10px;direction:ltr}
-.track{display:flex;gap:14px;width:max-content;animation:mq 30s linear infinite}
-.track span{font:500 17px var(--en);padding:12px 22px;border-radius:999px;background:#fff;border:1px solid #e5e5ea;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* why */
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+/* process + why */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:600 16px var(--en)}
+.steps h3{font-size:19px;margin:16px 0 4px}
+.steps p{margin:0;color:var(--ink2);font-size:15.5px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
 @media(max-width:860px){.why{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.why{grid-template-columns:1fr}}
-.why div{background:#fff;border-radius:22px;padding:28px}
-.why h3{margin:0;font-size:20px}
-.why p{margin:8px 0 0;color:var(--ink2);font-size:15.5px}
+@media(max-width:480px){.why{grid-template-columns:1fr}}
+.why div{display:flex;gap:12px;align-items:flex-start}
+.why .ic{width:40px;height:40px;flex:none;border-radius:12px}
+.why .ic svg{width:20px;height:20px}
+.why h3{font-size:17px;margin:0}
+.why p{margin:2px 0 0;color:var(--ink2);font-size:15px}
 
-/* cta */
-.cta{text-align:center;background:radial-gradient(70% 90% at 50% 0%,#14295A,#0B1A3A 55%,#000);color:#fff}
-.cta h2{font-size:clamp(40px,6.4vw,76px);line-height:1.08;margin:8px 0 0;letter-spacing:-.02em}
-.cta p{color:#a1a1a6;font-size:20px;margin:18px auto 0}
-.contact{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
-.contact a{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-size:17px;border:1px solid rgba(255,255,255,.2);transition:background .2s}
+/* contact */
+.cta{background:radial-gradient(120% 90% at 50% 0%,#14295A 0%,var(--navy) 50%,var(--deep) 100%);color:#fff;text-align:center}
+.cta h2{font-size:clamp(34px,5.4vw,58px);margin:8px 0 0;line-height:1.15}
+.cta .lead{color:#b8c6e6;font-size:18px;max-width:44ch;margin:14px auto 0}
+.book{max-width:560px;margin:44px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:30px;text-align:start}
+.book h3{margin:0;font-size:22px}
+.book small{color:#9fb0d6;font-size:15px}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.book label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#c9d5f0}
+.book label.full{grid-column:1/-1}
+.book input,.book select,.book textarea{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.book select option{color:#0B1A3A}
+.book textarea{min-height:90px;resize:vertical}
+.book input:focus,.book select:focus,.book textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(92,200,255,.25)}
+.book button{grid-column:1/-1;border:0;cursor:pointer;font:inherit}
+@media(max-width:560px){.book{padding:22px}.book form{grid-template-columns:1fr}}
+.contact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.contact a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:15.5px}
 .contact a:hover{background:rgba(255,255,255,.08)}
-.contact a.main{background:var(--blue);border-color:var(--blue)}
-.contact svg{width:20px;height:20px}
-.book{max-width:620px;margin:40px auto 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:26px;text-align:right}
-.book .free{display:inline-block;background:#2D7CFF;color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.book h3{margin:0 0 4px;font-size:24px}
-.book small{color:#a1a1a6;font-size:14px}
-.book form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.book input,.book select,.book textarea{font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;width:100%;box-sizing:border-box}
-.book select option{color:#000}
-.book textarea{grid-column:1/-1;min-height:84px;resize:vertical}
-.book button{grid-column:1/-1;font:inherit;font-size:17px;font-weight:600;background:#2D7CFF;color:#fff;border:0;border-radius:999px;padding:14px;cursor:pointer}
-.book button:hover{background:#1f6ae6}
-@media(max-width:600px){.book form{grid-template-columns:1fr}}
-footer{background:var(--bg2);color:#6e6e73;font-size:13px;padding:26px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
-footer .soc{display:flex;gap:18px}
-footer a:hover{color:var(--ink)}
+.contact svg{width:18px;height:18px}
+
+footer{background:var(--deep);color:#8f9bb8;font-size:14px;padding:26px 0;border-top:1px solid #16213d}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .soc{display:flex;gap:6px;flex-wrap:wrap}
+footer .soc a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+footer .soc a:hover{color:#fff}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.laptop,.phone{transform:none!important}.phone.l{transform:rotate(-4deg)!important}.phone.r{transform:rotate(4deg)!important}.laptop{transform:translateX(-50%)!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="wm" viewBox="30 22 492 132"><path d="M40 30h46c22 0 36 13 36 32 0 15-8 26-22 30l26 28H99L76 95H62v25H40zM62 50v26h22c10 0 16-5 16-13s-6-13-16-13z"/><path d="M168 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M246 30h22v38l36-38h28l-40 41 43 49h-29l-38-44v44h-22z"/><path d="M372 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M440 30h72v18l-46 52h46v20h-74v-18l46-52h-44z"/><rect x="374" y="88" width="18" height="18" rx="2" fill="#2D7CFF"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
   <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.2 6.2 0 1 0 5.4 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.6z"/></symbol>
   <symbol id="ml" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7H19.6zM4 8.6V17h16V8.6l-8 5.4z"/></symbol>
 </svg>
 
-<nav>
+<nav aria-label="القائمة الرئيسية">
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Rakaz Tech"><svg viewBox="30 22 492 132" style="height:26px;width:auto;display:block"><g fill="#0B1A3A"><path d="M40 30h46c22 0 36 13 36 32 0 15-8 26-22 30l26 28H99L76 95H62v25H40zM62 50v26h22c10 0 16-5 16-13s-6-13-16-13z"/><path d="M168 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M246 30h22v38l36-38h28l-40 41 43 49h-29l-38-44v44h-22z"/><path d="M372 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M440 30h72v18l-46 52h46v20h-74v-18l46-52h-44z"/></g><rect x="374" y="88" width="18" height="18" rx="2" fill="#2D7CFF"/></svg><span class="tech">TECH</span></a>
-    <ul><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#process">كيف نشتغل</a></li><li><a href="#why">ليش ركاز</a></li></ul>
+    <a class="logo" href="#top" aria-label="Rakaz Tech"><svg viewBox="30 22 492 132" aria-hidden="true"><g fill="#0B1A3A"><path d="M40 30h46c22 0 36 13 36 32 0 15-8 26-22 30l26 28H99L76 95H62v25H40zM62 50v26h22c10 0 16-5 16-13s-6-13-16-13z"/><path d="M168 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M246 30h22v38l36-38h28l-40 41 43 49h-29l-38-44v44h-22z"/><path d="M372 30h22l40 90h-24l-27-64-27 64h-24z"/><path d="M440 30h72v18l-46 52h46v20h-74v-18l46-52h-44z"/></g><rect x="374" y="88" width="18" height="18" rx="2" fill="#2D7CFF"/></svg><span class="tech">TECH</span></a>
+    <ul><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#process">كيف نشتغل</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
     <a class="pill" href="#contact">استشارة مجانية</a>
   </div>
 </nav>
 
-<main>
-<section class="hero" style="padding-bottom:0">
+<main id="top">
+<section class="hero">
   <div class="wrap">
-    <div class="eyebrow rv">ركاز تك</div>
+    <div class="k rv">ركاز تك · شركة تقنية كويتية</div>
     <h1 class="rv">نبني أساس شغلك الرقمي</h1>
-    <p class="rv">مواقع، متاجر، أنظمة، تطبيقات وسوشال ميديا، مصممة بدقة ومبنية لتكبر مع شغلك.</p>
-    <div class="links rv"><a class="btn" href="#contact">احجز استشارتك المجانية</a><a href="#work">شوف أعمالنا ›</a></div>
+    <p class="sub rv">مواقع، متاجر، أنظمة وتطبيقات، مصممة بدقة ومبنية تكبر مع شغلك.</p>
+    <div class="ctas rv"><a class="btn" href="#contact">احجز استشارتك المجانية</a><a class="link" href="#work">شوف أعمالنا ‹</a></div>
+    <ul class="proof rv"><li>شركة كويتية مرخصة</li><li>عربي وإنجليزي</li><li>الدومين والحسابات باسمك</li></ul>
   </div>
-  <div class="stage" id="stage">
-    <div class="laptop"><div class="screen"><img src="assets/aura-desktop.jpg" alt="متجر AuraHome من أعمالنا" loading="lazy" decoding="async"></div><div class="base"></div></div>
-    <div class="phone l"><img src="assets/mafia-m3.jpg" alt="لعبة المافيا" loading="lazy" decoding="async"></div>
-    <div class="phone r"><img src="assets/aura-mobile.jpg" alt="AuraHome على الجوال" loading="lazy" decoding="async"></div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="laptop"><div class="screen"><img src="assets/aura-desktop.jpg" alt="" decoding="async"></div><div class="base"></div></div>
+    <div class="phone l"><img src="assets/work-padelyard.jpg" alt="" decoding="async"></div>
+    <div class="phone r"><img src="assets/mafia-m3.jpg" alt="" decoding="async"></div>
   </div>
 </section>
 
-<section id="cinema" aria-label="خدمات ركاز تك"></section>
-<script src="assets/cinema.js"></script>
-
-<section class="gray" id="services">
+<section id="services" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="head rv"><div class="k">خدماتنا</div><h2>كل اللي يحتاجه شغلك<br>بمكان واحد</h2><p>من أول صفحة لين آخر سطر كود، نبني الحل على مقاس شغلك.</p></div>
-    <div class="bento">
-      <div class="tile t-web rv">
-        <h3>مواقع إلكترونية</h3><p>تصميم يعكس هويتك، سريع على كل الأجهزة، عربي وإنجليزي.</p>
-        <div class="demo"><div class="mini-browser"><div class="bar"><i></i><i></i><i></i><span>yourbrand.com</span></div><div class="body"><div class="mb-l"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="cta"></div></div><div class="mb-r"></div></div></div></div>
-      </div>
-      <div class="tile t-shop rv">
-        <h3>متاجر إلكترونية</h3><p>دفع إلكتروني، طلبات، وتوصيل.</p>
-        <div class="demo"><div class="cart"><div class="row"><span>مزهرية ديكور</span><b class="en">55.250 KWD</b></div><div class="row"><span>التوصيل</span><b class="en">1.000 KWD</b></div><div class="paid">ادفع الحين<div class="ok">✓ تم الدفع</div></div></div></div>
-      </div>
-      <div class="tile t-sys ink rv">
-        <h3>أنظمة</h3><p>محاسبة، حجوزات، مخزون، وتقارير.</p>
-        <div class="demo"><div class="bars"><i style="height:35%;animation-delay:0s"></i><i style="height:55%;animation-delay:.1s"></i><i style="height:45%;animation-delay:.2s"></i><i style="height:70%;animation-delay:.3s"></i><i style="height:90%;animation-delay:.4s"></i></div></div>
-      </div>
-      <div class="tile t-app rv">
-        <h3>تطبيقات جوال</h3><p>iOS و Android بتجربة سلسة.</p>
-        <div class="demo"><div class="app-demo"><div class="ph"><div class="notif"><b>طلب جديد 🛍️</b>وصلك طلب رقم #1042</div></div></div></div>
-      </div>
-      <div class="tile t-ai ink rv">
-        <h3>أتمتة بالذكاء الاصطناعي</h3><p>مساعد يرد على عملائك ٢٤ ساعة.</p>
-        <div class="demo"><div class="chat"><div class="msg me">عندكم توصيل للأحمدي؟</div><div class="msg bot"><span class="typing"><i></i><i></i><i></i></span></div><div class="msg bot">أكيد! التوصيل خلال يوم، تبي أكمل لك الطلب؟</div></div></div>
-      </div>
-      <div class="tile social rv">
-        <div>
-          <h3>سوشال ميديا</h3><p>نستلم حساباتك ونديرها عنك بالكامل، من الفكرة لين النشر.</p>
-          <ul><li>استلام وإدارة الحسابات</li><li>تصميم البوستات والستوريات</li><li>كتابة المحتوى والكابشنات</li><li>خطة محتوى شهرية</li><li>فيديوهات وريلز موشن</li></ul>
-        </div>
-        <div class="feed"><img src="assets/feed-1.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 1" loading="lazy" decoding="async"><img src="assets/feed-2.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 2" loading="lazy" decoding="async"><img src="assets/feed-3.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 3" loading="lazy" decoding="async"><img src="assets/feed-4.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 4" loading="lazy" decoding="async"><img src="assets/feed-5.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 5" loading="lazy" decoding="async"><img src="assets/feed-6.jpg" alt="تصميم بوست سوشال ميديا من شغل ركاز تك 6" loading="lazy" decoding="async"></div>
-      </div>
+    <div class="head rv"><div class="k">خدماتنا</div><h2>كل اللي يحتاجه شغلك<br>بمكان واحد</h2><p>نختار معك الحل المناسب لحجم شغلك، وتعرف السعر من البداية.</p></div>
+    <div class="svc">
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+        <h3>مواقع إلكترونية</h3><p>موقع سريع على التلفون والكمبيوتر، عربي وإنجليزي، يعكس هويتك.</p>
+        <div class="price">يبدأ من <b>99</b> د.ك</div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+        <h3>متاجر إلكترونية</h3><p>دفع إلكتروني، إدارة طلبات وتوصيل، ولوحة تحكم سهلة.</p>
+        <div class="price">يبدأ من <b>129</b> د.ك</div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>أنظمة جاهزة</h3><p>مبيعات ومحاسبة ومخزون، كاشير، حجوزات، وبطاقة ولاء. تشتغل من الآيباد والتلفون.</p>
+        <div class="price">الكاشير من <b>149</b> د.ك</div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3>تطبيقات جوال</h3><p>تطبيق iPhone و Android باسم شركتك، مربوط بموقعك ونظامك.</p>
+        <div class="price">موقع + تطبيق <b>590</b> د.ك</div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5H17"/></svg></div>
+        <h3>المطاعم والكافيهات</h3><p>منيو QR، طلبات أونلاين، بيجر رقمي، وربط مع الكاشير والتوصيل.</p>
+        <div class="price">منيو QR <em>مجاناً</em></div>
+      </article>
+      <article class="card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></div>
+        <h3>سوشال ميديا وهوية</h3><p>شعار وهوية، تصاميم بوستات وستوريات، ريلز، وخطة محتوى شهرية.</p>
+        <div class="price">حسب خطة شغلك</div>
+      </article>
     </div>
-    <div class="more">
-      <div class="rv"><i>✦</i><h4>هوية وشعار</h4><p>اسم، لوقو، ألوان، وكتيب هوية كامل.</p></div>
-      <div class="rv"><i>✎</i><h4>كتابة محتوى</h4><p>نصوص مواقع، إعلانات، وكابشنات عربي وإنجليزي.</p></div>
-      <div class="rv"><i>▶</i><h4>فيديو وموشن</h4><p>فيديوهات ترويجية وإعلانات قصيرة لمنتجك.</p></div>
-      <div class="rv"><i>▤</i><h4>عروض تقديمية</h4><p>عروض مستثمرين وعروض شركات باحترافية.</p></div>
-      <div class="rv"><i>◎</i><h4>SEO وجوجل</h4><p>نخلي عملاءك يلقونك بالبحث وخرائط جوجل.</p></div>
-      <div class="rv"><i>◫</i><h4>لوحات وتقارير</h4><p>نحلل بياناتك ونطلع لك أرقامك بوضوح.</p></div>
-      <div class="rv"><i>✉</i><h4>دومين وإيميل الشركة</h4><p>نجهز دومينك وإيميلات باسم شركتك.</p></div>
-      <div class="rv"><i>⌕</i><h4>دراسات وأبحاث</h4><p>دراسة سوق ومنافسين قبل ما تبدأ.</p></div>
+    <div class="extras rv">
+      <small>وبعد نسوي لك:</small>
+      <ul class="chips"><li>قوقل وخرائط قوقل</li><li>دومين وإيميل باسم الشركة</li><li>بوت واتساب يرد على عملائك</li><li>أتمتة بالذكاء الاصطناعي</li><li>فيديو وموشن</li><li>عروض تقديمية</li><li>لوحات وتقارير</li></ul>
     </div>
+    <p class="note rv">الأسعار أسعار افتتاح، والاستشارة الأولى مجانية.</p>
   </div>
 </section>
 
 <section class="dark" id="work">
   <div class="wrap">
-    <div class="head rv"><div class="k">من أعمالنا</div><h2>مشاريع حقيقية<br>شغالة ومنشورة</h2></div>
-    <div class="work rv">
-      <div>
-        <div class="k">تطبيق · App Store</div>
-        <h3>لعبة المافيا</h3>
-        <p>لعبة ديوانية كويتية: سوّ ديوانية بكود، والتلفزيون يصير الطاولة، ودورك سر بتلفونك، وراوي بصوت كويتي يدير الليلة.</p>
-        <div class="facts"><div><b>iPhone و iPad</b><span>منشورة على App Store</span></div><div><b>التلفزيون طاولة</b><span>ودورك سر بتلفونك</span></div><div><b>١٠ شخصيات</b><span>وراوي بصوت كويتي</span></div></div>
-        <a class="go" href="https://apps.apple.com/kw/app/id6824475331" target="_blank" rel="noopener">شوفها على App Store ›</a>
-      </div>
-      <div class="gallery"><img class="icon" src="assets/mafia-icon.jpg" alt="أيقونة لعبة المافيا" loading="lazy" decoding="async"><img class="shot" src="assets/mafia-m1.jpg" alt="سوّ ديوانية بكود" loading="lazy" decoding="async"><img class="shot up" src="assets/mafia-m3.jpg" alt="دورك سر بجيبك" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<section class="light" style="background:var(--bg)">
-  <div class="wrap">
-    <div class="work rv">
-      <div class="aura-vis"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>aurahomekw.net</span></div><img src="assets/aura-desktop.jpg" alt="متجر AuraHome" loading="lazy" decoding="async"></div><img class="m" src="assets/aura-mobile.jpg" alt="AuraHome على الجوال" loading="lazy" decoding="async"></div>
-      <div>
-        <div class="k">متجر إلكتروني</div>
-        <h3 class="en" style="text-align:right">AuraHome</h3>
-        <p>متجر ديكور منزلي فاخر في الكويت، بتصميم أنيق وتجربة شراء سلسة من الجوال والكمبيوتر.</p>
-        <div class="facts"><div><b>Shopify</b><span>متجر متكامل</span></div><div><b>دفع إلكتروني</b><span>بوابات دفع آمنة</span></div><div><b>عربي / English</b><span>بلغتين</span></div></div>
-        <a class="go" href="https://aurahomekw.net" target="_blank" rel="noopener">زور المتجر ›</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="dark">
-  <div class="wrap">
-    <div class="head rv"><div class="k">ومن أعمالنا بعد</div><h2>تطبيقات وأنظمة<br>يستخدمها الناس كل يوم</h2></div>
-    <div class="more-work rv">
-      <article class="mw">
+    <div class="head rv"><div class="k">من أعمالنا</div><h2>مشاريع حقيقية<br>من شغلنا</h2><p>تطبيقات ومتاجر وأنظمة يستخدمها الناس كل يوم.</p></div>
+    <div class="works">
+      <article class="w rv">
+        <div class="vis" style="background:linear-gradient(160deg,#3b1114,#0b0b0f)"><img src="assets/mafia-m1.jpg" alt="لعبة المافيا على الآيفون" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="t">تطبيق · App Store</div><h3>لعبة المافيا</h3><p>لعبة ديوانية كويتية: التلفزيون يصير الطاولة، ودورك سر بتلفونك، وراوي بصوت كويتي.</p><a class="link" href="https://apps.apple.com/kw/app/id6824475331" target="_blank" rel="noopener">شوفها على App Store ‹</a></div>
+      </article>
+      <article class="w rv">
+        <div class="vis wide" style="background:linear-gradient(160deg,#e9e2d6,#bfb3a1)"><img src="assets/aura-desktop.jpg" alt="متجر AuraHome للديكور المنزلي" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="t">متجر إلكتروني</div><h3 class="en" style="text-align:start">AuraHome</h3><p>متجر ديكور منزلي بالكويت، عربي وإنجليزي، ودفع إلكتروني.</p><a class="link" href="https://aurahomekw.net" target="_blank" rel="noopener">زور المتجر ‹</a></div>
+      </article>
+      <article class="w rv">
         <div class="vis" style="background:linear-gradient(160deg,#1B3DB8,#0B1F3A)"><img src="assets/work-padelyard.jpg" alt="تطبيق بادل يارد لحجز الملاعب" loading="lazy" decoding="async"></div>
-        <div class="txt"><div class="k">تطبيق حجز · iPhone و Android</div><h3>بادل يارد</h3><p>حجز ملاعب ودفع فوري، مباريات مفتوحة، أكاديمية وبطولات ونقاط للاعبين.</p></div>
+        <div class="txt"><div class="t">تطبيق حجز · iPhone و Android</div><h3>بادل يارد</h3><p>حجز ملاعب ودفع فوري، مباريات مفتوحة، أكاديمية وبطولات ونقاط للاعبين.</p></div>
       </article>
-      <article class="mw">
-        <div class="vis" style="background:linear-gradient(160deg,#5B7352,#2F4430)"><img src="assets/work-pov.jpg" alt="دليل POV لأماكن الكويت" loading="lazy" decoding="async"></div>
-        <div class="txt"><div class="k">موقع + تطبيق</div><h3>دليل POV</h3><p>أكثر من 500 مكان بالكويت بأقسام وخريطة، ويوصلك للأقرب لك.</p><a class="go" href="https://pov.rakaztech.com" target="_blank" rel="noopener">شوف الدليل ›</a></div>
-      </article>
-      <article class="mw">
+      <article class="w rv">
         <div class="vis wide" style="background:linear-gradient(160deg,#1A3A8F,#0D2463)"><img src="assets/work-future-energy.jpg" alt="نظام مبيعات ومحاسبة شركة طاقة المستقبل" loading="lazy" decoding="async"></div>
-        <div class="txt"><div class="k">نظام مبيعات ومحاسبة</div><h3>طاقة المستقبل</h3><p>كاشير ومخزون ومشاريع تركيب وحاسبة عروض شمسية، من الآيباد والكمبيوتر.</p></div>
+        <div class="txt"><div class="t">نظام مبيعات ومحاسبة</div><h3>طاقة المستقبل</h3><p>كاشير ومخزون ومشاريع تركيب وحاسبة عروض شمسية، من الآيباد والكمبيوتر.</p></div>
       </article>
-      <article class="mw">
+      <article class="w rv">
+        <div class="vis" style="background:linear-gradient(160deg,#5B7352,#2F4430)"><img src="assets/work-pov.jpg" alt="دليل POV لأماكن الكويت" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="t">موقع + تطبيق</div><h3>دليل POV</h3><p>أكثر من 500 مكان بالكويت بأقسام وخريطة، ويوصلك للأقرب لك.</p><a class="link" href="https://pov.rakaztech.com" target="_blank" rel="noopener">شوف الدليل ‹</a></div>
+      </article>
+      <article class="w rv">
         <div class="vis" style="background:linear-gradient(160deg,#3A2A12,#0B0D14)"><img src="assets/work-diwaniya.jpg" alt="منصة الديوانية للألعاب الجماعية" loading="lazy" decoding="async"></div>
-        <div class="txt"><div class="k">منصة ألعاب جماعية</div><h3>منصة الديوانية</h3><p>ألعاب الربع بحساب واحد: التلفزيون طاولة، وكل واحد يلعب من تلفونه.</p></div>
+        <div class="txt"><div class="t">منصة ألعاب جماعية</div><h3>منصة الديوانية</h3><p>ألعاب الربع بحساب واحد: التلفزيون طاولة، وكل واحد يلعب من تلفونه.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="gray" id="process">
+<section id="process">
   <div class="wrap">
     <div class="head rv"><div class="k">كيف نشتغل</div><h2>من الفكرة للإطلاق</h2><p>خطوات واضحة، وتعرف وين وصل مشروعك بكل مرحلة.</p></div>
-    <div class="steps rv">
-      <div class="step"><b>1</b><h3>نسمع فكرتك</h3><p>نفهم شغلك وهدفك ونحدد المطلوب.</p></div>
-      <div class="step"><b>2</b><h3>نصمم ونعرض</h3><p>تشوف التصميم وتعدل قبل البناء.</p></div>
-      <div class="step"><b>3</b><h3>نبني ونختبر</h3><p>كود نظيف، مجرّب على كل الأجهزة.</p></div>
-      <div class="step"><b>4</b><h3>نطلق وندعمك</h3><p>ونظل معك بعد التسليم.</p></div>
-    </div>
-    <div style="margin-top:90px" class="rv">
-      <div class="head" style="margin-bottom:26px"><h2 style="font-size:clamp(26px,3.4vw,36px)">نشتغل بأحدث التقنيات</h2></div>
-      <div class="marquee"><div class="track">
-        <span>iOS · Swift</span><span>Android</span><span>React</span><span>Node.js</span><span>Shopify</span><span>Apple App Store</span><span>Google Play</span><span>Cloud Hosting</span><span>AI Automation</span><span>Payment Gateways</span><span>WhatsApp Integration</span><span>SEO</span><span>Instagram</span><span>TikTok</span>
-        <span>iOS · Swift</span><span>Android</span><span>React</span><span>Node.js</span><span>Shopify</span><span>Apple App Store</span><span>Google Play</span><span>Cloud Hosting</span><span>AI Automation</span><span>Payment Gateways</span><span>WhatsApp Integration</span><span>SEO</span><span>Instagram</span><span>TikTok</span>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <div class="head rv"><div class="k">ليش ركاز؟</div><h2>ركاز يعني الأساس</h2><p>وإحنا نبني لك أساس رقمي متين يكبر مع شغلك.</p></div>
-    <div class="why">
-      <div class="rv"><h3>شركة كويتية</h3><p>نفهم سوقك وعملاءك ولغتهم.</p></div>
-      <div class="rv"><h3>تواصل مباشر</h3><p>تكلمنا مباشرة بدون وسطاء.</p></div>
-      <div class="rv"><h3>كل شي باسمك</h3><p>الدومين والحسابات والكود ملكك.</p></div>
-      <div class="rv"><h3>دعم بعد التسليم</h3><p>ما نختفي بعد ما نسلّم.</p></div>
+    <ol class="steps rv">
+      <li><h3>نسمع فكرتك</h3><p>استشارة مجانية نفهم فيها شغلك وهدفك.</p></li>
+      <li><h3>نصمم ونعرض</h3><p>تشوف نموذج وتعدل عليه قبل البناء.</p></li>
+      <li><h3>نبني ونختبر</h3><p>نجرب كل شي على التلفون والكمبيوتر.</p></li>
+      <li><h3>نطلق وندعمك</h3><p>ونظل معك بعد التسليم.</p></li>
+    </ol>
+    <div class="why rv">
+      <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><h3>شركة كويتية</h3><p>نفهم سوقك وعملاءك ولغتهم.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><h3>تواصل مباشر</h3><p>تكلمنا مباشرة بدون وسطاء.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><h3>كل شي باسمك</h3><p>الدومين والحسابات مسجلة باسمك.</p></span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></span><span><h3>دعم بعد التسليم</h3><p>ما نختفي بعد ما نسلّم.</p></span></div>
     </div>
   </div>
 </section>
 
 <section class="cta" id="contact">
   <div class="wrap">
-    <div class="eyebrow rv" style="color:#5CC8FF">عندك فكرة؟</div>
+    <div class="k rv" style="color:var(--sky)">عندك فكرة؟</div>
     <h2 class="rv">خلنا نبنيها مع بعض</h2>
-    <p class="rv">احجز استشارتك المجانية، نسمع فكرتك ونقول لك شنو يناسبك وكم يكلف، بدون أي التزام.</p>
+    <p class="lead rv">احجز استشارتك المجانية، نسمع فكرتك ونقول لك شنو يناسبك وكم يكلف، بدون أي التزام.</p>
     <div class="book rv">
-      <span class="free">مجاناً</span>
       <h3>احجز استشارتك المجانية</h3>
-      <small>عبّي البيانات ونتواصل معك لتحديد الموعد.</small>
+      <small>عبّي البيانات ونتواصل معك نحدد الموعد.</small>
       <form id="bookForm">
-        <input name="n" placeholder="الاسم" required>
-        <input name="p" type="tel" inputmode="tel" placeholder="رقم التلفون" required>
-        <select name="t" required>
-          <option value="" disabled selected>نوع المشروع</option>
-          <option>موقع إلكتروني</option><option>متجر إلكتروني</option><option>تشغيل مطعم أو كافيه</option><option>نظام أو تطبيق</option><option>سوشال ميديا</option><option>غير متأكد، أبي نصيحة</option>
-        </select>
-        <select name="w">
-          <option value="" disabled selected>وقت الاستشارة المناسب</option>
+        <label>الاسم<input name="n" autocomplete="name" required></label>
+        <label>رقم التلفون<input name="p" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
+        <label>نوع المشروع<select name="t" required>
+          <option value="" disabled selected>اختر</option>
+          <option>موقع إلكتروني</option><option>متجر إلكتروني</option><option>نظام جاهز (مبيعات، كاشير، حجوزات)</option><option>تطبيق جوال</option><option>مطعم أو كافيه</option><option>سوشال ميديا وهوية</option><option>مو متأكد، أبي نصيحة</option>
+        </select></label>
+        <label>الوقت المناسب<select name="w">
+          <option value="" disabled selected>اختر</option>
           <option>الصبح</option><option>العصر</option><option>المسا</option>
-        </select>
-        <textarea name="d" placeholder="عطنا نبذة عن فكرتك (اختياري)"></textarea>
-        <button type="submit">احجز الحين</button>
+        </select></label>
+        <label class="full">نبذة عن فكرتك (اختياري)<textarea name="d"></textarea></label>
+        <button class="btn" type="submit">احجز الحين</button>
       </form>
     </div>
     <div class="contact rv">
-      <a class="main" href="https://instagram.com/rakaztech" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span class="en">@rakaztech</span></a>
-      <a href="https://www.tiktok.com/@rakaztech.kw" target="_blank" rel="noopener"><svg><use href="#tt"/></svg><span class="en">@rakaztech.kw</span></a>
-      <a href="mailto:hello@rakaztech.com"><svg><use href="#ml"/></svg><span class="en">hello@rakaztech.com</span></a>
+      <a href="https://instagram.com/rakaztech" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg><span class="en">@rakaztech</span></a>
+      <a href="https://www.tiktok.com/@rakaztech.kw" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tt"/></svg><span class="en">@rakaztech.kw</span></a>
+      <a href="mailto:hello@rakaztech.com"><svg aria-hidden="true"><use href="#ml"/></svg><span class="en">hello@rakaztech.com</span></a>
     </div>
   </div>
 </section>
@@ -451,7 +328,7 @@ footer a:hover{color:var(--ink)}
 <footer>
   <div class="wrap">
     <span>© <span id="y" class="en">2026</span> ركاز تك · الكويت · سجل تجاري <span class="en">557929</span></span>
-    <div class="soc"><a href="https://instagram.com/rakaztech" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rakaztech.kw" target="_blank" rel="noopener">TikTok</a><a href="mailto:hello@rakaztech.com">Email</a><a href="privacy.html">سياسة الخصوصية</a></div>
+    <div class="soc"><a href="https://instagram.com/rakaztech" target="_blank" rel="noopener">انستقرام</a><a href="https://www.tiktok.com/@rakaztech.kw" target="_blank" rel="noopener">تيك توك</a><a href="mailto:hello@rakaztech.com">الإيميل</a><a href="privacy.html">سياسة الخصوصية</a></div>
   </div>
 </footer>
 
@@ -460,13 +337,11 @@ document.getElementById('y').textContent=new Date().getFullYear();
 document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 const b=`الاسم: ${f.n.value}\nالتلفون: ${f.p.value}\nنوع المشروع: ${f.t.value}\nالوقت المناسب: ${f.w.value||'-'}\n\n${f.d.value}`;
 location.href='mailto:hello@rakaztech.com?subject='+encodeURIComponent('حجز استشارة مجانية - '+f.n.value)+'&body='+encodeURIComponent(b);});
-// scroll reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
-// hero devices: laptop flattens and phones rise as you scroll (Apple-style)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
 const st=document.getElementById('stage');
-function onScroll(){const r=st.getBoundingClientRect(),vh=innerHeight;let p=1-Math.min(Math.max((r.top)/(vh*.8),0),1);
-  st.style.setProperty('--tilt',(14-14*p).toFixed(2)+'deg');st.style.setProperty('--py',(40-60*p).toFixed(1)+'px')}
+function onScroll(){const r=st.getBoundingClientRect(),vh=innerHeight;const p=1-Math.min(Math.max(r.top/(vh*.8),0),1);
+  st.style.setProperty('--tilt',(12-12*p).toFixed(2)+'deg');st.style.setProperty('--py',(30-50*p).toFixed(1)+'px')}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){addEventListener('scroll',onScroll,{passive:true});onScroll()}
 </script>
 </body>
