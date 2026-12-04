@@ -183,6 +183,18 @@ section{padding:130px 0}
 .aura-vis .browser .bar i{width:10px;height:10px;border-radius:50%;background:#d1d1d6}
 .aura-vis .browser .bar span{margin-left:10px;font:12.5px var(--en);color:#6e6e73;background:#fff;border-radius:6px;padding:1px 10px}
 .aura-vis .m{position:absolute;right:-4%;bottom:-12%;width:28%;border-radius:22px;border:6px solid #000;box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.more-work{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.more-work{grid-template-columns:1fr}}
+.mw{background:#141416;border:1px solid #232326;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.mw .vis{aspect-ratio:16/10;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:34px}
+.mw .vis img{width:42%;border-radius:22px 22px 0 0;border:5px solid #000;border-bottom:0;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mw .vis.wide{padding:34px 34px 0}
+.mw .vis.wide img{width:100%;border-radius:12px 12px 0 0;border:0}
+.mw .txt{padding:24px 28px 28px}
+.mw .k{font-size:15px;color:#2997ff;font-weight:600}
+.mw h3{font-size:26px;margin:6px 0 0;line-height:1.2}
+.mw p{font-size:16.5px;color:#a1a1a6;margin:8px 0 0}
+.mw .go{display:inline-block;margin-top:14px;color:#2997ff;font-size:16px}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
@@ -344,6 +356,30 @@ footer a:hover{color:var(--ink)}
         <div class="facts"><div><b>Shopify</b><span>متجر متكامل</span></div><div><b>دفع إلكتروني</b><span>بوابات دفع آمنة</span></div><div><b>عربي / English</b><span>بلغتين</span></div></div>
         <a class="go" href="https://aurahomekw.net" target="_blank" rel="noopener">زور المتجر ›</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head rv"><div class="k">ومن أعمالنا بعد</div><h2>تطبيقات وأنظمة<br>يستخدمها الناس كل يوم</h2></div>
+    <div class="more-work rv">
+      <article class="mw">
+        <div class="vis" style="background:linear-gradient(160deg,#1B3DB8,#0B1F3A)"><img src="assets/work-padelyard.jpg" alt="تطبيق بادل يارد لحجز الملاعب" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="k">تطبيق حجز · iPhone و Android</div><h3>بادل يارد</h3><p>حجز ملاعب ودفع فوري، مباريات مفتوحة، أكاديمية وبطولات ونقاط للاعبين.</p></div>
+      </article>
+      <article class="mw">
+        <div class="vis" style="background:linear-gradient(160deg,#5B7352,#2F4430)"><img src="assets/work-pov.jpg" alt="دليل POV لأماكن الكويت" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="k">موقع + تطبيق</div><h3>دليل POV</h3><p>أكثر من 500 مكان بالكويت بأقسام وخريطة، ويوصلك للأقرب لك.</p><a class="go" href="https://pov.rakaztech.com" target="_blank" rel="noopener">شوف الدليل ›</a></div>
+      </article>
+      <article class="mw">
+        <div class="vis wide" style="background:linear-gradient(160deg,#1A3A8F,#0D2463)"><img src="assets/work-future-energy.jpg" alt="نظام مبيعات ومحاسبة شركة طاقة المستقبل" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="k">نظام مبيعات ومحاسبة</div><h3>طاقة المستقبل</h3><p>كاشير ومخزون ومشاريع تركيب وحاسبة عروض شمسية، من الآيباد والكمبيوتر.</p></div>
+      </article>
+      <article class="mw">
+        <div class="vis" style="background:linear-gradient(160deg,#3A2A12,#0B0D14)"><img src="assets/work-diwaniya.jpg" alt="منصة الديوانية للألعاب الجماعية" loading="lazy" decoding="async"></div>
+        <div class="txt"><div class="k">منصة ألعاب جماعية</div><h3>منصة الديوانية</h3><p>ألعاب الربع بحساب واحد: التلفزيون طاولة، وكل واحد يلعب من تلفونه.</p></div>
+      </article>
     </div>
   </div>
 </section>
