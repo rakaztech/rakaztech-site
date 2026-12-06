@@ -159,6 +159,16 @@ nav ul a:hover{color:var(--ink);background:rgba(11,26,58,.05)}
 .v-fe .br{top:36px;left:7%;right:7%}
 .v-tv .tv{top:44px;inset-inline-end:7%;width:68%}
 .v-tv .ph{width:112px;top:96px;inset-inline-start:8%}
+.v-games{background:radial-gradient(60% 70% at 50% 35%,rgba(224,178,90,.28),transparent 70%),linear-gradient(155deg,var(--c1),var(--c2))}
+.v-games .ph{width:132px;top:30px;left:calc(50% - 66px);z-index:2}
+.gt{position:absolute;width:86px;padding:10px 6px 8px;border-radius:20px;background:rgba(10,12,20,.72);border:1px solid color-mix(in srgb,var(--g) 55%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--g) 35%,transparent);display:flex;flex-direction:column;align-items:center;gap:6px;backdrop-filter:blur(6px);animation:bob 6s ease-in-out infinite;transition:transform .5s var(--ease)}
+.gt img{width:50px;height:50px;object-fit:contain}
+.gt b{font-size:12.5px;font-weight:600;color:#f3e6c8;white-space:nowrap}
+.gt.g1{top:30px;left:calc(50% - 222px)}.gt.g2{top:140px;left:calc(50% - 246px);animation-delay:-1s}.gt.g3{top:250px;left:calc(50% - 208px);animation-delay:-2s}
+.gt.g4{top:44px;left:calc(50% + 136px);animation-delay:-3s}.gt.g5{top:154px;left:calc(50% + 160px);animation-delay:-4s}.gt.g6{top:262px;left:calc(50% + 122px);animation-delay:-5s}
+.pj:hover .gt{transform:translateY(-6px) scale(1.04)}
+@media(max-width:620px){.v-games .ph{width:112px;left:calc(50% - 56px)}.gt{width:68px;padding:8px 4px 6px;border-radius:16px}.gt img{width:38px;height:38px}.gt b{font-size:11px}
+.gt.g1{top:26px;left:calc(50% - 150px)}.gt.g2{top:118px;left:calc(50% - 162px)}.gt.g3{top:210px;left:calc(50% - 146px)}.gt.g4{top:26px;left:calc(50% + 82px)}.gt.g5{top:118px;left:calc(50% + 94px)}.gt.g6{top:210px;left:calc(50% + 78px)}}
 @media(max-width:620px){.v-mafia .ph:nth-child(1){left:calc(50% - 160px)}.ph{width:136px}.v-one .ph{left:calc(50% - 68px)}.v-aura .ph,.v-tv .ph{width:100px}}
 .ptxt{padding:22px 26px 26px;flex:1;display:flex;flex-direction:column}
 .ptxt .t{font-size:14px;color:var(--sky);font-weight:500}
@@ -385,11 +395,11 @@ nav.scrolled .logo svg{height:20px}
         <div class="ptxt"><span class="t">موقع + تطبيق</span><h3>دليل POV</h3><p>أكثر من 500 مكان بالكويت بأقسام وخريطة، ويوصلك للأقرب لك.</p><a class="go" href="https://pov.rakaztech.com" target="_blank" rel="noopener">شوف الدليل<b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></b></a></div>
       </article>
       <article class="pj rv" data-cat="apps">
-        <div class="vis v-tv" style="--c1:#3d2c12;--c2:#0b0d14">
-          <div class="tv"><img src="assets/work-diwaniya-tv.jpg" alt="منصة الديوانية على التلفزيون" loading="lazy" decoding="async"></div>
-          <div class="ph auto float" style="--dur:12s"><div class="scr"><img src="assets/work-diwaniya-tall.jpg" alt="منصة الديوانية على التلفون" loading="lazy" decoding="async"></div></div>
+        <div class="vis v-games" style="--c1:#3d2c12;--c2:#0b0d14">
+          <div class="ph auto" style="--dur:14s"><div class="scr"><img src="assets/work-diwaniya-lobby.jpg" alt="منصة الديوانية: الألعاب الست مفتوحة" loading="lazy" decoding="async"></div></div>
+          <span class="gt g1" style="--g:#c8172f"><img src="assets/games/mafia.webp" alt="" loading="lazy" decoding="async"><b>مافيا</b></span><span class="gt g2" style="--g:#e0b25a"><img src="assets/games/challenge.svg" alt="" loading="lazy" decoding="async"><b>تحدّي</b></span><span class="gt g3" style="--g:#8cc4e6"><img src="assets/games/jawla.svg" alt="" loading="lazy" decoding="async"><b>جولة</b></span><span class="gt g4" style="--g:#f0d69d"><img src="assets/games/pocket.svg" alt="" loading="lazy" decoding="async"><b>من جيبك</b></span><span class="gt g5" style="--g:#3dc266"><img src="assets/games/spy.svg" alt="" loading="lazy" decoding="async"><b>الجاسوس</b></span><span class="gt g6" style="--g:#f08a3c"><img src="assets/games/sadara.svg" alt="" loading="lazy" decoding="async"><b>صدارة</b></span>
         </div>
-        <div class="ptxt"><span class="t">منصة ألعاب جماعية</span><h3>منصة الديوانية</h3><p>ألعاب الربع بحساب واحد: التلفزيون طاولة، وكل واحد يلعب من تلفونه.</p><span class="soon">تنطلق قريباً</span></div>
+        <div class="ptxt"><span class="t">منصة ألعاب جماعية · 6 ألعاب</span><h3>منصة الديوانية</h3><p>ست ألعاب للربع بحساب واحد: مافيا، تحدّي، جولة، من جيبك، الجاسوس والصدارة. التلفزيون طاولة، وكل واحد يلعب من تلفونه.</p><a class="go" href="https://diwaniyaplay.com" target="_blank" rel="noopener">العبها الحين<b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></b></a></div>
       </article>
     </div>
   </div>

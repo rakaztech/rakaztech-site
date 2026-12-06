@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3455"/><stop offset="1" stop-color="#121829"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#f2a33a"/><stop offset="1" stop-color="#d9841c"/></linearGradient>
+    <radialGradient id="cap" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ff9b8d"/><stop offset=".45" stop-color="#e8564c"/><stop offset="1" stop-color="#b3362e"/></radialGradient>
+  </defs>
+  <ellipse cx="60" cy="80" rx="56" ry="18" fill="url(#base)"/>
+  <ellipse cx="60" cy="72" rx="46" ry="15" fill="#b86d14"/>
+  <ellipse cx="60" cy="69" rx="46" ry="15" fill="url(#ring)"/>
+  <path d="M24 66 C24 30 40 14 60 14 C80 14 96 30 96 66 C90 74 76 78 60 78 C44 78 30 74 24 66 Z" fill="#9c2f28"/>
+  <path d="M24 62 C24 28 40 12 60 12 C80 12 96 28 96 62 C90 70 76 74 60 74 C44 74 30 70 24 62 Z" fill="url(#cap)"/>
+  <ellipse cx="46" cy="28" rx="12" ry="5" fill="#fff" opacity=".6" transform="rotate(-18 46 28)"/>
+</svg>
