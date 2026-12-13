@@ -347,7 +347,7 @@ f.addEventListener("input",e=>{if(e.target.closest(".mail"))e.target.value=e.tar
 f.addEventListener("input",update);f.addEventListener("change",update);
 restore();update();
 // active nav
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id.slice(2)));const a=nav.querySelector(`[data-s="${e.target.id.slice(2)}"]`);a&&a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}}),{rootMargin:"-40% 0px -55% 0px"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id.slice(2)));const a=nav.querySelector(`[data-s="${e.target.id.slice(2)}"]`);if(a){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollBy({left:(r.left+r.width/2)-(n.left+n.width/2),behavior:"smooth"})}}}),{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("section").forEach(s=>io.observe(s));
 // output
 function label(q,v){const L={palette:PALETTES,font:FONTS,theme:THEMES,style:STYLES}[q.ty];if(L){const it=L.find(x=>x.v===v);return it?it.n:v}return v}
