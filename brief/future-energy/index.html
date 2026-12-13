@@ -85,6 +85,21 @@ input:focus,textarea:focus,select:focus{background:#fff;border-color:var(--blue)
 .style-ill{height:110px;display:grid;place-items:center;font-size:20px;font-weight:700}
 .custom{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .custom input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px;cursor:pointer}
+.mail{display:flex;direction:ltr;background:#f6f8fc;border-radius:14px;border:1px solid transparent;overflow:hidden}
+.mail:focus-within{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(45,124,255,.12)}
+.mail input{flex:1;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important}
+.mail .at{display:flex;align-items:center;padding:0 14px;font:500 14.5px var(--en);color:var(--mute);background:#eef2f9}
+.sug{margin-top:10px}
+.chip-b{direction:ltr;font:500 13.5px var(--en);min-height:38px;padding:6px 12px;border-radius:999px;border:1px dashed #b9c6e2;background:#fff;color:#0a3fa8;cursor:pointer}
+.chip-b:active{transform:scale(.97)}
+.inc{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.inc li{background:#f6f8fc;border-radius:14px;padding:10px 12px 10px 12px;font-size:13px;color:var(--mute);position:relative;padding-right:34px}
+.inc li::before{content:"✓";position:absolute;right:12px;top:10px;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff;font-size:10px;display:grid;place-items:center}
+.inc b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.info{background:linear-gradient(135deg,#0B1F4B,#14306e);color:#fff;border-radius:16px;padding:16px 18px}
+.info small{color:#E3A21A;font-weight:600;font-size:13px}
+.info b{display:block;direction:ltr;text-align:right;font-size:22px;margin:4px 0}
+.info p{margin:0;font-size:13.5px;color:#c6d1ea}
 .note{font-size:13.5px;background:#fff8e6;border:1px solid #f6e1a6;color:#7a5600;border-radius:14px;padding:10px 14px;margin:0 0 12px}
 .send{margin-top:40px;background:var(--navy);color:#fff;border-radius:26px;padding:26px 22px;text-align:center}
 .send h2{margin:0 0 6px;font-size:22px}
@@ -144,6 +159,10 @@ const KEY = "rakaz-brief-future-energy-v1";
 const P = (n,c)=>({n,c});
 const S = [
 {id:"company",t:"معلومات الشركة",d:"الأساسيات اللي تنكتب بالموقع والفوتر والبايو.",q:[
+ {id:"owner_name",t:"اسمك الكامل",ty:"text",ph:"إسماعيل ..."},
+ {id:"owner_phone",t:"رقم تلفونك",ty:"tel",ltr:1,h:"عشان نتواصل معك مباشرة ونرسلك التصاميم للاعتماد.",ph:"+965 ..."},
+ {id:"owner_wa",t:"نفس الرقم عليه واتساب؟",ty:"radio",o:["إي","لا (اكتب رقم الواتساب بالملاحظات)"]},
+ {id:"owner_mail",t:"إيميلك الشخصي",ty:"email",ltr:1,h:"نحتاجه عشان نضيفك على حسابات الموقع والمتجر والإعلانات.",ph:"name@gmail.com"},
  {id:"legal_ar",t:"الاسم التجاري الرسمي بالعربي",ty:"text",h:"مثل ما هو مكتوب بالرخصة بالضبط.",ph:"شركة طاقة المستقبل ..."},
  {id:"legal_en",t:"الاسم بالإنجليزي",ty:"text",ltr:1,ph:"Future Energy ..."},
  {id:"rename",t:"تغيير الاسم من «بيت الطاقة» إلى «طاقة المستقبل» خلص رسمياً؟",ty:"radio",o:["إي، الرخصة الجديدة طلعت","بالإجراءات","لا، للحين بيت الطاقة رسمياً"]},
@@ -156,7 +175,9 @@ const S = [
  {id:"hours",t:"أوقات الدوام",ty:"text",ph:"السبت - الخميس ٩ص - ١٠م، الجمعة ٤م - ١٠م"},
  {id:"phone",t:"أرقام التواصل اللي تنعرض للعملاء",ty:"text",ltr:1,ph:"+965 ..."},
  {id:"wa",t:"رقم الواتساب للطلبات",ty:"tel",ltr:1,ph:"+965 ..."},
- {id:"email",t:"الإيميل الرسمي",ty:"email",ltr:1,ph:"info@..."},
+ {id:"slogan",t:"عندكم شعار كلامي (سلوقن)؟ أو تبينا نقترح",ty:"text",ph:"مثلاً: طاقتك من الشمس"},
+ {id:"team",t:"كم واحد بالفريق؟ وتبي نعرض الفريق بالموقع؟",ty:"text",ph:"٥ موظفين، إي نعرضهم / لا"},
+ {id:"certs",t:"شهادات أو وكالات أو اعتمادات (مثلاً من وزارة الكهرباء)",ty:"area",ph:"اكتبها، وإذا عندك صورها دزها بعدين"},
  {id:"areas",t:"وين تخدمون؟",ty:"checks",o:["كل الكويت","العاصمة","حولي","الفروانية","الأحمدي","الجهراء","مبارك الكبير","المزارع (الوفرة/العبدلي)","الجواخير","الشاليهات والمخيمات","خارج الكويت (خليجي)"],oth:1}
 ]},
 {id:"products",t:"المنتجات والخدمات",d:"عشان نرتب أقسام الموقع والمتجر ونعرف شنو نروّج.",q:[
@@ -168,6 +189,10 @@ const S = [
  {id:"best",t:"أكثر ٣ منتجات أو باقات تبي تبيعها الحين",ty:"area",h:"هذي اللي بنبرزها بالصفحة الرئيسية وبأول الإعلانات."},
  {id:"prices",t:"الأسعار تنعرض بالموقع؟",ty:"radio",o:["إي، كل الأسعار","بس المنتجات الصغيرة، والأنظمة «اطلب عرض سعر»","لا، كله «تواصل معنا»"]},
  {id:"packages",t:"عندكم باقات جاهزة؟ (مثلاً نظام بيت صغير، مزرعة، كشتة)",ty:"area",ph:"اسم الباقة: شنو فيها، والسعر إذا تبي ينعرض"},
+ {id:"pcount",t:"تقريباً كم منتج عندكم؟",ty:"radio",o:["أقل من ٢٠","٢٠ - ٥٠","٥٠ - ٢٠٠","أكثر من ٢٠٠"]},
+ {id:"pinfo",t:"شنو المعلومات اللي عندكم جاهزة لكل منتج؟",ty:"checks",h:"لكل منتج بالمتجر نحتاج: الاسم، صورة، السعر، المواصفات، الضمان.",o:["الاسم بالعربي والإنجليزي","صورة واضحة","السعر","المواصفات الفنية (واط، فولت، أمبير)","مدة الضمان","الكمية بالمخزون","كتالوج PDF من المصنع"]},
+ {id:"install_time",t:"كم ياخذ التركيب عادة من يوم الطلب؟",ty:"text",ph:"مثلاً: نظام بيت ٣-٥ أيام"},
+ {id:"aftersales",t:"خدمة ما بعد البيع: شنو تقدمون؟",ty:"area",ph:"زيارات متابعة، رقم طوارئ، فحص سنوي ..."},
  {id:"projects",t:"عندكم صور مشاريع خلصتوها ونقدر نعرضها؟",ty:"radio",o:["إي، عندي صور واجد","شوي","لا، نحتاج نصور","عندي بس لازم آخذ موافقة العملاء"]}
 ]},
 {id:"brand",t:"الهوية والتصميم",d:"اختار اللي يعجبك. إذا محتار بين اثنين اختار الأقرب واكتب بالملاحظات.",q:[
@@ -181,13 +206,33 @@ const S = [
  {id:"dislikes",t:"شي ما تبيه أبد بالتصميم؟",ty:"text",ph:"مثلاً: ألوان فاقعة، زحمة..."}
 ]},
 {id:"website",t:"الموقع",d:"futureenergykw.com والصفحات اللي تبيها.",q:[
+ {id:"includes",ty:"list",t:"شنو بيكون بموقعك",items:[
+  ["يطلع بمحركات البحث","مجهز لقوقل (SEO): عناوين ووصف لكل صفحة، خريطة الموقع، وتسجيله بـ Google Search Console."],
+  ["قوقل ماب والتقييمات","نجهز أو نضبط بروفايل Google Business عشان تطلعون بالخريطة وبحث «طاقة شمسية قريب مني»."],
+  ["سريع على الجوال","مصمم للجوال أول، ويفتح بسرعة حتى على نت ضعيف."],
+  ["آمن","شهادة SSL (القفل الأخضر) واستضافة وحماية ونسخ احتياطي."],
+  ["مربوط بالمتجر والنظام","المنتجات والطلبات من المتجر اللي سويناه لكم، والطلبات توصل لنظام المبيعات."],
+  ["واتساب بضغطة","زر واتساب بكل صفحة، ونماذج طلب عرض سعر ومعاينة."],
+  ["إيميلين على الدومين","على futureenergykw.com، تختار أسماءهم تحت."],
+  ["إحصائيات","تعرف كم واحد زار الموقع، ومن وين جوا، وشنو أكثر منتج انشاف."],
+  ["مظهر احترافي بالمشاركة","لما ينرسل الرابط بالواتساب تطلع صورة وعنوان مرتبين."],
+  ["عربي وإنجليزي","حسب اختيارك تحت."]
+ ]},
+ {id:"keywords",t:"شنو الكلمات اللي تتوقع العميل يكتبها بقوقل ويلقاك؟",ty:"area",h:"هذي نبني عليها محتوى الموقع عشان يطلع بالبحث.",ph:"طاقة شمسية الكويت، ألواح شمسية للمزارع، بطارية ليثيوم، كشافات شمسية ..."},
+ {id:"gbiz",t:"عندكم بروفايل على قوقل ماب (Google Business)؟",ty:"radio",o:["إي، باسم بيت الطاقة","إي، باسم طاقة المستقبل","لا، سووه لنا","ما أدري"]},
  {id:"goal",t:"شنو أهم شي تبي الموقع يسويه؟",ty:"checks",h:"اختار أهم شي أو اثنين.",o:["يجيب طلبات عروض أسعار","يبيع أونلاين","يحجز معاينة","يعرّف بالشركة ويبني ثقة","يعرض المشاريع","يسهّل التواصل بالواتساب"]},
  {id:"langs",t:"اللغات",ty:"radio",o:["عربي بس","عربي وإنجليزي","عربي وإنجليزي وأوردو/هندي للعمالة والمزارع"]},
  {id:"pages",t:"الصفحات اللي تبيها",ty:"checks",o:["الرئيسية","من نحن","المنتجات","الخدمات","المشاريع / أعمالنا","حاسبة التوفير الشمسي","اطلب عرض سعر","احجز معاينة","الأسئلة الشائعة","المدونة والنصايح","آراء العملاء","تواصل معنا","الضمان والسياسات"],oth:1},
  {id:"calc",t:"حاسبة تحسب للعميل كم لوح يحتاج وكم بيوفر؟",ty:"radio",o:["إي أكيد","بسيطة بس","لا"],h:"عندنا حاسبة العروض بنظامكم، نقدر نطلع منها نسخة للعملاء."},
- {id:"domain",t:"الدومين futureenergykw.com",ty:"radio",o:["مسجّل باسمي وعندي الدخول","مسجّل بس ما أدري وين","مو مسجّل للحين","أبي دومين .com.kw بعد"]},
- {id:"domain_where",t:"إذا مسجّل: وين؟",ty:"text",ph:"GoDaddy / Namecheap / شركة كويتية ..."},
- {id:"biz_email",t:"تبي إيميلات باسم الدومين؟ (info@ و sales@)",ty:"radio",o:["إي","لا، يكفي جيميل"]},
+ {id:"domain_note",ty:"info",t:"دومينك",txt:"futureenergykw.com",sub:"هذا الدومين اللي اخترناه لموقعكم، وعليه بيكون الموقع والمتجر والإيميلات."},
+ {id:"mail1",t:"الإيميل الأول على الدومين",ty:"mail",h:"بيكون لك إيميلين على نفس الدومين. اختار شنو أول اسم بكل واحد (الكلمة اللي قبل @).",sug:["info","sales","ismail","orders","support","hello"]},
+ {id:"mail1_who",t:"منو يستخدم الإيميل الأول؟",ty:"text",ph:"أنا / المبيعات / ..."},
+ {id:"mail2",t:"الإيميل الثاني على الدومين",ty:"mail",sug:["sales","info","ismail","orders","support","accounts"]},
+ {id:"mail2_who",t:"منو يستخدم الإيميل الثاني؟",ty:"text"},
+ {id:"mail_public",t:"أي إيميل ينعرض للعملاء بالموقع والحسابات؟",ty:"radio",o:["الأول","الثاني","الاثنين"]},
+ {id:"form_to",t:"رسايل «تواصل معنا» و«اطلب عرض سعر» وين توصل؟",ty:"checks",o:["الواتساب","الإيميل الأول","الإيميل الثاني","نظام المبيعات"]},
+ {id:"wa_btn",t:"زر واتساب عائم بكل صفحات الموقع؟",ty:"radio",o:["إي","لا"]},
+ {id:"policies",t:"سياسة الخصوصية والشروط والأحكام",ty:"radio",o:["اكتبوها لنا ونراجعها","عندنا جاهزة وبندزها"]},
  {id:"reviews",t:"عندكم آراء عملاء نقدر ننشرها؟",ty:"radio",o:["إي، مكتوبة","إي، فيديو","عندي سكرينات واتساب","لا للحين"]},
  {id:"faq",t:"أكثر أسئلة يسألونها العملاء",ty:"area",ph:"كم تكلفة نظام بيت؟ كم سنة يعيش اللوح؟ يشتغل بالغبار؟ ..."}
 ]},
@@ -216,6 +261,11 @@ const S = [
  {id:"ads_budget",t:"ميزانية الإعلانات بالشهر (بدون أتعابنا)",ty:"radio",o:["أقل من ٥٠ د.ك","٥٠ - ١٠٠ د.ك","١٠٠ - ٢٥٠ د.ك","أكثر من ٢٥٠ د.ك","نتناقش"]},
  {id:"dms",t:"منو يرد على الرسائل والتعليقات؟",ty:"radio",o:["أنا / موظفينا","ركاز ترد وتحول الطلبات لنا","مزيج"]},
  {id:"competitors",t:"منافسين أو حسابات بالمجال تتابعها",ty:"area",ph:"يوزرات الحسابات، وشنو يعجبك أو ما يعجبك فيها"},
+ {id:"bio",t:"شنو تبي ينكتب بالبايو؟",ty:"area",ph:"أو خلها علينا"},
+ {id:"highlights",t:"الهايلايت اللي تبيها بالبروفايل",ty:"checks",o:["المنتجات","المشاريع","الأسعار والباقات","آراء العملاء","طريقة الطلب","الضمان","الموقع والدوام","الأسئلة الشائعة"]},
+ {id:"fb_page",t:"صفحة الفيسبوك الحالية",ty:"radio",o:["نغير اسمها لطاقة المستقبل","نسوي صفحة جديدة","ما نبي فيسبوك"]},
+ {id:"dm_hours",t:"أوقات الرد على الرسايل",ty:"text",ph:"نفس الدوام / ٢٤ ساعة ..."},
+ {id:"ads_card",ty:"note",txt:"الإعلانات الممولة تندفع من حسابك أنت (تحط بطاقتك بنفسك بإعلانات ميتا)، وإحنا ندير الحملة بس."},
  {id:"seasons",t:"مواسم أو أوقات يزيد فيها البيع",ty:"text",ph:"الصيف، قبل الكشتات، انقطاع الكهرباء ..."}
 ]},
 {id:"audience",t:"العملاء والأهداف",d:"عشان نكلم الشخص الصح بالرسالة الصح.",q:[
@@ -230,6 +280,8 @@ const S = [
  {id:"accounts",t:"الحسابات اللي عندك دخول عليها",ty:"checks",o:["انستقرام","فيسبوك / ميتا بزنس","تيك توك","سناب","قوقل بزنس","لوحة الدومين","بوابة الدفع"]},
  {id:"contact",t:"منو الشخص اللي نتواصل معه يومياً؟ (الاسم والرقم)",ty:"text"},
  {id:"approve",t:"منو يعتمد التصاميم والبوستات قبل النشر؟",ty:"radio",o:["أنا بس","أنا أو الشخص اللي فوق","ركاز تعتمد وأنا أشوف بعدين"]},
+ {id:"meet",t:"شلون تحب نتواصل ونتابع الشغل؟",ty:"checks",o:["قروب واتساب","مكالمة أسبوعية","اجتماع بالمحل","تقرير شهري"]},
+ {id:"best_time",t:"أحسن وقت نكلمك فيه",ty:"text",ph:"مثلاً: بعد ٤ العصر"},
  {id:"launch",t:"متى تبي الموقع يطلع؟",ty:"date"},
  {id:"notes",t:"أي شي ثاني تبي تقوله؟",ty:"area"}
 ]}
@@ -265,6 +317,8 @@ function field(q){
  const ph=q.ph?` placeholder="${esc(q.ph)}"`:"",cl=q.ltr?' class="ltr"':"";
  switch(q.ty){
   case "text":case "tel":case "email":case "url":return `<input type="${q.ty}" id="${q.id}" name="${q.id}"${ph}${cl}>`;
+  case "mail":return `<div class="mail"><input type="text" id="${q.id}" name="${q.id}" class="ltr" placeholder="info" autocapitalize="off" spellcheck="false" inputmode="email"><span class="at">@futureenergykw.com</span></div><div class="opts sug">${q.sug.map(x=>`<button type="button" class="chip-b" data-for="${q.id}" data-v="${x}">${x}@</button>`).join("")}</div>`;
+  case "list":return "";
   case "date":return `<input type="date" id="${q.id}" name="${q.id}">`;
   case "area":return `<textarea id="${q.id}" name="${q.id}"${ph}></textarea>`;
   case "radio":return chips(q,"radio");
@@ -276,18 +330,20 @@ function field(q){
  }
  return "";
 }
-f.innerHTML=S.map((s,i)=>`<section id="s-${s.id}"><div class="sh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.t}</h2></div><p class="sd">${s.d}</p><div class="card">${s.q.map(q=>q.ty==="note"?`<div class="q"><div class="note">${esc(q.txt)}</div></div>`:`<div class="q" data-q="${q.id}">${["text","tel","email","url","date","area"].includes(q.ty)?`<label for="${q.id}">${esc(q.t)}</label>`:`<div class="lbl">${esc(q.t)}</div>`}${q.h?`<p class="hint">${esc(q.h)}</p>`:""}${q.pre?`<p class="pre">${esc(q.pre)}</p>`:""}${field(q)}</div>`).join("")}</div></section>`).join("");
+f.innerHTML=S.map((s,i)=>`<section id="s-${s.id}"><div class="sh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.t}</h2></div><p class="sd">${s.d}</p><div class="card">${s.q.map(q=>q.ty==="list"?`<div class="q"><div class="lbl">${esc(q.t)}</div><ul class="inc">${q.items.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul></div>`:q.ty==="info"?`<div class="q"><div class="info"><small>${esc(q.t)}</small><b class="en">${esc(q.txt)}</b><p>${esc(q.sub)}</p></div></div>`:q.ty==="note"?`<div class="q"><div class="note">${esc(q.txt)}</div></div>`:`<div class="q" data-q="${q.id}">${["text","tel","email","url","date","area","mail"].includes(q.ty)?`<label for="${q.id}">${esc(q.t)}</label>`:`<div class="lbl">${esc(q.t)}</div>`}${q.h?`<p class="hint">${esc(q.h)}</p>`:""}${q.pre?`<p class="pre">${esc(q.pre)}</p>`:""}${field(q)}</div>`).join("")}</div></section>`).join("");
 nav.innerHTML=S.map(s=>`<a href="#s-${s.id}" data-s="${s.id}">${s.t}</a>`).join("");
 // state
 function collect(){const o={};new FormData(f).forEach((v,k)=>{if(v==="")return;if(k in o){o[k]=[].concat(o[k],v)}else o[k]=v});return o}
 function restore(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){d={}}
  for(const[k,v]of Object.entries(d)){const vals=[].concat(v);f.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{if(el.type==="radio"||el.type==="checkbox")el.checked=vals.includes(el.value);else el.value=vals[0]})}}
-function answered(q,d){if(q.ty==="note")return null;const v=d[q.id];return v!==undefined&&v!==""}
+function answered(q,d){if(q.ty==="note"||q.ty==="info"||q.ty==="list")return null;const v=d[q.id];return v!==undefined&&v!==""}
 function update(){const d=collect();let tot=0,ok=0;
  S.forEach(s=>{let st=0,so=0;s.q.forEach(q=>{const a=answered(q,d);if(a===null)return;st++;tot++;if(a){so++;ok++}});nav.querySelector(`[data-s="${s.id}"]`).classList.toggle("done",so>=Math.ceil(st*.6))});
  const p=Math.round(ok/tot*100);document.getElementById("bar").style.width=p+"%";document.getElementById("pct").textContent=p+"%";
  f.querySelectorAll(".other").forEach(el=>{const n=el.name.replace("__other","");const c=f.querySelector(`[name="${n}"][value="__other"]`);el.classList.toggle("show",c&&c.checked)});
  try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById("saved").textContent="إجاباتك محفوظة على هالجهاز ✓"}catch(e){}}
+f.addEventListener("click",e=>{const b=e.target.closest(".chip-b");if(!b)return;const i=document.getElementById(b.dataset.for);i.value=b.dataset.v;update()});
+f.addEventListener("input",e=>{if(e.target.closest(".mail"))e.target.value=e.target.value.replace(/[^a-zA-Z0-9._-]/g,"").toLowerCase()});
 f.addEventListener("input",update);f.addEventListener("change",update);
 restore();update();
 // active nav
@@ -296,7 +352,7 @@ document.querySelectorAll("section").forEach(s=>io.observe(s));
 // output
 function label(q,v){const L={palette:PALETTES,font:FONTS,theme:THEMES,style:STYLES}[q.ty];if(L){const it=L.find(x=>x.v===v);return it?it.n:v}return v}
 function text(){const d=collect();const out=["*استبيان طاقة المستقبل*",""];
- S.forEach((s,i)=>{const lines=[];s.q.forEach(q=>{if(q.ty==="note"||!answered(q,d))return;let v=[].concat(d[q.id]).map(x=>x==="__other"?(d[q.id+"__other"]||"غير ذلك"):x==="custom"?`ألوان خاصة ${d[q.id+"__c1"]} و ${d[q.id+"__c2"]}`:label(q,x));lines.push(`▫️ ${q.t}\n${v.join("، ")}`)});
+ S.forEach((s,i)=>{const lines=[];s.q.forEach(q=>{if(["note","info","list"].includes(q.ty)||!answered(q,d))return;let v=[].concat(d[q.id]).map(x=>x==="__other"?(d[q.id+"__other"]||"غير ذلك"):x==="custom"?`ألوان خاصة ${d[q.id+"__c1"]} و ${d[q.id+"__c2"]}`:q.ty==="mail"?x.trim().toLowerCase()+"@futureenergykw.com":label(q,x));lines.push(`▫️ ${q.t}\n${v.join("، ")}`)});
   if(lines.length)out.push(`*${i+1}. ${s.t}*`,...lines,"")});
  return out.join("\n").trim()}
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
