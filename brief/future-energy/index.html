@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استبيان مشروع طاقة المستقبل | ركاز تك</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" href="/assets/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Sora:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Tajawal:wght@400;700&family=Cairo:wght@400;700&family=Almarai:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Alexandria:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1A3A;--blue:#2D7CFF;--ink:#0B1A3A;--mute:#5b6684;--line:rgba(11,26,58,.1);--bg:#fbfbfd;--ar:"Readex Pro",system-ui,sans-serif;--en:"Sora",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ar);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,251,253,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.top b{font-size:14px;font-weight:600;white-space:nowrap}
+.bar{flex:1;height:6px;border-radius:9px;background:#e8ecf5;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#5CC8FF);border-radius:9px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.pct{font:600 12px var(--en);color:var(--mute);min-width:36px;text-align:left}
+.nav{max-width:760px;margin:0 auto;padding:0 20px 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mute);text-decoration:none;transition:.2s}
+.nav a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav a.done::after{content:" ✓";color:#16a34a}
+.nav a.on.done::after{color:#7ee2a2}
+main{max-width:760px;margin:0 auto;padding:28px 20px 40px}
+.hero{padding:22px 0 8px}
+.hero small{display:inline-block;font-size:12.5px;color:var(--blue);background:#eaf1ff;padding:4px 10px;border-radius:999px;font-weight:500}
+.hero h1{font-size:clamp(26px,6vw,36px);line-height:1.25;margin:14px 0 10px;font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--mute);margin:0 0 6px;max-width:58ch}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.tip{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13.5px;color:var(--mute)}
+.tip b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+@media(max-width:560px){.tips{grid-template-columns:1fr}}
+section{margin-top:34px}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sh .n{font:600 13px var(--en);color:var(--blue)}
+.sh h2{font-size:22px;margin:0;font-weight:700}
+.sd{color:var(--mute);font-size:14.5px;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:6px 18px;box-shadow:0 10px 30px -24px rgba(11,26,58,.35)}
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q>label,.q>.lbl{display:block;font-weight:600;font-size:15.5px;margin-bottom:4px}
+.q .hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+.q .pre{font-size:12.5px;color:#0f7a4a;background:#eafaf1;border-radius:10px;padding:6px 10px;margin:0 0 10px;display:inline-block}
+input[type=text],input[type=tel],input[type=email],input[type=url],input[type=date],textarea,select{width:100%;background:#f6f8fc;border:1px solid transparent;border-radius:14px;padding:12px 14px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s;min-height:48px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,select:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 4px rgba(45,124,255,.12)}
+.ltr{direction:ltr;text-align:left}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;background:#f3f6fb;border:1px solid transparent;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;user-select:none}
+.chip span:active{transform:scale(.97)}
+.chip input:checked+span{background:#eaf1ff;border-color:var(--blue);color:#0a3fa8;font-weight:500}
+.chip input:checked+span::before{content:"✓";font-size:12px}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(45,124,255,.2)}
+.other{margin-top:10px;display:none}
+.other.show{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.vc{position:relative;cursor:pointer;display:block}
+.vc input{position:absolute;opacity:0;pointer-events:none}
+.vc .box{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:border-color .2s,transform .2s,box-shadow .2s;height:100%}
+.vc:hover .box{transform:translateY(-2px);box-shadow:0 14px 28px -20px rgba(11,26,58,.5)}
+.vc input:checked+.box{border-color:var(--blue);box-shadow:0 0 0 4px rgba(45,124,255,.14)}
+.vc input:checked+.box .cap::after{content:"✓ مختار";float:left;font-size:12px;color:var(--blue);font-weight:600}
+.vc input:focus-visible+.box{box-shadow:0 0 0 4px rgba(45,124,255,.25)}
+.cap{padding:10px 12px;font-size:14px;font-weight:600}
+.cap small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.sw{display:flex;height:64px}.sw i{flex:1}
+.fs{padding:16px 14px 6px;font-size:22px;line-height:1.4;min-height:88px}
+.fs em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);margin-top:4px}
+.mock{height:120px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.mock .h{height:10px;border-radius:5px;width:55%}
+.mock .l{height:6px;border-radius:3px;width:85%;opacity:.5}
+.mock .row{display:flex;gap:6px;margin-top:auto}
+.mock .row i{flex:1;height:34px;border-radius:8px}
+.mock .bt{width:64px;height:20px;border-radius:999px}
+.style-ill{height:110px;display:grid;place-items:center;font-size:20px;font-weight:700}
+.custom{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.custom input[type=color]{width:46px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px;cursor:pointer}
+.note{font-size:13.5px;background:#fff8e6;border:1px solid #f6e1a6;color:#7a5600;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.send{margin-top:40px;background:var(--navy);color:#fff;border-radius:26px;padding:26px 22px;text-align:center}
+.send h2{margin:0 0 6px;font-size:22px}
+.send p{margin:0 auto 18px;color:#c6d1ea;font-size:14.5px;max-width:48ch}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:15.5px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:#25D366;color:#06341a}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn svg{width:20px;height:20px}
+.saved{font-size:12.5px;color:#9fb0d4;margin-top:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;transition:.3s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rkz-wrap{text-align:center;margin:28px 0 6px}
+.rkz{display:inline-flex;align-items:center;gap:9px;direction:ltr;text-decoration:none;background:#fff;border:1px solid #dfe6f7;border-radius:999px;padding:8px 16px 8px 14px;box-shadow:0 6px 18px -12px rgba(11,26,58,.45);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;position:relative;overflow:hidden}
+.rkz span{font-family:var(--en);font-size:11.5px;letter-spacing:.4px;color:#5b6785;font-weight:500}
+.rkz img{height:17px;width:auto;display:block}
+.rkz::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(45,124,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease}
+.rkz:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(11,26,58,.55)}
+.rkz:hover::after{transform:translateX(120%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in"><b>طاقة المستقبل</b><div class="bar"><i id="bar"></i></div><span class="pct en" id="pct">0%</span></div>
+  <nav class="nav" id="nav"></nav>
+</div>
+<main>
+  <div class="hero">
+    <small>استبيان بداية المشروع</small>
+    <h1>هلا إسماعيل 👋<br>خلنا نبني طاقة المستقبل صح من أول يوم</h1>
+    <p>هالأسئلة تعطينا كل اللي نحتاجه للموقع والسوشيال ميديا وضبط المتجر الإلكتروني. اختار اللي يناسبك، واللي ما تعرفه خله فاضي أو اكتب «ما أدري» ونتناقش فيه.</p>
+    <div class="tips">
+      <div class="tip"><b>يحفظ لحاله</b>تقدر تطلع وترجع تكمل من نفس الجهاز.</div>
+      <div class="tip"><b>حوالي ١٥ دقيقة</b>والأسئلة كلها اختيارية.</div>
+      <div class="tip"><b>بالأخير زر واحد</b>يرسل إجاباتك لنا على الواتساب.</div>
+    </div>
+  </div>
+  <form id="f" autocomplete="on" onsubmit="return false"></form>
+  <div class="send" id="send">
+    <h2>خلصت؟ أرسل إجاباتك</h2>
+    <p>الزر يفتح الواتساب ورسالة فيها كل إجاباتك جاهزة، اضغط إرسال بس. بعدها دز لنا الملفات (الشعار والصور) بنفس المحادثة.</p>
+    <div class="btns">
+      <button type="button" class="btn wa" id="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>أرسل على الواتساب</button>
+      <button type="button" class="btn ghost" id="copy">انسخ الإجابات</button>
+      <button type="button" class="btn ghost" id="dl">نزّلها كملف</button>
+    </div>
+    <div class="saved" id="saved">إجاباتك محفوظة على هالجهاز</div>
+  </div>
+  <div class="rkz-wrap"><a class="rkz" href="https://rakaztech.com" target="_blank" rel="noopener" aria-label="Powered by Rakaz Tech"><span>Powered by</span><img src="rakaz-logo.png" alt="Rakaz Tech" width="68" height="17"></a></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const WA = "96555323123";
+const KEY = "rakaz-brief-future-energy-v1";
+const P = (n,c)=>({n,c});
+const S = [
+{id:"company",t:"معلومات الشركة",d:"الأساسيات اللي تنكتب بالموقع والفوتر والبايو.",q:[
+ {id:"legal_ar",t:"الاسم التجاري الرسمي بالعربي",ty:"text",h:"مثل ما هو مكتوب بالرخصة بالضبط.",ph:"شركة طاقة المستقبل ..."},
+ {id:"legal_en",t:"الاسم بالإنجليزي",ty:"text",ltr:1,ph:"Future Energy ..."},
+ {id:"rename",t:"تغيير الاسم من «بيت الطاقة» إلى «طاقة المستقبل» خلص رسمياً؟",ty:"radio",o:["إي، الرخصة الجديدة طلعت","بالإجراءات","لا، للحين بيت الطاقة رسمياً"]},
+ {id:"old_name",t:"تبي نذكر إنكم «سابقاً بيت الطاقة» عشان العملاء القدام يعرفونكم؟",ty:"radio",o:["إي، لفترة مؤقتة","إي، دايماً","لا، نبدأ باسم جديد بالكامل"]},
+ {id:"cr",t:"رقم السجل التجاري ورقم الرخصة",ty:"text",h:"قوانين التجارة تطلب يبينون بالموقع والحسابات.",ph:"السجل: ...  الرخصة: ..."},
+ {id:"since",t:"من متى تشتغلون بالمجال؟",ty:"text",ph:"مثلاً: من ٢٠٢٠"},
+ {id:"about",t:"عرّفنا عليكم بسطرين: شنو تسوون وشنو اللي يميزكم عن غيركم؟",ty:"area",ph:"نوفر ونركب أنظمة طاقة شمسية للبيوت والمزارع، وميزتنا ..."},
+ {id:"address",t:"عنوان المحل أو المعرض",ty:"text",ph:"المنطقة، القطعة، الشارع، المبنى"},
+ {id:"maps",t:"رابط اللوكيشن على قوقل ماب",ty:"url",ltr:1,ph:"https://maps.app.goo.gl/..."},
+ {id:"hours",t:"أوقات الدوام",ty:"text",ph:"السبت - الخميس ٩ص - ١٠م، الجمعة ٤م - ١٠م"},
+ {id:"phone",t:"أرقام التواصل اللي تنعرض للعملاء",ty:"text",ltr:1,ph:"+965 ..."},
+ {id:"wa",t:"رقم الواتساب للطلبات",ty:"tel",ltr:1,ph:"+965 ..."},
+ {id:"email",t:"الإيميل الرسمي",ty:"email",ltr:1,ph:"info@..."},
+ {id:"areas",t:"وين تخدمون؟",ty:"checks",o:["كل الكويت","العاصمة","حولي","الفروانية","الأحمدي","الجهراء","مبارك الكبير","المزارع (الوفرة/العبدلي)","الجواخير","الشاليهات والمخيمات","خارج الكويت (خليجي)"],oth:1}
+]},
+{id:"products",t:"المنتجات والخدمات",d:"عشان نرتب أقسام الموقع والمتجر ونعرف شنو نروّج.",q:[
+ {id:"cats",t:"شنو الأقسام اللي تبيعونها؟",ty:"checks",pre:"من الهايلايت الحالي: ألواح الطاقة، الإضاءة، الشحن والبطاريات",o:["ألواح طاقة شمسية","انفيرترات","بطاريات تخزين","محطات شحن متنقلة (باور ستيشن)","إضاءة وكشافات شمسية","إنارة شوارع وأسوار","مضخات مياه شمسية","سخانات شمسية","مكيفات ومراوح شمسية","كاميرات مراقبة شمسية","شواحن سيارات كهربائية","كيابل وإكسسوارات وقواعد"],oth:1},
+ {id:"services",t:"والخدمات؟",ty:"checks",o:["معاينة الموقع","تصميم النظام وحساب الأحمال","توريد فقط","توريد وتركيب","صيانة","تنظيف الألواح","عقود صيانة سنوية","استشارة","مشاريع شركات وجهات"],oth:1},
+ {id:"free_visit",t:"المعاينة مجانية؟",ty:"radio",o:["مجانية","برسوم تنخصم من الطلب","برسوم ثابتة","حسب المنطقة"]},
+ {id:"brands",t:"الماركات اللي تبيعونها أو وكلاء لها",ty:"text",ph:"اكتب الأسماء"},
+ {id:"warranty",t:"الضمان اللي تعطونه",ty:"area",ph:"الألواح: ...  الانفيرتر: ...  التركيب: ..."},
+ {id:"best",t:"أكثر ٣ منتجات أو باقات تبي تبيعها الحين",ty:"area",h:"هذي اللي بنبرزها بالصفحة الرئيسية وبأول الإعلانات."},
+ {id:"prices",t:"الأسعار تنعرض بالموقع؟",ty:"radio",o:["إي، كل الأسعار","بس المنتجات الصغيرة، والأنظمة «اطلب عرض سعر»","لا، كله «تواصل معنا»"]},
+ {id:"packages",t:"عندكم باقات جاهزة؟ (مثلاً نظام بيت صغير، مزرعة، كشتة)",ty:"area",ph:"اسم الباقة: شنو فيها، والسعر إذا تبي ينعرض"},
+ {id:"projects",t:"عندكم صور مشاريع خلصتوها ونقدر نعرضها؟",ty:"radio",o:["إي، عندي صور واجد","شوي","لا، نحتاج نصور","عندي بس لازم آخذ موافقة العملاء"]}
+]},
+{id:"brand",t:"الهوية والتصميم",d:"اختار اللي يعجبك. إذا محتار بين اثنين اختار الأقرب واكتب بالملاحظات.",q:[
+ {id:"logo",t:"الشعار الجديد",ty:"radio",o:["معتمد وعندي الملف الأصلي (AI / SVG / PDF)","معتمد بس عندي صورة بس","أبي تعديل عليه","أبي شعار جديد"]},
+ {id:"theme",t:"الثيم العام للموقع",ty:"theme"},
+ {id:"palette",t:"الألوان",ty:"palette",h:"الأول هو نفس ألوان نظام المبيعات اللي سويناه لكم."},
+ {id:"font",t:"الخط العربي",ty:"font",h:"شوف شكل الكلام بكل خط واختار."},
+ {id:"style",t:"الإحساس اللي تبي الناس تحسه أول ما تفتح الموقع",ty:"style"},
+ {id:"photos",t:"نوع الصور",ty:"checks",o:["صور حقيقية من مشاريعنا","صور منتجات على خلفية بيضاء","صور فريق العمل وهو يركب","صور بيوت ومزارع كويتية","رسومات وأيقونات بسيطة","فيديوهات قصيرة"]},
+ {id:"likes",t:"مواقع أو حسابات يعجبك شكلها (أي مجال)",ty:"area",ltr:0,ph:"حط الروابط، وقول شنو عجبك فيها"},
+ {id:"dislikes",t:"شي ما تبيه أبد بالتصميم؟",ty:"text",ph:"مثلاً: ألوان فاقعة، زحمة..."}
+]},
+{id:"website",t:"الموقع",d:"futureenergykw.com والصفحات اللي تبيها.",q:[
+ {id:"goal",t:"شنو أهم شي تبي الموقع يسويه؟",ty:"checks",h:"اختار أهم شي أو اثنين.",o:["يجيب طلبات عروض أسعار","يبيع أونلاين","يحجز معاينة","يعرّف بالشركة ويبني ثقة","يعرض المشاريع","يسهّل التواصل بالواتساب"]},
+ {id:"langs",t:"اللغات",ty:"radio",o:["عربي بس","عربي وإنجليزي","عربي وإنجليزي وأوردو/هندي للعمالة والمزارع"]},
+ {id:"pages",t:"الصفحات اللي تبيها",ty:"checks",o:["الرئيسية","من نحن","المنتجات","الخدمات","المشاريع / أعمالنا","حاسبة التوفير الشمسي","اطلب عرض سعر","احجز معاينة","الأسئلة الشائعة","المدونة والنصايح","آراء العملاء","تواصل معنا","الضمان والسياسات"],oth:1},
+ {id:"calc",t:"حاسبة تحسب للعميل كم لوح يحتاج وكم بيوفر؟",ty:"radio",o:["إي أكيد","بسيطة بس","لا"],h:"عندنا حاسبة العروض بنظامكم، نقدر نطلع منها نسخة للعملاء."},
+ {id:"domain",t:"الدومين futureenergykw.com",ty:"radio",o:["مسجّل باسمي وعندي الدخول","مسجّل بس ما أدري وين","مو مسجّل للحين","أبي دومين .com.kw بعد"]},
+ {id:"domain_where",t:"إذا مسجّل: وين؟",ty:"text",ph:"GoDaddy / Namecheap / شركة كويتية ..."},
+ {id:"biz_email",t:"تبي إيميلات باسم الدومين؟ (info@ و sales@)",ty:"radio",o:["إي","لا، يكفي جيميل"]},
+ {id:"reviews",t:"عندكم آراء عملاء نقدر ننشرها؟",ty:"radio",o:["إي، مكتوبة","إي، فيديو","عندي سكرينات واتساب","لا للحين"]},
+ {id:"faq",t:"أكثر أسئلة يسألونها العملاء",ty:"area",ph:"كم تكلفة نظام بيت؟ كم سنة يعيش اللوح؟ يشتغل بالغبار؟ ..."}
+]},
+{id:"store",t:"المتجر الإلكتروني",d:"المتجر جاهز، نبي نضبطه على شغلكم الحقيقي.",q:[
+ {id:"pay",t:"طرق الدفع",ty:"checks",o:["كي نت","فيزا / ماستر","Apple Pay","الدفع عند الاستلام","رابط دفع","تحويل بنكي","أقساط"],oth:1},
+ {id:"pay_acc",t:"عندكم حساب بوابة دفع؟",ty:"radio",o:["إي (اكتب اسم الشركة بالملاحظات)","لا، ساعدونا نفتح","ما أدري"]},
+ {id:"delivery",t:"التوصيل",ty:"checks",o:["توصيل مجاني فوق مبلغ معين","رسوم ثابتة","رسوم حسب المنطقة","استلام من المحل","التركيب يشمل التوصيل"],oth:1},
+ {id:"delivery_d",t:"تفاصيل التوصيل (المبالغ والمدة)",ty:"text",ph:"مثلاً: ٢ د.ك داخل الكويت، خلال ٢٤ ساعة، مجاني فوق ٥٠ د.ك"},
+ {id:"returns",t:"سياسة الاستبدال والاسترجاع",ty:"area",ph:"كم يوم؟ بأي شروط؟ المنتجات المستثناة؟"},
+ {id:"orders_to",t:"منو يستلم الطلبات ووين تبي التنبيه يوصل؟",ty:"checks",o:["واتساب","إيميل","إشعار بالنظام","مسج SMS"],oth:1},
+ {id:"orders_who",t:"اسم ورقم الشخص اللي يتابع الطلبات",ty:"text"},
+ {id:"stock_link",t:"تبي المخزون بالمتجر يرتبط بنظام المبيعات؟ (اللي ينباع بالمحل ينقص بالمتجر)",ty:"radio",o:["إي","لا، كل واحد بروحه"]},
+ {id:"catalog",t:"قائمة المنتجات والأسعار",ty:"radio",o:["عندي ملف إكسل","موجودة بالنظام","لازم أجهزها","صوروها من المحل"]},
+ {id:"promos",t:"تبي كوبونات وعروض؟",ty:"checks",o:["كود خصم","عروض المواسم (الصيف، رمضان، الأعياد)","خصم أول طلب","باقات بسعر خاص"]}
+]},
+{id:"social",t:"السوشيال ميديا",d:"حسابكم الحالي فيه ١٬٣٤٧ متابع وآخر بوست من أغسطس ٢٠٢٣، فخلنا نقرر شلون نبدأ.",q:[
+ {id:"ig_plan",t:"حساب الانستقرام @solarhome.kuwait",ty:"radio",h:"تغيير الاسم واليوزر يحافظ على المتابعين، والحساب الجديد يبدأ من صفر.",o:["نغير الاسم واليوزر لطاقة المستقبل (ننصح فيه)","نفتح حساب جديد ونخلي القديم","نفتح جديد ونقفل القديم"]},
+ {id:"handle",t:"اليوزر اللي تتمناه",ty:"text",ltr:1,ph:"@futureenergykw"},
+ {id:"platforms",t:"المنصات",ty:"checks",o:["انستقرام","تيك توك","سناب شات","فيسبوك","X (تويتر)","يوتيوب","قوقل بزنس (الخريطة والتقييمات)","واتساب بزنس (كتالوج)"]},
+ {id:"freq",t:"كم بوست بالأسبوع تبي؟",ty:"radio",o:["٢ بالأسبوع","٣ بالأسبوع","٤-٥ بالأسبوع","يومي"]},
+ {id:"content",t:"نوع المحتوى",ty:"checks",o:["تعريف بالمنتجات","قبل وبعد التركيب","فيديو تركيب بالموقع","نصايح توفير الكهرباء","أسئلة وأجوبة","تجارب العملاء","عروض وخصومات","مقارنات بين المنتجات","ترند وفلوقات خفيفة"],oth:1},
+ {id:"face",t:"أحد منكم يطلع بالفيديوهات؟",ty:"radio",o:["إي، أنا","إي، أحد الموظفين","صوت بس بدون وجه","لا، بدون وجوه"]},
+ {id:"shoot",t:"نقدر نجي نصور بالمحل وبالمشاريع؟",ty:"radio",o:["إي، تنسيق مسبق","مرة بالشهر","لا، أنا أدز لكم الصور والفيديوهات"]},
+ {id:"tone",t:"أسلوب الكلام",ty:"radio",o:["كويتي قريب وودي","رسمي ومحترف","مزيج: رسمي بالبوستات وكويتي بالريلز"]},
+ {id:"ads",t:"إعلانات ممولة",ty:"radio",o:["إي، ميزانية شهرية ثابتة","بالمواسم بس","لا للحين"]},
+ {id:"ads_budget",t:"ميزانية الإعلانات بالشهر (بدون أتعابنا)",ty:"radio",o:["أقل من ٥٠ د.ك","٥٠ - ١٠٠ د.ك","١٠٠ - ٢٥٠ د.ك","أكثر من ٢٥٠ د.ك","نتناقش"]},
+ {id:"dms",t:"منو يرد على الرسائل والتعليقات؟",ty:"radio",o:["أنا / موظفينا","ركاز ترد وتحول الطلبات لنا","مزيج"]},
+ {id:"competitors",t:"منافسين أو حسابات بالمجال تتابعها",ty:"area",ph:"يوزرات الحسابات، وشنو يعجبك أو ما يعجبك فيها"},
+ {id:"seasons",t:"مواسم أو أوقات يزيد فيها البيع",ty:"text",ph:"الصيف، قبل الكشتات، انقطاع الكهرباء ..."}
+]},
+{id:"audience",t:"العملاء والأهداف",d:"عشان نكلم الشخص الصح بالرسالة الصح.",q:[
+ {id:"who",t:"منو عملاءكم الأساسيين؟",ty:"checks",o:["أصحاب البيوت","المزارع","الجواخير والإسطبلات","الشاليهات","المخيمات والكشتات","الدواوين","المحلات والشركات","المقاولين","الجهات الحكومية"],oth:1},
+ {id:"why_buy",t:"ليش الناس تشتري منكم؟ وليش يترددون؟",ty:"area",ph:"يشترون عشان ... ويترددون عشان السعر / الثقة / ..."},
+ {id:"goals",t:"شنو النجاح بالنسبة لك بعد ٣ شهور؟",ty:"checks",o:["طلبات أكثر بالواتساب","مبيعات من المتجر","متابعين أكثر","مشاريع شركات أكبر","اسم معروف بالسوق"],oth:1},
+ {id:"target",t:"رقم تبي توصله (اختياري)",ty:"text",ph:"مثلاً: ٢٠ طلب بالشهر"}
+]},
+{id:"handover",t:"الملفات والدخول",d:"اللي نحتاجه منك عشان نبدأ.",q:[
+ {id:"files",t:"شنو تقدر تدز لنا؟",ty:"checks",h:"دزها بنفس محادثة الواتساب بعد ما ترسل الإجابات.",o:["الشعار (الملف الأصلي)","صور المنتجات","صور وفيديوهات المشاريع","قائمة الأسعار","الرخصة والسجل التجاري","كتالوجات الماركات","شهادات أو وكالات"]},
+ {id:"access_note",t:"الدخول على الحسابات",ty:"note",txt:"لا تكتب أي كلمة سر هني ولا بالواتساب. بنرتب معك دخول آمن (نضيف حساب ركاز كمسؤول بالميتا بزنس، ونفس الشي للدومين وبوابة الدفع)."},
+ {id:"accounts",t:"الحسابات اللي عندك دخول عليها",ty:"checks",o:["انستقرام","فيسبوك / ميتا بزنس","تيك توك","سناب","قوقل بزنس","لوحة الدومين","بوابة الدفع"]},
+ {id:"contact",t:"منو الشخص اللي نتواصل معه يومياً؟ (الاسم والرقم)",ty:"text"},
+ {id:"approve",t:"منو يعتمد التصاميم والبوستات قبل النشر؟",ty:"radio",o:["أنا بس","أنا أو الشخص اللي فوق","ركاز تعتمد وأنا أشوف بعدين"]},
+ {id:"launch",t:"متى تبي الموقع يطلع؟",ty:"date"},
+ {id:"notes",t:"أي شي ثاني تبي تقوله؟",ty:"area"}
+]}
+];
+const PALETTES=[
+ {v:"navy_gold",n:"كحلي وذهبي",d:"نفس نظام المبيعات",c:["#0B1F4B","#E3A21A","#F6F7FB"]},
+ {v:"green",n:"أخضر طاقة نظيفة",d:"بيئي وهادي",c:["#0F5132","#7BC043","#F3F8EF"]},
+ {v:"sky_sun",n:"سماوي وشمسي",d:"منعش ومشرق",c:["#0A4D8C","#FFB703","#EAF4FF"]},
+ {v:"black_orange",n:"أسود وبرتقالي",d:"فخم وقوي",c:["#141414","#F28C28","#FAFAFA"]},
+ {v:"white_emerald",n:"أبيض وزمردي",d:"بسيط ونظيف",c:["#FFFFFF","#10B981","#0F172A"]},
+ {v:"teal_yellow",n:"تيل وأصفر",d:"حديث ومختلف",c:["#0E6E73","#F5C518","#F2FBFB"]}
+];
+const FONTS=[
+ {v:"Readex Pro",n:"ريدكس"},{v:"IBM Plex Sans Arabic",n:"آي بي إم بلكس"},{v:"Tajawal",n:"تجوال"},
+ {v:"Cairo",n:"القاهرة"},{v:"Almarai",n:"المراعي"},{v:"Noto Kufi Arabic",n:"نوتو كوفي"},{v:"Alexandria",n:"الإسكندرية"}
+];
+const THEMES=[
+ {v:"light",n:"فاتح",d:"أبيض ونظيف",bg:"#fff",fg:"#0B1A3A",card:"#eef2f8",acc:"#E3A21A"},
+ {v:"dark",n:"داكن",d:"فخم وتقني",bg:"#0B1A3A",fg:"#fff",card:"#16264d",acc:"#E3A21A"},
+ {v:"mixed",n:"مزيج",d:"أقسام فاتحة وداكنة",bg:"linear-gradient(#0B1A3A 0 45%,#fff 45%)",fg:"#fff",card:"#eef2f8",acc:"#E3A21A"}
+];
+const STYLES=[
+ {v:"modern",n:"عصري وبسيط",d:"مساحات بيضاء، كلام قليل",st:"background:#f6f8fc;color:#0B1A3A;font-weight:500"},
+ {v:"premium",n:"فخم",d:"ألوان داكنة وتفاصيل ذهبية",st:"background:#111;color:#E3B34A;letter-spacing:.02em"},
+ {v:"tech",n:"تقني حديث",d:"أرقام وحركة وتدرجات",st:"background:linear-gradient(135deg,#0A4D8C,#11a3c9);color:#fff"},
+ {v:"friendly",n:"قريب وودي",d:"ألوان دافية وصور ناس",st:"background:#fff3e0;color:#9a4b00"}
+];
+const f=document.getElementById("f"),nav=document.getElementById("nav");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(q,type){return `<div class="opts">${q.o.map(o=>`<label class="chip"><input type="${type}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}${q.oth?`<label class="chip"><input type="${type}" name="${q.id}" value="__other"><span>غير ذلك</span></label>`:""}</div>${q.oth?`<input type="text" class="other" name="${q.id}__other" placeholder="اكتب هني">`:""}`}
+function vcards(q,items,inner){return `<div class="grid">${items.map(it=>`<label class="vc"><input type="radio" name="${q.id}" value="${esc(it.v)}"><div class="box">${inner(it)}<div class="cap">${esc(it.n)}<small>${esc(it.d||"")}</small></div></div></label>`).join("")}</div>`}
+function field(q){
+ const ph=q.ph?` placeholder="${esc(q.ph)}"`:"",cl=q.ltr?' class="ltr"':"";
+ switch(q.ty){
+  case "text":case "tel":case "email":case "url":return `<input type="${q.ty}" id="${q.id}" name="${q.id}"${ph}${cl}>`;
+  case "date":return `<input type="date" id="${q.id}" name="${q.id}">`;
+  case "area":return `<textarea id="${q.id}" name="${q.id}"${ph}></textarea>`;
+  case "radio":return chips(q,"radio");
+  case "checks":return chips(q,"checkbox");
+  case "palette":return vcards(q,PALETTES,p=>`<div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join("")}</div>`)+`<div class="custom"><label class="chip"><input type="radio" name="${q.id}" value="custom"><span>ألوان خاصة</span></label><input type="color" name="${q.id}__c1" value="#0B1F4B" aria-label="اللون الأساسي"><input type="color" name="${q.id}__c2" value="#E3A21A" aria-label="اللون الثانوي"><span>اختار لونين</span></div>`;
+  case "font":return vcards(q,FONTS,x=>`<div class="fs" style="font-family:'${x.v}'">طاقة نظيفة لبيتك<em style="font-family:'${x.v}'">نوفر ونركب أنظمة الطاقة الشمسية بكل الكويت</em></div>`);
+  case "theme":return vcards(q,THEMES,t=>`<div class="mock" style="background:${t.bg}"><div class="h" style="background:${t.fg}"></div><div class="l" style="background:${t.fg}"></div><div class="bt" style="background:${t.acc}"></div><div class="row"><i style="background:${t.card}"></i><i style="background:${t.card}"></i><i style="background:${t.card}"></i></div></div>`);
+  case "style":return vcards(q,STYLES,s=>`<div class="style-ill" style="${s.st}">طاقة المستقبل</div>`);
+ }
+ return "";
+}
+f.innerHTML=S.map((s,i)=>`<section id="s-${s.id}"><div class="sh"><span class="n">${String(i+1).padStart(2,"0")}</span><h2>${s.t}</h2></div><p class="sd">${s.d}</p><div class="card">${s.q.map(q=>q.ty==="note"?`<div class="q"><div class="note">${esc(q.txt)}</div></div>`:`<div class="q" data-q="${q.id}">${["text","tel","email","url","date","area"].includes(q.ty)?`<label for="${q.id}">${esc(q.t)}</label>`:`<div class="lbl">${esc(q.t)}</div>`}${q.h?`<p class="hint">${esc(q.h)}</p>`:""}${q.pre?`<p class="pre">${esc(q.pre)}</p>`:""}${field(q)}</div>`).join("")}</div></section>`).join("");
+nav.innerHTML=S.map(s=>`<a href="#s-${s.id}" data-s="${s.id}">${s.t}</a>`).join("");
+// state
+function collect(){const o={};new FormData(f).forEach((v,k)=>{if(v==="")return;if(k in o){o[k]=[].concat(o[k],v)}else o[k]=v});return o}
+function restore(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){d={}}
+ for(const[k,v]of Object.entries(d)){const vals=[].concat(v);f.querySelectorAll(`[name="${CSS.escape(k)}"]`).forEach(el=>{if(el.type==="radio"||el.type==="checkbox")el.checked=vals.includes(el.value);else el.value=vals[0]})}}
+function answered(q,d){if(q.ty==="note")return null;const v=d[q.id];return v!==undefined&&v!==""}
+function update(){const d=collect();let tot=0,ok=0;
+ S.forEach(s=>{let st=0,so=0;s.q.forEach(q=>{const a=answered(q,d);if(a===null)return;st++;tot++;if(a){so++;ok++}});nav.querySelector(`[data-s="${s.id}"]`).classList.toggle("done",so>=Math.ceil(st*.6))});
+ const p=Math.round(ok/tot*100);document.getElementById("bar").style.width=p+"%";document.getElementById("pct").textContent=p+"%";
+ f.querySelectorAll(".other").forEach(el=>{const n=el.name.replace("__other","");const c=f.querySelector(`[name="${n}"][value="__other"]`);el.classList.toggle("show",c&&c.checked)});
+ try{localStorage.setItem(KEY,JSON.stringify(d));document.getElementById("saved").textContent="إجاباتك محفوظة على هالجهاز ✓"}catch(e){}}
+f.addEventListener("input",update);f.addEventListener("change",update);
+restore();update();
+// active nav
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id.slice(2)));const a=nav.querySelector(`[data-s="${e.target.id.slice(2)}"]`);a&&a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+// output
+function label(q,v){const L={palette:PALETTES,font:FONTS,theme:THEMES,style:STYLES}[q.ty];if(L){const it=L.find(x=>x.v===v);return it?it.n:v}return v}
+function text(){const d=collect();const out=["*استبيان طاقة المستقبل*",""];
+ S.forEach((s,i)=>{const lines=[];s.q.forEach(q=>{if(q.ty==="note"||!answered(q,d))return;let v=[].concat(d[q.id]).map(x=>x==="__other"?(d[q.id+"__other"]||"غير ذلك"):x==="custom"?`ألوان خاصة ${d[q.id+"__c1"]} و ${d[q.id+"__c2"]}`:label(q,x));lines.push(`▫️ ${q.t}\n${v.join("، ")}`)});
+  if(lines.length)out.push(`*${i+1}. ${s.t}*`,...lines,"")});
+ return out.join("\n").trim()}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+document.getElementById("wa").onclick=()=>{const t=text();if(t.split("\n").length<4){toast("جاوب على كم سؤال أول");return}window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,"_blank")};
+document.getElementById("copy").onclick=async()=>{try{await navigator.clipboard.writeText(text());toast("انسخت، الصقها بالواتساب")}catch(e){toast("ما قدرت أنسخ، جرب زر التنزيل")}};
+document.getElementById("dl").onclick=()=>{const b=new Blob([text()],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="استبيان-طاقة-المستقبل.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script>
+</body>
+</html>
