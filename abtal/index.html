@@ -216,7 +216,263 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 #game .pitch{height:clamp(240px,38vh,360px)}
 #game .opt{min-height:clamp(140px,24vh,220px);font-size:clamp(70px,11vh,110px)}
 }
-</style></head>
+</style>
+<style>
+/* ===== new games: my name, golden minute, duel, board (18 Dec) ===== */
+body{height:auto;min-height:100%}
+.t-indigo{background:linear-gradient(160deg,#a5b4fc,#4f46e5)}.t-rose{background:linear-gradient(160deg,#fda4af,#be123c)}.t-orange{background:linear-gradient(160deg,#fdba74,#c2410c)}.t-sky{background:linear-gradient(160deg,#7dd3fc,#0284c7)}
+.tile small .en{font-family:"Fredoka",sans-serif}
+/* my name */
+.nmtop{display:flex;align-items:center;gap:16px;margin-top:12px}
+.nmface{width:clamp(110px,15vw,170px);flex:none;position:relative}
+.nmmodel{flex:1;background:#fff;border-radius:28px;padding:8px 18px 12px;box-shadow:0 6px 0 rgba(0,0,0,.08);text-align:center;position:relative}
+.nmmodel small{display:block;font-size:clamp(16px,2vw,21px);font-weight:800;opacity:.6}
+.nmw{font-size:clamp(56px,10vw,112px);font-weight:800;color:var(--acc);line-height:1.15;display:inline-block}
+.nmw.en{font-family:"Fredoka",sans-serif;letter-spacing:2px}
+.nmmodel .say{position:absolute;top:50%;left:14px;margin-top:-35px}
+.slots{display:flex;justify-content:center;gap:clamp(6px,1.2vw,14px);margin:18px 0 4px;flex-wrap:wrap}
+.slot{width:clamp(56px,8.5vw,96px);height:clamp(70px,10.5vw,116px);border-radius:20px;background:rgba(255,255,255,.55);border:4px dashed var(--acc);display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6.5vw,74px);font-weight:800;color:var(--acc)}
+.slots.en .slot{font-family:"Fredoka",sans-serif}
+.slot .gh{opacity:.2;color:var(--ink)}
+.slot.hint{border-style:solid;border-color:#f59e0b;background:#fef3c7}
+.slot.fill{background:#fff;border-style:solid;border-color:#22c55e}
+.ntiles{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,1.6vw,18px);margin-top:16px}
+.ntile{width:clamp(74px,10.5vw,122px);height:clamp(74px,10.5vw,122px);border-radius:24px;background:linear-gradient(160deg,#fff,#eef2ff);box-shadow:0 7px 0 var(--acc);font-size:clamp(44px,7vw,78px);font-weight:800;color:var(--ink);line-height:1}
+.ntiles.en .ntile{font-family:"Fredoka",sans-serif}
+.ntile:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acc)}
+.ntile.used{visibility:hidden}
+.ntile.no{background:#fee2e2}
+.flyL{position:fixed;z-index:80;pointer-events:none;font-weight:800;color:var(--acc);display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .45s}
+.bigname{font-size:clamp(54px,9vw,90px);font-weight:800;color:var(--acc);line-height:1.15}
+.bigname.en{font-family:"Fredoka",sans-serif}
+/* golden minute */
+.tscene{background:linear-gradient(135deg,#1e1b4b,#4338ca);padding:14px 20px;display:flex;align-items:center;gap:18px;color:#fff}
+.tclock{width:clamp(84px,12vw,124px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(36px,5vw,54px);font-weight:800;background:conic-gradient(#facc15 calc(var(--p,100)*1%),rgba(255,255,255,.15) 0);position:relative;font-family:"Fredoka",sans-serif;flex:none}
+.tclock::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#312e81}
+.tclock b{position:relative}
+.tclock.hurry{background:conic-gradient(#ef4444 calc(var(--p,100)*1%),rgba(255,255,255,.15) 0)}
+.tmid{flex:1;font-size:clamp(20px,2.8vw,28px);font-weight:800}
+.tmid small{display:block;font-size:clamp(15px,1.9vw,19px);opacity:.8}
+.tscore{font-size:clamp(44px,7vw,72px);font-weight:800;font-family:"Fredoka",sans-serif;display:flex;align-items:center;gap:8px}
+.tscore span{display:inline-block}
+/* duel */
+.tug{display:flex;align-items:center;gap:12px;margin-top:10px;background:rgba(255,255,255,.88);border-radius:26px;padding:8px 14px;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.tface{width:clamp(62px,8.5vw,92px);flex:none;position:relative;text-align:center}
+.tface .pips{font-size:clamp(13px,1.6vw,17px);white-space:nowrap;margin-top:-4px}
+.rope{flex:1;height:14px;border-radius:99px;background:repeating-linear-gradient(90deg,#a16207 0 10px,#ca8a04 10px 20px);position:relative;box-shadow:inset 0 2px 0 rgba(0,0,0,.15)}
+.rope::before{content:"";position:absolute;right:50%;top:-14px;bottom:-14px;width:4px;margin-right:-2px;background:#fff;border-radius:4px;opacity:.9}
+.knot{position:absolute;top:50%;right:50%;width:44px;height:44px;margin:-22px -22px 0 0;border-radius:50%;background:#ef4444;border:5px solid #fff;box-shadow:0 4px 8px rgba(0,0,0,.25);transition:right .7s cubic-bezier(.3,1.6,.5,1);display:flex;align-items:center;justify-content:center;font-size:20px}
+.dsides{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px);margin-top:12px}
+.dside{background:rgba(255,255,255,.55);border:5px solid var(--c);border-radius:28px;padding:8px 10px 14px;position:relative;transition:filter .25s,opacity .25s}
+.dside h4{margin:0 0 6px;text-align:center;color:var(--c);font-size:clamp(20px,2.8vw,28px)}
+.dside .opts{grid-template-columns:1fr 1fr;margin-top:0}
+.dside .opt{min-height:clamp(84px,14vh,150px);font-size:clamp(38px,6vw,72px)}
+.dside .opt .emo2{font-size:1em}
+.dside.locked{filter:grayscale(.85);opacity:.55}
+.dside.locked::after{content:"⏳";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:70px}
+.cdown{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:70;font-size:clamp(130px,26vw,280px);font-weight:800;color:#fff;text-shadow:0 8px 0 var(--acc),0 0 40px rgba(0,0,0,.35);pointer-events:none;font-family:"Fredoka",sans-serif}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:12px}
+.pk{background:#fff;border:4px solid var(--c);border-radius:24px;padding:8px 6px 10px;box-shadow:0 6px 0 var(--c);text-align:center}
+.pk:active{transform:translateY(5px);box-shadow:0 1px 0 var(--c)}
+.pk .pf{width:78%;margin:0 auto}
+.pk b{display:block;font-size:22px;color:var(--c)}
+.pk small{display:block;font-size:14px;font-weight:700;opacity:.65}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.topics .tile{min-height:120px}
+/* board */
+.brow{display:flex;align-items:center;gap:12px;background:#f8fafc;border-radius:20px;padding:8px 12px;margin-top:8px;text-align:right;border:3px solid transparent}
+.brow.r1{background:linear-gradient(90deg,#fef9c3,#fde68a);border-color:#facc15}
+.brow .md{font-size:34px;width:44px;text-align:center;flex:none}
+.brow .bf{width:56px;flex:none}
+.brow b{font-size:24px;color:var(--c);flex:1}
+.brow .bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.brow .bs .chip{font-size:16px;padding:3px 10px;background:#fff}
+.res-chr{isolation:isolate}
+/* ===== motion pack (18 Dec) ===== */
+.fxbg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fxbg i{position:absolute;bottom:-70px;font-style:normal;opacity:.5}
+@media (prefers-reduced-motion:no-preference){
+.fxbg i{animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-58vh) translateX(30px) rotate(180deg)}100%{transform:translateY(-118vh) rotate(360deg)}}
+.screen.on{animation:scrIn .45s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes scrIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.8) rotate(-3deg)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.3) rotate(-12deg)}100%{opacity:1;transform:none}}
+@keyframes slideD{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes slideS{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes shine{0%,70%{transform:translateX(-140%) skewX(-18deg)}100%{transform:translateX(140%) skewX(-18deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes land{0%{transform:scale(1.5);background:#dcfce7}60%{transform:scale(.9)}100%{transform:none}}
+@keyframes wave{0%,100%{transform:none}40%{transform:translateY(-22px) scale(1.12) rotate(-4deg);background:#fef08a}}
+@keyframes rainbow{to{filter:hue-rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 22px 4px rgba(250,204,21,.65)}}
+@keyframes stripes{to{background-position:40px 0}}
+@keyframes cd{0%{transform:scale(2.6);opacity:0}30%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.5);opacity:0}}
+@keyframes rowIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes hurry{50%{transform:scale(1.08)}}
+.kid{animation:cardIn .65s cubic-bezier(.3,1.4,.5,1) backwards}
+.kid .av{animation:floaty 3.8s ease-in-out infinite}
+.kid:nth-child(2n) .av{animation-delay:-1.3s}.kid:nth-child(3n) .av{animation-delay:-2.4s}
+.kid::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-140%);animation:shine 6s ease-in-out infinite;pointer-events:none}
+.tile{animation:cardIn .55s cubic-bezier(.3,1.5,.5,1) backwards}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-140%);animation:shine 5s ease-in-out infinite;pointer-events:none}
+.hdr,.gtop{animation:slideD .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.sec{animation:slideS .5s ease backwards}
+.greet .mini,.nmface{animation:popIn .6s cubic-bezier(.3,1.5,.5,1) backwards}
+.opt{animation:popIn .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.opt.ok{animation:okPop .5s ease}.opt.no{animation:shake .45s}
+.qcard.qin{animation:slideS .4s cubic-bezier(.3,1.3,.5,1)}
+.lcell{animation:popIn .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.ntile{animation:popIn .45s cubic-bezier(.3,1.5,.5,1) backwards}
+.ntile.no{animation:shake .45s}
+.slot{animation:popIn .4s cubic-bezier(.3,1.5,.5,1) backwards}
+.slot.hint{animation:okPop .4s ease 2}
+.slot.fill{animation:land .5s cubic-bezier(.3,1.6,.5,1)}
+.slots.done .slot{animation:wave .7s ease both}
+.nmmodel.win .nmw{animation:rainbow 1.4s linear infinite}
+.goalbar i{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 10px,transparent 10px 20px),linear-gradient(90deg,#facc15,#f97316);background-size:40px 100%,100% 100%;animation:stripes 1s linear infinite}
+.card .btn:not(.alt){animation:glow 2.2s ease-in-out infinite}
+.res-chr::before{content:"";position:absolute;inset:-28%;border-radius:50%;background:repeating-conic-gradient(rgba(250,204,21,.45) 0 9deg,transparent 9deg 18deg);animation:spin 14s linear infinite;z-index:-1;-webkit-mask:radial-gradient(circle,#000 35%,transparent 70%);mask:radial-gradient(circle,#000 35%,transparent 70%)}
+.stat .chip{animation:popIn .5s cubic-bezier(.3,1.5,.5,1) backwards .25s}
+.cdown span{animation:cd .9s ease forwards;display:inline-block}
+.brow{animation:rowIn .5s cubic-bezier(.3,1.3,.5,1) backwards}
+.tclock.hurry{animation:hurry .5s ease-in-out infinite}
+.tscore span.bump{animation:okPop .45s ease}
+.dside.win{animation:okPop .5s ease}
+.knot{animation:floaty 1.6s ease-in-out infinite}
+.pk{animation:cardIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.say{animation:pulse 1.8s infinite}
+.kids>:nth-child(1),.tiles>:nth-child(1),.opts>:nth-child(1),.pick>:nth-child(1){animation-delay:0.00s}
+.lgrid>:nth-child(1),.sgrid>:nth-child(1){animation-delay:0.000s}
+.ntiles>:nth-child(1),.slots>:nth-child(1){animation-delay:0.00s}
+.tiles>:nth-child(1)::after,.kids>:nth-child(1)::after{animation-delay:1.35s}
+.kids>:nth-child(2),.tiles>:nth-child(2),.opts>:nth-child(2),.pick>:nth-child(2){animation-delay:0.07s}
+.lgrid>:nth-child(2),.sgrid>:nth-child(2){animation-delay:0.025s}
+.ntiles>:nth-child(2),.slots>:nth-child(2){animation-delay:0.06s}
+.tiles>:nth-child(2)::after,.kids>:nth-child(2)::after{animation-delay:1.70s}
+.kids>:nth-child(3),.tiles>:nth-child(3),.opts>:nth-child(3),.pick>:nth-child(3){animation-delay:0.14s}
+.lgrid>:nth-child(3),.sgrid>:nth-child(3){animation-delay:0.050s}
+.ntiles>:nth-child(3),.slots>:nth-child(3){animation-delay:0.12s}
+.tiles>:nth-child(3)::after,.kids>:nth-child(3)::after{animation-delay:2.05s}
+.kids>:nth-child(4),.tiles>:nth-child(4),.opts>:nth-child(4),.pick>:nth-child(4){animation-delay:0.21s}
+.lgrid>:nth-child(4),.sgrid>:nth-child(4){animation-delay:0.075s}
+.ntiles>:nth-child(4),.slots>:nth-child(4){animation-delay:0.18s}
+.tiles>:nth-child(4)::after,.kids>:nth-child(4)::after{animation-delay:2.40s}
+.kids>:nth-child(5),.tiles>:nth-child(5),.opts>:nth-child(5),.pick>:nth-child(5){animation-delay:0.28s}
+.lgrid>:nth-child(5),.sgrid>:nth-child(5){animation-delay:0.100s}
+.ntiles>:nth-child(5),.slots>:nth-child(5){animation-delay:0.24s}
+.tiles>:nth-child(5)::after,.kids>:nth-child(5)::after{animation-delay:2.75s}
+.kids>:nth-child(6),.tiles>:nth-child(6),.opts>:nth-child(6),.pick>:nth-child(6){animation-delay:0.35s}
+.lgrid>:nth-child(6),.sgrid>:nth-child(6){animation-delay:0.125s}
+.ntiles>:nth-child(6),.slots>:nth-child(6){animation-delay:0.30s}
+.tiles>:nth-child(6)::after,.kids>:nth-child(6)::after{animation-delay:3.10s}
+.kids>:nth-child(7),.tiles>:nth-child(7),.opts>:nth-child(7),.pick>:nth-child(7){animation-delay:0.42s}
+.lgrid>:nth-child(7),.sgrid>:nth-child(7){animation-delay:0.150s}
+.ntiles>:nth-child(7),.slots>:nth-child(7){animation-delay:0.36s}
+.tiles>:nth-child(7)::after,.kids>:nth-child(7)::after{animation-delay:3.45s}
+.kids>:nth-child(8),.tiles>:nth-child(8),.opts>:nth-child(8),.pick>:nth-child(8){animation-delay:0.49s}
+.lgrid>:nth-child(8),.sgrid>:nth-child(8){animation-delay:0.175s}
+.ntiles>:nth-child(8),.slots>:nth-child(8){animation-delay:0.42s}
+.tiles>:nth-child(8)::after,.kids>:nth-child(8)::after{animation-delay:3.80s}
+.kids>:nth-child(9),.tiles>:nth-child(9),.opts>:nth-child(9),.pick>:nth-child(9){animation-delay:0.56s}
+.lgrid>:nth-child(9),.sgrid>:nth-child(9){animation-delay:0.200s}
+.ntiles>:nth-child(9),.slots>:nth-child(9){animation-delay:0.48s}
+.tiles>:nth-child(9)::after,.kids>:nth-child(9)::after{animation-delay:4.15s}
+.kids>:nth-child(10),.tiles>:nth-child(10),.opts>:nth-child(10),.pick>:nth-child(10){animation-delay:0.63s}
+.lgrid>:nth-child(10),.sgrid>:nth-child(10){animation-delay:0.225s}
+.ntiles>:nth-child(10),.slots>:nth-child(10){animation-delay:0.54s}
+.tiles>:nth-child(10)::after,.kids>:nth-child(10)::after{animation-delay:4.50s}
+.kids>:nth-child(11),.tiles>:nth-child(11),.opts>:nth-child(11),.pick>:nth-child(11){animation-delay:0.70s}
+.lgrid>:nth-child(11),.sgrid>:nth-child(11){animation-delay:0.250s}
+.ntiles>:nth-child(11),.slots>:nth-child(11){animation-delay:0.60s}
+.tiles>:nth-child(11)::after,.kids>:nth-child(11)::after{animation-delay:4.85s}
+.kids>:nth-child(12),.tiles>:nth-child(12),.opts>:nth-child(12),.pick>:nth-child(12){animation-delay:0.77s}
+.lgrid>:nth-child(12),.sgrid>:nth-child(12){animation-delay:0.275s}
+.ntiles>:nth-child(12),.slots>:nth-child(12){animation-delay:0.66s}
+.tiles>:nth-child(12)::after,.kids>:nth-child(12)::after{animation-delay:5.20s}
+.kids>:nth-child(13),.tiles>:nth-child(13),.opts>:nth-child(13),.pick>:nth-child(13){animation-delay:0.80s}
+.lgrid>:nth-child(13),.sgrid>:nth-child(13){animation-delay:0.300s}
+.ntiles>:nth-child(13),.slots>:nth-child(13){animation-delay:0.72s}
+.tiles>:nth-child(13)::after,.kids>:nth-child(13)::after{animation-delay:5.55s}
+.kids>:nth-child(14),.tiles>:nth-child(14),.opts>:nth-child(14),.pick>:nth-child(14){animation-delay:0.80s}
+.lgrid>:nth-child(14),.sgrid>:nth-child(14){animation-delay:0.325s}
+.ntiles>:nth-child(14),.slots>:nth-child(14){animation-delay:0.78s}
+.tiles>:nth-child(14)::after,.kids>:nth-child(14)::after{animation-delay:5.90s}
+.kids>:nth-child(15),.tiles>:nth-child(15),.opts>:nth-child(15),.pick>:nth-child(15){animation-delay:0.80s}
+.lgrid>:nth-child(15),.sgrid>:nth-child(15){animation-delay:0.350s}
+.ntiles>:nth-child(15),.slots>:nth-child(15){animation-delay:0.84s}
+.tiles>:nth-child(15)::after,.kids>:nth-child(15)::after{animation-delay:6.25s}
+.kids>:nth-child(16),.tiles>:nth-child(16),.opts>:nth-child(16),.pick>:nth-child(16){animation-delay:0.80s}
+.lgrid>:nth-child(16),.sgrid>:nth-child(16){animation-delay:0.375s}
+.ntiles>:nth-child(16),.slots>:nth-child(16){animation-delay:0.90s}
+.tiles>:nth-child(16)::after,.kids>:nth-child(16)::after{animation-delay:6.60s}
+.kids>:nth-child(17),.tiles>:nth-child(17),.opts>:nth-child(17),.pick>:nth-child(17){animation-delay:0.80s}
+.lgrid>:nth-child(17),.sgrid>:nth-child(17){animation-delay:0.400s}
+.ntiles>:nth-child(17),.slots>:nth-child(17){animation-delay:0.96s}
+.tiles>:nth-child(17)::after,.kids>:nth-child(17)::after{animation-delay:6.95s}
+.kids>:nth-child(18),.tiles>:nth-child(18),.opts>:nth-child(18),.pick>:nth-child(18){animation-delay:0.80s}
+.lgrid>:nth-child(18),.sgrid>:nth-child(18){animation-delay:0.425s}
+.ntiles>:nth-child(18),.slots>:nth-child(18){animation-delay:1.02s}
+.tiles>:nth-child(18)::after,.kids>:nth-child(18)::after{animation-delay:7.30s}
+.kids>:nth-child(19),.tiles>:nth-child(19),.opts>:nth-child(19),.pick>:nth-child(19){animation-delay:0.80s}
+.lgrid>:nth-child(19),.sgrid>:nth-child(19){animation-delay:0.450s}
+.ntiles>:nth-child(19),.slots>:nth-child(19){animation-delay:1.08s}
+.tiles>:nth-child(19)::after,.kids>:nth-child(19)::after{animation-delay:7.65s}
+.kids>:nth-child(20),.tiles>:nth-child(20),.opts>:nth-child(20),.pick>:nth-child(20){animation-delay:0.80s}
+.lgrid>:nth-child(20),.sgrid>:nth-child(20){animation-delay:0.475s}
+.ntiles>:nth-child(20),.slots>:nth-child(20){animation-delay:1.14s}
+.tiles>:nth-child(20)::after,.kids>:nth-child(20)::after{animation-delay:8.00s}
+.kids>:nth-child(21),.tiles>:nth-child(21),.opts>:nth-child(21),.pick>:nth-child(21){animation-delay:0.80s}
+.lgrid>:nth-child(21),.sgrid>:nth-child(21){animation-delay:0.500s}
+.ntiles>:nth-child(21),.slots>:nth-child(21){animation-delay:1.20s}
+.tiles>:nth-child(21)::after,.kids>:nth-child(21)::after{animation-delay:8.35s}
+.kids>:nth-child(22),.tiles>:nth-child(22),.opts>:nth-child(22),.pick>:nth-child(22){animation-delay:0.80s}
+.lgrid>:nth-child(22),.sgrid>:nth-child(22){animation-delay:0.525s}
+.ntiles>:nth-child(22),.slots>:nth-child(22){animation-delay:1.26s}
+.tiles>:nth-child(22)::after,.kids>:nth-child(22)::after{animation-delay:8.70s}
+.kids>:nth-child(23),.tiles>:nth-child(23),.opts>:nth-child(23),.pick>:nth-child(23){animation-delay:0.80s}
+.lgrid>:nth-child(23),.sgrid>:nth-child(23){animation-delay:0.550s}
+.ntiles>:nth-child(23),.slots>:nth-child(23){animation-delay:1.32s}
+.tiles>:nth-child(23)::after,.kids>:nth-child(23)::after{animation-delay:9.05s}
+.kids>:nth-child(24),.tiles>:nth-child(24),.opts>:nth-child(24),.pick>:nth-child(24){animation-delay:0.80s}
+.lgrid>:nth-child(24),.sgrid>:nth-child(24){animation-delay:0.575s}
+.ntiles>:nth-child(24),.slots>:nth-child(24){animation-delay:1.38s}
+.tiles>:nth-child(24)::after,.kids>:nth-child(24)::after{animation-delay:9.40s}
+.kids>:nth-child(25),.tiles>:nth-child(25),.opts>:nth-child(25),.pick>:nth-child(25){animation-delay:0.80s}
+.lgrid>:nth-child(25),.sgrid>:nth-child(25){animation-delay:0.600s}
+.ntiles>:nth-child(25),.slots>:nth-child(25){animation-delay:1.44s}
+.tiles>:nth-child(25)::after,.kids>:nth-child(25)::after{animation-delay:9.75s}
+.kids>:nth-child(26),.tiles>:nth-child(26),.opts>:nth-child(26),.pick>:nth-child(26){animation-delay:0.80s}
+.lgrid>:nth-child(26),.sgrid>:nth-child(26){animation-delay:0.625s}
+.ntiles>:nth-child(26),.slots>:nth-child(26){animation-delay:1.50s}
+.tiles>:nth-child(26)::after,.kids>:nth-child(26)::after{animation-delay:10.10s}
+.kids>:nth-child(27),.tiles>:nth-child(27),.opts>:nth-child(27),.pick>:nth-child(27){animation-delay:0.80s}
+.lgrid>:nth-child(27),.sgrid>:nth-child(27){animation-delay:0.650s}
+.ntiles>:nth-child(27),.slots>:nth-child(27){animation-delay:1.56s}
+.tiles>:nth-child(27)::after,.kids>:nth-child(27)::after{animation-delay:10.45s}
+.kids>:nth-child(28),.tiles>:nth-child(28),.opts>:nth-child(28),.pick>:nth-child(28){animation-delay:0.80s}
+.lgrid>:nth-child(28),.sgrid>:nth-child(28){animation-delay:0.675s}
+.ntiles>:nth-child(28),.slots>:nth-child(28){animation-delay:1.62s}
+.tiles>:nth-child(28)::after,.kids>:nth-child(28)::after{animation-delay:10.80s}
+.kids>:nth-child(29),.tiles>:nth-child(29),.opts>:nth-child(29),.pick>:nth-child(29){animation-delay:0.80s}
+.lgrid>:nth-child(29),.sgrid>:nth-child(29){animation-delay:0.700s}
+.ntiles>:nth-child(29),.slots>:nth-child(29){animation-delay:1.68s}
+.tiles>:nth-child(29)::after,.kids>:nth-child(29)::after{animation-delay:11.15s}
+.kids>:nth-child(30),.tiles>:nth-child(30),.opts>:nth-child(30),.pick>:nth-child(30){animation-delay:0.80s}
+.lgrid>:nth-child(30),.sgrid>:nth-child(30){animation-delay:0.725s}
+.ntiles>:nth-child(30),.slots>:nth-child(30){animation-delay:1.74s}
+.tiles>:nth-child(30)::after,.kids>:nth-child(30)::after{animation-delay:11.50s}
+}
+@media (min-width:901px){
+#name .ntile{width:clamp(96px,15vh,150px);height:clamp(96px,15vh,150px);font-size:clamp(60px,10vh,96px)}
+#name .slot{width:clamp(80px,11.5vh,124px);height:clamp(96px,15vh,150px);font-size:clamp(60px,10vh,100px)}
+#name .slots{margin-top:26px}#name .ntiles{margin-top:28px}
+#duel .dside .opt{min-height:clamp(110px,17vh,170px)}
+}
+@media (max-width:640px){.nmface{display:none}.dside .opt{font-size:34px;min-height:76px}.tscene{gap:10px}}
+</style>
+</head>
 <body>
 <div class="clouds"><div class="cloud" style="top:6%;animation-duration:70s"></div><div class="cloud" style="top:18%;animation-duration:95s;animation-delay:-40s;transform:scale(.7)"></div><div class="cloud" style="top:32%;animation-duration:120s;animation-delay:-80s"></div></div>
 
@@ -231,6 +487,8 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 <section class="screen" id="game"></section>
 <section class="screen" id="learn"></section>
 <section class="screen" id="stickers"></section>
+<section class="screen" id="name"></section>
+<section class="screen" id="duel"></section>
 
 <div class="ov" id="ov"><div class="card" id="ovc"></div></div>
 
@@ -366,7 +624,7 @@ const SFX={
 /* speech: recorded voice packs + fallback */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let CL={},CLready=false,BUF={},curSrc=null,sayTok=0;
-['ar','en','num','kids2'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
+['ar','en','num','kids2','kids3'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
 function b64buf(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
 function getBuf(key){if(BUF[key])return Promise.resolve(BUF[key]);const a=ac();if(!a||!CL[key])return Promise.resolve(null);return new Promise(res=>{try{a.decodeAudioData(b64buf(CL[key]),bf=>{BUF[key]=bf;res(bf)},()=>res(null))}catch(e){res(null)}})}
 let voices=[];function lv(){try{voices=speechSynthesis.getVoices()}catch(e){}}
@@ -399,7 +657,7 @@ const PRAISE=['برافو يا {n}!','عفية عليك!','كفو يا بطل!',
 const ENCOUR=['ولا يهمك!','قربت يا بطل!','عادي، نتعلم سوا!'];
 const pn=(a,n)=>pick(a).replace('{n}',n);
 /* girls: feminine Kuwaiti wording (k.f = she, B.f = rival is a girl) */
-const FEM=[['إنت هداف','إنتي هدّافة'],['إنت بطل','إنتي بطلة'],['صرت بطل اليوم','صرتي بطلة اليوم'],['يا بطل','يا بطلة'],['وحش يا','شطورة يا'],['خلصت هدف','خلصتي هدف'],['فزت','فزتي'],['جبت ','جبتي '],['الجاية لك','الجاية لج'],['باقي لك شوي وتجيبهم','باقي لج شوي وتجيبينهم'],['تصير أقوى','تصيرين أقوى'],['يالله جرب','يالله جربي'],['كمل يا','كملي يا'],['طلع لك','طلع لج'],['عليك','عليج'],['يقول:','تقول:'],['طلعت مستوى','طلعتي مستوى'],['طلع مستوى','طلعت مستوى'],['دوس على','دوسي على'],['تاخذ ⭐','تاخذين ⭐'],['تاخذ نجمة','تاخذين نجمة'],['خلصتهم','خلصتيهم'],['صاحبه','صاحبتها'],['شهادة بطل','شهادة بطلة'],['بطل اليوم 👑','بطلة اليوم 👑']];
+const FEM=[['كتبت اسمك','كتبتي اسمج'],['تعرف تكتب اسمك','تعرفين تكتبين اسمج'],['اسمك','اسمج'],['دوس على','دوسي على'],['مين تبي تتحدى','مين تبين تتحدين'],['تحدّى ربعك','تحدّي ربعج'],['جاوب أكثر','جاوبي أكثر'],['أجوبتك','أجوبتج'],['كل واحد له','كل وحدة لها'],['إنت هداف','إنتي هدّافة'],['إنت بطل','إنتي بطلة'],['صرت بطل اليوم','صرتي بطلة اليوم'],['يا بطل','يا بطلة'],['وحش يا','شطورة يا'],['خلصت هدف','خلصتي هدف'],['فزت','فزتي'],['جبت ','جبتي '],['الجاية لك','الجاية لج'],['باقي لك شوي وتجيبهم','باقي لج شوي وتجيبينهم'],['تصير أقوى','تصيرين أقوى'],['يالله جرب','يالله جربي'],['كمل يا','كملي يا'],['طلع لك','طلع لج'],['عليك','عليج'],['يقول:','تقول:'],['طلعت مستوى','طلعتي مستوى'],['طلع مستوى','طلعت مستوى'],['دوس على','دوسي على'],['تاخذ ⭐','تاخذين ⭐'],['تاخذ نجمة','تاخذين نجمة'],['خلصتهم','خلصتيهم'],['صاحبه','صاحبتها'],['شهادة بطل','شهادة بطلة'],['بطل اليوم 👑','بطلة اليوم 👑']];
 const FEMB=[['قاعد يسبقك','قاعدة تسبقك'],['صد الكورة','صدّت الكورة'],['فاز هالمرة','فازت هالمرة']];
 const fx=(t,k)=>{t=String(t);if(k&&k.f)for(const [a,b] of FEM)t=t.split(a).join(b);return t};
 const fxb=(t,B)=>{t=String(t);if(B&&B.f)for(const [a,b] of FEMB)t=t.split(a).join(b);return t};
@@ -443,6 +701,7 @@ const NUMSK=[['عِدّ','count','العدّ'],['اسمع','hear','سماع ال
 const tagQ=(f,fn)=>G=>{const q=f(G);q.tag=fn(q);return q};
 const tAR=tagQ(genAR,q=>'ar:'+q.ans),tEN=tagQ(genEN,q=>'en:'+q.ans),tNUM=tagQ(genNUM,q=>'num:'+((NUMSK.find(x=>q.prompt.includes(x[0]))||[0,'other'])[1]));
 const GEN={ar:tAR,en:tEN,num:tNUM,mix:G=>pick([tAR,tEN,tNUM])(G)};
+const XG={time:{id:'time',title:'⚡ الدقيقة الذهبية',ic:'⚡',mode:'time',gen:'mix'}};
 function track(k,tag,ok){if(!tag)return;const p=prof(k);if(!p.sk)p.sk={};const r=p.sk[tag]||(p.sk[tag]=[0,0]);r[ok?0:1]++;save()}
 
 /* ---------- home ---------- */
@@ -464,12 +723,19 @@ function openWorld(key){
  <div class="daily">🎯 هدف اليوم: ${ds} من 5 نجوم</div><div class="goalbar"><i style="width:${ds*20}%"></i></div></div></div>
  <div class="sec">🎮 العب واجمع نجوم</div>
  <div class="tiles">${GAMES.map(g=>`<button class="tile ${g.cls}" onclick="startGame('${g.id}')"><span class="best">${'⭐'.repeat(p.best[g.id]||0)}</span><span class="ic ${g.id==='en'?'en':''}">${g.ic}</span><b class="${g.id==='en'?'en':''}">${g.title}</b><small>${g.sub}</small></button>`).join('')}</div>
+ <div class="sec">⚡ مسابقات وتحديات</div>
+ <div class="tiles">
+  <button class="tile t-indigo" onclick="startGame('time')"><span class="best">${p.best.timeRec?'⚡ '+p.best.timeRec:''}</span><span class="ic">⚡</span><b>الدقيقة الذهبية</b><small>${fx('جاوب أكثر شي بدقيقة',k)}</small></button>
+  <button class="tile t-rose" onclick="openDuel()"><span class="ic">⚔️</span><b>${fx('تحدّى ربعك',k)}</b><small>اثنين على نفس الآيباد</small></button>
+  <button class="tile t-orange" onclick="openBoard()"><span class="ic">🏆</span><b>لوحة الأبطال</b><small>مين الأول؟</small></button>
+  <button class="tile t-gold" onclick="openStickers()"><span class="ic">🎁</span><b>ملصقاتي</b><small>${Math.min(STICKERS.length,Math.floor(p.stars/3))} من ${STICKERS.length}</small></button>
+ </div>
  <div class="sec">📚 تعلّم واكتشف</div>
  <div class="tiles">
+  <button class="tile t-sky" onclick="openName()"><span class="best">${p.best.name?'⭐⭐⭐':''}</span><span class="ic">✍️</span><b>اكتب اسمي</b><small>${NAMES[key][0]} • <span class="en">${NAMES[key][1]}</span></small></button>
   <button class="tile t-purple" onclick="openLearn('ar')"><span class="ic">ا ب ت</span><b>الحروف العربية</b><small>اضغط واسمع</small></button>
   <button class="tile t-teal" onclick="openLearn('en')"><span class="ic en">ABC</span><b class="en">Learn ABC</b><small>اضغط واسمع</small></button>
   <button class="tile t-pink" onclick="openLearn('num')"><span class="ic en">123</span><b>الأرقام</b><small>عربي وإنجليزي</small></button>
-  <button class="tile t-gold" onclick="openStickers()"><span class="ic">🎁</span><b>ملصقاتي</b><small>${Math.min(STICKERS.length,Math.floor(p.stars/3))} من ${STICKERS.length}</small></button>
  </div>`;
  show('world');setTimeout(()=>say([[fx(p.dayStars>=5?`خلصت هدف اليوم! إنت بطل يا ${k.nick}`:`هلا والله ب${k.nick}! أنا ${k.buddy}، شنو نلعب اليوم؟`,k),'ar']]),250);react($('#wchr'),'happy');
 }
@@ -477,31 +743,32 @@ function openWorld(key){
 /* ---------- game engine ---------- */
 let G=null;
 function startGame(id){
- ac();SFX.whistle();const k=KIDS[cur.kid],B=KIDS[k.bro],gm=GAMES.find(g=>g.id===id);
+ ac();SFX.whistle();const k=KIDS[cur.kid],B=KIDS[k.bro],gm=GAMES.find(g=>g.id===id)||XG[id];
  G={id:Date.now(),gm,k,B,streak:0,warned:false,near:false,recent:[],ok:0,bad:0,qn:0,rival:0,shots:[],goal:gm.mode==='race'?(k.grade===0?6:k.grade<1?7:8):(id==='mix'?(k.grade===0?5:7):5),busy:false};
- const scene=gm.mode==='race'
+ const scene=gm.mode==='time'?`<div class="tscene"><div class="tclock" id="tclk" style="--p:100"><b>60</b></div><div class="tmid">${fx('جاوب أكثر شي تقدر!',k)}<small>${prof(k.key).best.timeRec?'🥇 رقمك القياسي: '+prof(k.key).best.timeRec:'أول مرة! سوّ رقم قياسي'}</small></div><div class="tscore">✅ <span id="tsc">0</span></div></div>`:gm.mode==='race'
   ?`<div class="track"><div class="flag">🏁</div><div class="finish"></div><div class="lane"><span class="nm">${k.name}</span><span class="car" id="me">🏎️<span class="pilot">${k.face()}</span></span></div><div class="lane"><span class="nm">${B.name}</span><span class="car" id="rv">🚙<span class="pilot">${B.face()}</span></span></div></div>`
   :`<div class="pitch"><div class="goal"><div class="keeper" id="kp"><div class="hd kf">${B.face()}</div><div class="bd"></div></div></div><div class="spot"></div><div class="shooter">${k.face()}</div><div class="ball" id="bl">⚽</div><div class="gooal" id="gl">قوووول!</div></div>`;
  $('#game').innerHTML=`<div class="gtop"><button class="hbtn" onclick="quitGame()">✕</button><div class="gtitle ${id==='en'?'en':''}">${gm.title}</div><div class="prog" id="prog"></div></div>
  <div class="scene">${scene}</div>
  <div class="qrow"><div class="mini" id="gchr">${k.face()}</div><div class="qcard"><div style="flex:1"><div class="qtext" id="qt"></div></div><div class="vis" id="qv"></div><button class="say" onclick="sayQ()">🔊</button></div></div>
  <div class="opts" id="opts"></div>`;
- show('game');updProg();setTimeout(nextQ,500);
+ show('game');updProg();
+ if(gm.mode==='time'){const gid=G.id;say([[fx('الدقيقة الذهبية! جاوب أكثر شي تقدر!',k),'ar']]);setTimeout(()=>{if(!G||G.id!==gid)return;G.end=Date.now()+60000;G.tmr=setInterval(timeTick,200);nextQ()},3200)}else setTimeout(nextQ,500);
 }
-function updProg(){const el=$('#prog');if(!el)return;if(G.gm.mode==='race')el.innerHTML=`<span class="chip">✅ ${G.ok} / ${G.goal}</span>`;else el.innerHTML=Array.from({length:G.goal},(_,i)=>G.shots[i]===undefined?'⚪':G.shots[i]?'⚽':'❌').join('')}
+function updProg(){const el=$('#prog');if(!el)return;if(G.gm.mode==='time'){const t=$('#tsc');if(t){t.textContent=G.ok;t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump')}el.innerHTML='';return}if(G.gm.mode==='race')el.innerHTML=`<span class="chip">✅ ${G.ok} / ${G.goal}</span>`;else el.innerHTML=Array.from({length:G.goal},(_,i)=>G.shots[i]===undefined?'⚪':G.shots[i]?'⚽':'❌').join('')}
 function nextQ(){
  if(!G)return;
  if(G.gm.mode==='race'&&(G.ok>=G.goal||G.rival>=G.goal))return finish();
  if(G.gm.mode==='pen'&&G.shots.length>=G.goal)return finish();
  G.qn++;G.q=GEN[G.gm.gen](G);G.busy=false;const q=G.q;
- $('#qt').innerHTML=q.prompt;$('#qv').innerHTML=q.vis||'';
+ $('#qt').innerHTML=q.prompt;$('#qv').innerHTML=q.vis||'';const qc=$('.qcard');if(qc){qc.classList.remove('qin');void qc.offsetWidth;qc.classList.add('qin')}
  const o=$('#opts');o.style.setProperty('--n',q.opts.length);
  o.innerHTML=q.opts.map((x,i)=>`<button class="opt" onclick="answer(${i},this)">${x.h}</button>`).join('');
  sayQ();
 }
 function sayQ(){if(G&&G.q)say(G.q.say)}
 function answer(i,btn){
- if(!G||G.busy)return;G.busy=true;const q=G.q,ok=q.opts[i].v===q.ans,gid=G.id;
+ if(!G||G.busy||!G.q)return;G.busy=true;const q=G.q,ok=q.opts[i].v===q.ans,gid=G.id;
  const btns=[...document.querySelectorAll('.opt')];
  if(q.reveal)$('#qv').insertAdjacentHTML('beforeend',`<div class="word" style="font-size:34px;width:100%;text-align:center">${q.reveal}</div>`);
  track(G.k.key,q.tag,ok);
@@ -510,20 +777,20 @@ function answer(i,btn){
   let line=pn(PRAISE,N);
   if(G.streak===3||G.streak===6){line=`${N} على نار!`;fire(`🔥 ${N} على نار!`)}
   else if(race&&!G.near&&G.ok===G.goal-2){G.near=true;line=`كمل يا ${N}، باقي شوي!`}
-  else if(!race&&Math.random()<.6)line=`قوووول يا ${N}!`;
+  else if(G.gm.mode==='pen'&&Math.random()<.6)line=`قوووول يا ${N}!`;
   say([[fx(line,G.k),'ar']])}
  else{btn.classList.add('no');btns[q.opts.findIndex(x=>x.v===q.ans)].classList.add('ok');SFX.oops();G.bad++;G.streak=0;react($('#gchr'),'sad');
   let first=[pick(ENCOUR),'ar'];
-  if(!race)first=[`${BN} صد الكورة!`,'ar'];
+  if(G.gm.mode==='pen')first=[`${BN} صد الكورة!`,'ar'];
   else if(!G.warned&&G.rival+1.5>G.ok){G.warned=true;first=[`يالله يا ${N}! ${BN} قاعد يسبقك!`,'ar']}
   say([[fxb(fx(first[0],G.k),G.B),'ar'],...q.fix])}
  if(G.gm.mode==='race'){
   const rate=G.k.grade===0?.3:G.k.grade<1?.35:G.k.grade===1?.4:.5;G.rival+=rate+(ok?0:1);
   const me=$('#me'),rv=$('#rv');const pos=v=>(2+Math.min(v,G.goal)/G.goal*84)+'%';
   setTimeout(()=>{if(!G||G.id!==gid)return;if(ok){me.classList.remove('zoom');void me.offsetWidth;me.classList.add('zoom');SFX.vroom()}me.style.right=pos(G.ok);rv.style.right=pos(G.rival)},250);
- }else{shoot(ok,gid);G.shots.push(ok)}
+ }else if(G.gm.mode==='pen'){shoot(ok,gid);G.shots.push(ok)}
  updProg();
- setTimeout(()=>{if(G&&G.id===gid)nextQ()},ok?1700:2800);
+ setTimeout(()=>{if(G&&G.id===gid)nextQ()},G.gm.mode==='time'?(ok?950:2300):(ok?1700:2800));
 }
 function shoot(ok,gid){
  const bl=$('#bl'),kp=$('#kp'),gl=$('#gl');const side=Math.random()<.5?-1:1;const gw=$('.goal').offsetWidth;const dx=side*gw*.32;
@@ -537,6 +804,7 @@ function shoot(ok,gid){
 function finish(){
  const g=G,k=g.k,p=prof(k.key);let stars,won=true,title,msg;
  if(g.gm.mode==='race'){won=g.ok>=g.goal;stars=won?(g.bad<=1?3:2):1;title=won?`فزت على ${g.B.nick}! 🏆`:`${g.B.nick} فاز هالمرة، الجاية لك!`;msg=won?`${k.buddy} يقول: سواقتك نار يا ${k.nick}!`:'كل مرة تصير أقوى! يالله جرب مرة ثانية'}
+ else if(g.gm.mode==='time'){clearInterval(g.tmr);const sc=g.ok,rec=p.best.timeRec||0;g.newRec=sc>rec&&sc>0;p.best.timeRec=Math.max(rec,sc);stars=g.newRec&&sc>=3?3:sc>=5?2:1;title=`${sc} أجوبة صح ⚡`;msg=g.newRec?'رقم قياسي جديد! 🥇':`رقمك القياسي ${rec} • ${fx('يالله جرب',k)} تكسره!`}
  else{const goals=g.shots.filter(Boolean).length;stars=goals===g.goal?3:goals>=Math.ceil(g.goal*.6)?2:1;title=`جبت ${goals} أقوال! ⚽`;msg=stars===3?'يا سلام! إنت هداف البطولة 🥇':stars===2?`حلو يا ${k.nick}! باقي لك شوي وتجيبهم كلهم`:'كل مرة تصير أقوى! يالله جرب مرة ثانية'}
  title=fxb(fx(title,k),g.B);msg=fx(msg,k);
  p.games++;p.best[g.gm.id]=Math.max(p.best[g.gm.id]||0,stars);const news=addStars(k.key,stars);const X=EXTRA;
@@ -547,10 +815,10 @@ function finish(){
  ${X.champ?`<div class="cert"><div class="cert-face"><div class="crown">👑</div>${k.face()}</div><div><div class="cert-t">${fx('شهادة بطل اليوم',k)}</div><div class="cert-n">${k.name}</div><div class="small">${new Date().toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'})} • ⭐ ${p.dayStars}</div></div></div>`:''}
  <div class="btns"><button class="btn" onclick="closeOv();startGame('${g.gm.id}')">🔁 مرة ثانية</button><button class="btn alt" onclick="closeOv();openWorld('${k.key}')">🏠 رجوع</button></div>`;
  $('#ov').classList.add('on');
- setTimeout(()=>say([[title.replace(/[🏆⚽]/g,'').trim(),'ar'],[msg.replace(/[🥇💪]/g,'').trim(),'ar'],...(news.length?[[fx('مبروك! طلع لك ملصق جديد',k),'ar']]:[]),...(X.lvlup?[[fx(`يا سلام! ${k.nick} طلع مستوى جديد!`,k),'ar']]:[]),...(X.champ?[[fx(`مبروك يا ${k.nick}! صرت بطل اليوم`,k),'ar']]:[])]),300);
+ setTimeout(()=>say([...(g.gm.mode==='time'?[['خلص الوقت!','ar'],[fx('أجوبتك الصح',k),'ar'],[g.ok,'ar'],...(g.newRec?[['رقم قياسي جديد!','ar']]:[])]:[[title.replace(/[🏆⚽]/g,'').trim(),'ar'],[msg.replace(/[🥇💪]/g,'').trim(),'ar']]),...(news.length?[[fx('مبروك! طلع لك ملصق جديد',k),'ar']]:[]),...(X.lvlup?[[fx(`يا سلام! ${k.nick} طلع مستوى جديد!`,k),'ar']]:[]),...(X.champ?[[fx(`مبروك يا ${k.nick}! صرت بطل اليوم`,k),'ar']]:[])]),300);
 }
 function fire(t){const d=document.createElement('div');d.className='fire';d.innerHTML=`<div class="ff">${G.k.face()}</div><b>${t}</b>`;document.body.appendChild(d);confetti(40);setTimeout(()=>d.remove(),1900)}
-function quitGame(){G=null;stopSay();SFX.tap();openWorld(cur.kid)}
+function quitGame(){if(G&&G.tmr)clearInterval(G.tmr);G=null;stopSay();SFX.tap();openWorld(cur.kid)}
 function closeOv(){$('#ov').classList.remove('on')}
 
 /* ---------- learn ---------- */
@@ -612,6 +880,127 @@ function openReport(key){SFX.tap();const k=KIDS[key],sk=prof(key).sk||{};
  <div class="btns"><button class="btn alt" onclick="openParent()">↩︎ رجوع</button></div>`;
 }
 function resetKid(k,b){if(resetArm!==k){resetArm=k;b.textContent='متأكد؟ اضغط مرة ثانية';b.style.background='#fecaca';return}resetArm=null;P[k]={stars:0,games:0,day:'',dayStars:0,best:{}};save();openParent()}
+
+/* ---------- my name: write it in Arabic & English (18 Dec) ---------- */
+const NAMES={khalid:['خالد','Khalid'],hammoud:['حمود','Hammoud'],abd:['عبدالرحمن','Abdulrahman'],fahd:['فهد','Fahd'],munther:['منذر','Munther'],saud:['سعود','Saud'],alaa:['آلاء','Alaa'],ghina:['غنى','Ghina']};
+const ARN={'ا':'الألف','أ':'الألف','آ':'الألف','إ':'الألف','ى':'الياء','ه':'الهاء','ة':'التاء'};
+function arLName(c){if(ARN[c])return ARN[c];const x=AR.find(a=>a[0]===c);return x?'ال'+x[1]:null}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let NM=null;
+function openName(){ac();SFX.tap();stopSay();const k=KIDS[cur.kid];NM={k,lang:'ar',tok:Date.now()};renderName();
+ say([[fx(`يالله نكتب اسمك يا ${k.nick}! دوس على الحروف بالترتيب`,k),'ar'],[NAMES[k.key][0],'ar']])}
+function renderName(){
+ const k=NM.k,[arN,enN]=NAMES[k.key],ar=NM.lang==='ar',w=[...(ar?arN:enN)];
+ NM.w=w;NM.pos=0;NM.busy=false;NM.help=k.grade<=1||w.length>6;
+ const nd=k.grade===0?0:k.grade<1?1:k.grade===1?2:3;
+ const pool=ar?AR.map(x=>x[0]==='هـ'?'ه':x[0]).filter(c=>c!=='أ'&&c!=='ه'&&!w.includes(c)):EN.map(x=>x[0].toLowerCase()).filter(c=>!w.map(x=>x.toLowerCase()).includes(c));
+ const tiles=shuffle([...w,...shuffle(pool).slice(0,nd)]);
+ $('#name').innerHTML=`<div class="hdr"><button class="hbtn" onclick="SFX.tap();stopSay();NM=null;openWorld(cur.kid)">↩︎</button><div class="hface">${k.face()}</div><div class="hname">✍️ ${ar?'اكتب اسمي':'<span class="en">My name</span>'}</div><div class="stat"><span class="chip">${ar?'١ عربي':'٢ English'}</span></div></div>
+ <div class="nmtop"><div class="nmface" id="nmf">${k.face()}<div class="buddy">${k.svg()}</div></div>
+ <div class="nmmodel" id="nmm"><small>${ar?fx('هذا اسمك بالعربي 👇',k):fx('هذا اسمك بالإنجليزي 👇',k)}</small><div class="nmw ${ar?'':'en'}" dir="${ar?'rtl':'ltr'}">${ar?arN:enN}</div><button class="say" onclick="nameSay()">🔊</button></div></div>
+ <div class="slots ${ar?'':'en'}" id="slots" dir="${ar?'rtl':'ltr'}">${w.map((c,i)=>`<div class="slot" id="sl${i}"><span class="gh">${NM.help?c:''}</span></div>`).join('')}</div>
+ <div class="ntiles ${ar?'':'en'}">${tiles.map(c=>`<button class="ntile" onclick="nameTap(this,'${c}')">${c}</button>`).join('')}</div>`;
+ show('name');
+}
+function nameSay(){if(!NM)return;const [a,e]=NAMES[NM.k.key];say(NM.lang==='ar'?[[a,'ar']]:[[e+'.','en']])}
+function fly(from,to,txt,cb){const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();const d=document.createElement('div');d.className='flyL';d.textContent=txt;d.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;font-size:${getComputedStyle(from).fontSize}`;document.body.appendChild(d);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.9) rotate(360deg)`}));
+ setTimeout(()=>{d.remove();cb()},460)}
+function nameTap(b,c){
+ if(!NM||NM.busy)return;const want=NM.w[NM.pos],ar=NM.lang==='ar';
+ if(c!==want){SFX.oops();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500);const s=$('#sl'+NM.pos);s.classList.remove('hint');void s.offsetWidth;s.classList.add('hint');s.querySelector('.gh')&&(s.querySelector('.gh').textContent=want);react($('#nmf'),'sad');return}
+ const i=NM.pos++;b.classList.add('used');SFX.pop();const sl=$('#sl'+i);
+ fly(b,sl,c,()=>{sl.classList.add('fill');sl.innerHTML=`<span>${c}</span>`});
+ if(ar){const n=arLName(c);if(n)say([['حرف '+n,'ar']])}else say([[c.toUpperCase()+'.','en']]);
+ if(NM.pos>=NM.w.length){NM.busy=true;setTimeout(nameDone,650)}
+}
+async function nameDone(){
+ if(!NM)return;const nm=NM,k=nm.k,ar=nm.lang==='ar',[arN,enN]=NAMES[k.key];
+ SFX.fanfare();confetti(50);react($('#nmf'),'happy');$('#slots').classList.add('done');document.querySelectorAll('.slot').forEach((s,i)=>s.style.animationDelay=(i*.08)+'s');$('#nmm').classList.add('win');
+ if(ar){await Promise.all([say([[arN,'ar'],[fx('برافو! كتبت اسمك بالعربي، الحين بالإنجليزي!',k),'ar']]),sleep(2600)]);if(NM!==nm)return;nm.lang='en';renderName();say([[enN+'.','en']]);return}
+ await sleep(900);if(NM!==nm)return;NM=null;
+ const p=prof(k.key);p.games++;p.best.name=3;const news=addStars(k.key,2);const X=EXTRA;
+ const msg=fx('واو! تعرف تكتب اسمك بالعربي والإنجليزي!',k);
+ $('#ovc').innerHTML=`<div class="res-chr happy" style="position:relative">${k.face()}<div class="buddy" style="width:42%">${k.svg()}</div></div><div class="bigname">${arN}</div><div class="bigname en">${enN}</div><div class="stars3">${[0,1,2].map(i=>`<span style="animation-delay:${.2+i*.25}s">⭐</span>`).join('')}</div><p>${msg}</p>
+ ${news.length?`<div class="newst">🎁 ملصق جديد! <span class="e">${news.join(' ')}</span></div>`:''}${X.lvlup?`<div class="lvlup">🎉 ${fx('طلعت مستوى',k)} ${X.lvlup}!</div>`:''}
+ <div class="btns"><button class="btn" onclick="closeOv();openName()">🔁 مرة ثانية</button><button class="btn alt" onclick="closeOv();openWorld('${k.key}')">🏠 رجوع</button></div>`;
+ $('#ov').classList.add('on');confetti();say([[msg,'ar'],[arN,'ar'],[enN+'.','en'],...(news.length?[[fx('مبروك! طلع لك ملصق جديد',k),'ar']]:[])]);
+}
+
+/* ---------- duel: two kids, one iPad (18 Dec) ---------- */
+let D=null;
+function openDuel(){ac();SFX.tap();const me=KIDS[cur.kid];const others=Object.values(KIDS).filter(k=>k.key!==me.key).sort((a,b)=>(b.key===me.bro)-(a.key===me.bro));
+ $('#ovc').innerHTML=`<h3>⚔️ ${fx('مين تبي تتحدى؟',me)}</h3><p class="small">${fx('اثنين على نفس الآيباد، كل واحد له جهة. أسرع واحد يجاوب صح ياخذ نقطة!',me)}</p>
+ <div class="pick">${others.map((k,i)=>`<button class="pk" style="--c:${k.c};animation-delay:${i*.06}s" onclick="duelTopic('${k.key}')"><div class="pf">${k.face()}</div><b>${k.name}</b><small>${k.gradeTxt}</small></button>`).join('')}</div>
+ <div class="btns"><button class="btn alt" onclick="closeOv()">↩︎ رجوع</button></div>`;
+ $('#ov').classList.add('on');say([[fx('مين تبي تتحدى؟',me),'ar']]);
+}
+function duelTopic(bk){SFX.tap();const B=KIDS[bk];
+ $('#ovc').innerHTML=`<h3>⚔️ ${KIDS[cur.kid].name} ضد ${B.name}</h3><p>شنو نلعب؟</p><div class="topics">
+ <button class="tile t-red" onclick="closeOv();startDuel('${bk}','ar')"><span class="ic">أ</span><b>حروف عربي</b></button>
+ <button class="tile t-blue" onclick="closeOv();startDuel('${bk}','en')"><span class="ic en">Aa</span><b class="en">English</b></button>
+ <button class="tile t-green" onclick="closeOv();startDuel('${bk}','num')"><span class="ic en">123</span><b>أرقام</b></button>
+ <button class="tile t-gold" onclick="closeOv();startDuel('${bk}','mix')"><span class="ic">🎲</span><b>خليط</b></button></div>
+ <div class="btns"><button class="btn alt" onclick="openDuel()">↩︎ رجوع</button></div>`;
+}
+function startDuel(bk,topic){
+ ac();stopSay();const A=KIDS[cur.kid],B=KIDS[bk],low=A.grade<=B.grade?A:B;
+ D={id:Date.now(),A,B,topic,low,sc:{A:0,B:0},lock:{A:false,B:false},goal:5,busy:true,gen:{k:low,recent:[]}};
+ const side=(s,k)=>`<div class="dside" id="ds${s}" style="--c:${k.c}"><h4>${k.name}</h4><div class="opts" id="do${s}"></div></div>`;
+ $('#duel').innerHTML=`<div class="gtop"><button class="hbtn" onclick="quitDuel()">✕</button><div class="gtitle">⚔️ ${A.name} ضد ${B.name}</div></div>
+ <div class="tug"><div class="tface" id="tfA">${A.face()}<div class="pips" id="pA"></div></div><div class="rope"><div class="knot" id="knot">⭐</div></div><div class="tface" id="tfB">${B.face()}<div class="pips" id="pB"></div></div></div>
+ <div class="qrow"><div class="qcard" id="dqc"><div style="flex:1"><div class="qtext" id="dqt">جاهزين؟</div></div><div class="vis" id="dqv"></div><button class="say" onclick="D&&D.q&&say(D.q.say)">🔊</button></div></div>
+ <div class="dsides">${side('A',A)}${side('B',B)}</div>`;
+ show('duel');duelPips();
+ const id=D.id;say([['تحدي الأبطال! أسرع واحد يجاوب ياخذ نقطة!','ar']]);
+ const cd=n=>{if(!D||D.id!==id)return;const e=document.createElement('div');e.className='cdown';e.innerHTML=`<span>${n}</span>`;document.body.appendChild(e);setTimeout(()=>e.remove(),900);n==='⚡'?SFX.whistle():SFX.tap()};
+ setTimeout(()=>cd(3),2600);setTimeout(()=>cd(2),3400);setTimeout(()=>cd(1),4200);setTimeout(()=>cd('⚡'),5000);setTimeout(()=>{if(D&&D.id===id)duelQ()},5600);
+}
+function duelPips(){['A','B'].forEach(s=>{const el=$('#p'+s);if(el)el.textContent=Array.from({length:D.goal},(_,i)=>i<D.sc[s]?'⭐':'⚪').join('')});const kn=$('#knot');if(kn)kn.style.right=(50-(D.sc.A-D.sc.B)*9)+'%'}
+function duelQ(){
+ if(!D)return;D.q=GEN[D.topic](D.gen);D.busy=false;D.lock={A:false,B:false};const q=D.q;
+ $('#dqt').innerHTML=q.prompt;$('#dqv').innerHTML=q.vis||'';const qc=$('#dqc');qc.classList.remove('qin');void qc.offsetWidth;qc.classList.add('qin');
+ D.ord={A:q.opts.map((_,i)=>i),B:shuffle(q.opts.map((_,i)=>i))};
+ ['A','B'].forEach(s=>{const ds=$('#ds'+s);ds.classList.remove('locked','win');$('#do'+s).innerHTML=D.ord[s].map(i=>`<button class="opt" data-i="${i}" onclick="duelTap('${s}',${i},this)">${q.opts[i].h}</button>`).join('')});
+ say(q.say);
+}
+function duelTap(s,i,btn){
+ if(!D||D.busy||D.lock[s])return;const q=D.q,ok=q.opts[i].v===q.ans,id=D.id,K=s==='A'?D.A:D.B;
+ if(!ok){SFX.oops();btn.classList.add('no');D.lock[s]=true;$('#ds'+s).classList.add('locked');react($('#tf'+s),'sad');
+  setTimeout(()=>{if(!D||D.id!==id)return;D.lock[s]=false;const ds=$('#ds'+s);ds&&ds.classList.remove('locked');btn.classList.remove('no')},1500);
+  if(D.lock.A&&D.lock.B){D.busy=true;say(q.fix);setTimeout(()=>{if(D&&D.id===id)duelQ()},2600)}
+  return}
+ D.busy=true;D.sc[s]++;SFX.ding();btn.classList.add('ok');$('#ds'+s).classList.add('win');
+ ['A','B'].forEach(t=>{document.querySelectorAll('#do'+t+' .opt').forEach(b=>{if(+b.dataset.i!==q.opts.findIndex(x=>x.v===q.ans))b.classList.add('dim');else if(t!==s)b.classList.add('ok')})});
+ react($('#tf'+s),'happy');duelPips();
+ if(D.sc[s]>=D.goal){setTimeout(()=>duelEnd(s),900);return}
+ say([['نقطة ل'+K.nick+'!','ar']]);setTimeout(()=>{if(D&&D.id===id)duelQ()},1700);
+}
+function duelEnd(s){
+ const W=s==='A'?D.A:D.B,L=s==='A'?D.B:D.A,sc=D.sc,topic=D.topic,bk=D.B.key;D=null;
+ const pw=prof(W.key),pl=prof(L.key);pw.games++;pl.games++;pw.dw=(pw.dw||0)+1;addStars(L.key,1);addStars(W.key,2);
+ SFX.fanfare();confetti(90);const line=`${W.nick} ${W.f?'فازت':'فاز'} بالتحدي!`;
+ $('#ovc').innerHTML=`<div class="res-chr happy" style="position:relative"><div class="crown">👑</div>${W.face()}</div><h3 style="color:${W.c}">${line} 🏆</h3>
+ <p style="font-size:34px;font-family:Fredoka">${Math.max(sc.A,sc.B)} - ${Math.min(sc.A,sc.B)}</p><p>⭐⭐ ${W.name} &nbsp;•&nbsp; ⭐ ${L.name}</p><p class="small">${L.name}: ${fx('الجاية لك!',L)} 💪</p>
+ <div class="btns"><button class="btn" onclick="closeOv();startDuel('${bk}','${topic}')">🔁 جولة ثانية</button><button class="btn alt" onclick="closeOv();openWorld(cur.kid)">🏠 رجوع</button></div>`;
+ $('#ov').classList.add('on');say([[line,'ar']]);
+}
+function quitDuel(){D=null;stopSay();SFX.tap();openWorld(cur.kid)}
+
+/* ---------- golden minute timer ---------- */
+function timeTick(){if(!G||G.gm.mode!=='time'){return}const left=Math.max(0,G.end-Date.now()),s=Math.ceil(left/1000);const c=$('#tclk');if(c){c.style.setProperty('--p',left/600);c.querySelector('b').textContent=s;c.classList.toggle('hurry',s<=10)}
+ if(left<=0){clearInterval(G.tmr);G.busy=true;stopSay();SFX.whistle();setTimeout(()=>{if(G&&G.gm.mode==='time')finish()},400)}}
+
+/* ---------- champions board ---------- */
+function openBoard(){ac();SFX.tap();const arr=Object.values(KIDS).map(k=>({k,p:prof(k.key)})).sort((a,b)=>b.p.stars-a.p.stars);const md=['🥇','🥈','🥉'];
+ $('#ovc').innerHTML=`<h3>🏆 لوحة الأبطال</h3><p class="small">مين جمع أكثر نجوم؟</p>
+ ${arr.map(({k,p},i)=>`<div class="brow ${i===0&&p.stars>0?'r1':''}" style="--c:${k.c};animation-delay:${i*.07}s"><span class="md">${p.stars>0&&md[i]?md[i]:(i+1)}</span><span class="bf">${k.face()}</span><b>${k.name}</b><span class="bs"><span class="chip">⭐ ${p.stars}</span>${p.best&&p.best.timeRec?`<span class="chip">⚡ ${p.best.timeRec}</span>`:''}${p.dw?`<span class="chip">⚔️ ${p.dw}</span>`:''}</span></div>`).join('')}
+ <p class="small" style="margin-top:10px">⭐ النجوم • ⚡ رقم الدقيقة الذهبية • ⚔️ مرات الفوز بالتحدي</p>
+ <div class="btns"><button class="btn" onclick="closeOv()">يالله نلعب!</button></div>`;
+ $('#ov').classList.add('on');if(arr[0].p.stars>0)confetti(30);say([['هذي لوحة الأبطال! مين الأول؟','ar']]);
+}
+/* floating background */
+(function(){const b=document.createElement('div');b.className='fxbg';const em=['⭐','🎈','✨','🫧','⭐','🎈','✨','⚽','🚗','⭐'];b.innerHTML=em.map((e,i)=>`<i style="left:${4+i*9.6}%;font-size:${20+(i*7)%22}px;animation-duration:${16+(i*5)%14}s;animation-delay:${-i*2.7}s">${e}</i>`).join('');document.body.prepend(b)})();
 
 renderHome();
 </script>
