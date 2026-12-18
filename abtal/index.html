@@ -203,7 +203,20 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 @media (max-width:640px){.kids{grid-template-columns:1fr 1fr}.kid .av{width:70%}.qrow .mini{display:none}.vis{max-width:55%}}
 @media (orientation:landscape) and (max-height:860px){.greet{margin-top:8px}.tile{min-height:130px}}
 </style>
-</head>
+<style>
+/* iPad landscape: fill the screen (18 Dec) */
+@media (min-width:901px){
+#world .tiles{grid-template-columns:repeat(4,1fr)}
+#world .tile{min-height:clamp(150px,24vh,230px)}
+#world .tile .ic{font-size:clamp(56px,8vh,84px)}
+#game .track{padding:26px 0 12px}
+#game .lane{height:clamp(80px,14vh,130px)}
+#game .car{font-size:clamp(60px,10vh,96px)}
+#game .lane .nm{font-size:18px;opacity:.9}
+#game .pitch{height:clamp(240px,38vh,360px)}
+#game .opt{min-height:clamp(140px,24vh,220px);font-size:clamp(70px,11vh,110px)}
+}
+</style></head>
 <body>
 <div class="clouds"><div class="cloud" style="top:6%;animation-duration:70s"></div><div class="cloud" style="top:18%;animation-duration:95s;animation-delay:-40s;transform:scale(.7)"></div><div class="cloud" style="top:32%;animation-duration:120s;animation-delay:-80s"></div></div>
 
