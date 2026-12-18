@@ -199,6 +199,7 @@ button{font-family:inherit;color:inherit;border:0;cursor:pointer}
 .rkz img{height:17px;width:auto;display:block}
 .rkz::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(45,124,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease}
 .rkz:hover{transform:translateY(-2px)}.rkz:hover::after{transform:translateX(120%)}
+@media (min-width:901px){.kids{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:640px){.kids{grid-template-columns:1fr 1fr}.kid .av{width:70%}.qrow .mini{display:none}.vis{max-width:55%}}
 @media (orientation:landscape) and (max-height:860px){.greet{margin-top:8px}.tile{min-height:130px}}
 </style>
@@ -287,6 +288,19 @@ function girlSVG(o){return `<svg viewBox="0 0 200 224" class="chr kidf"><g class
 </g></svg>`}
 function alaaSVG(){return girlSVG({hair:'#3b2416',shirt:'#db2777',bow:'#facc15',bowX:142,deco:`<text x="100" y="212" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#14213d" stroke-width="1.5" font-family="Fredoka">♥</text>`})}
 function ghinaSVG(){return girlSVG({hair:'#5a3825',shirt:'#8b5cf6',bow:'#f472b6',bowX:58,deco:`<text x="100" y="212" text-anchor="middle" font-size="34" font-weight="800" fill="#fde047" stroke="#14213d" stroke-width="1.5" font-family="Fredoka">★</text>`})}
+function boySVG(o){return `<svg viewBox="0 0 200 224" class="chr kidf"><g class="body">
+<path d="M22 224 Q24 168 100 160 Q176 168 178 224Z" fill="${o.shirt}"/>${o.deco}
+<rect x="86" y="136" width="28" height="30" rx="8" fill="#d9a074"/>
+<ellipse cx="47" cy="106" rx="10" ry="14" fill="#e3ad84"/><ellipse cx="153" cy="106" rx="10" ry="14" fill="#e3ad84"/>
+<ellipse cx="100" cy="102" rx="52" ry="56" fill="#ecba92"/>
+<path d="M46 98 Q42 40 100 38 Q160 40 154 98 Q148 70 130 62 Q120 74 96 72 Q104 64 100 58 Q70 62 46 98Z" fill="${o.hair}"/>
+<g class="eyes"><ellipse cx="80" cy="104" rx="8" ry="10" fill="#2a1a12"/><ellipse cx="120" cy="104" rx="8" ry="10" fill="#2a1a12"/><circle cx="83" cy="100" r="3" fill="#fff"/><circle cx="123" cy="100" r="3" fill="#fff"/></g>
+<path d="M70 86 Q80 80 90 85 M110 85 Q120 80 130 86" stroke="#2a1a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M98 112 Q94 122 101 123" stroke="#c98a62" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="66" cy="124" r="8" fill="#f28b82" opacity=".35"/><circle cx="134" cy="124" r="8" fill="#f28b82" opacity=".35"/>
+<path d="M82 130 Q100 150 118 130Z" fill="#9b2c2c"/><path d="M85 131 Q100 137 115 131 L114 135 Q100 140 86 135Z" fill="#fff"/>
+</g></svg>`}
+function saudSVG(){return boySVG({hair:'#1f140d',shirt:'#059669',deco:`<path d="M52 224 L60 160 M148 224 L140 160" stroke="#fff" stroke-width="7"/><text x="100" y="212" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" stroke="#14213d" stroke-width="1.5" font-family="Fredoka">S</text>`})}
 function starSVG(c='#facc15'){return `<svg viewBox="0 0 200 180" class="chr"><ellipse cx="100" cy="172" rx="60" ry="6" fill="rgba(0,0,0,.18)"/><g class="body">
 <path d="M100 10 L124 66 L186 70 L138 110 L154 170 L100 138 L46 170 L62 110 L14 70 L76 66Z" fill="${c}" stroke="#14213d" stroke-width="5" stroke-linejoin="round"/>
 <g class="eyes"><ellipse cx="84" cy="88" rx="8" ry="10" fill="#14213d"/><ellipse cx="116" cy="88" rx="8" ry="10" fill="#14213d"/><circle cx="87" cy="84" r="3" fill="#fff"/><circle cx="119" cy="84" r="3" fill="#fff"/></g>
@@ -298,6 +312,7 @@ const KIDS={
  abd:{key:'abd',bro:'khalid',name:'عبدالرحمن',nick:'حمني',face:hamniSVG,grade:1,gradeTxt:'أولى ابتدائي',buddy:'شوتي',svg:ballSVG,c:'#16a34a',c2:'#f59e0b'},
  fahd:{key:'fahd',bro:'hammoud',name:'فهد',nick:'فهد',face:fahdSVG,grade:0.5,gradeTxt:'ثاني روضة',buddy:'هدّاف',svg:()=>ballSVG('#ea580c'),c:'#ea580c',c2:'#2563eb'},
  munther:{key:'munther',bro:'abd',name:'منذر',nick:'منذر',face:muntherSVG,grade:0,gradeTxt:'أولى روضة',buddy:'زوم',svg:()=>carSVG('#a855f7','#7e22ce','M'),c:'#7c3aed',c2:'#f97316'},
+ saud:{key:'saud',bro:'abd',name:'سعود',nick:'سعود',face:saudSVG,grade:1,gradeTxt:'أولى ابتدائي',buddy:'صقر',svg:()=>carSVG('#10b981','#047857','S'),c:'#059669',c2:'#f59e0b'},
  alaa:{key:'alaa',bro:'ghina',f:true,name:'آلاء',nick:'آلاء',face:alaaSVG,grade:1,gradeTxt:'أولى ابتدائي',buddy:'وردة',svg:()=>carSVG('#ec4899','#be185d','A'),c:'#db2777',c2:'#8b5cf6'},
  ghina:{key:'ghina',bro:'alaa',f:true,name:'غنى',nick:'غنى',face:ghinaSVG,grade:0.5,gradeTxt:'ثانية روضة',buddy:'نجمة',svg:()=>starSVG('#facc15'),c:'#8b5cf6',c2:'#ec4899'}
 };
@@ -350,7 +365,7 @@ async function say(parts){
  if(!S.voice)return;stopSay();const tok=sayTok;const a=ac();
  for(const [t,l] of parts){
   if(tok!==sayTok)return;let key=(l==='en'?'en':'ar')+'|'+String(t);
-  if(l!=='en'&&!CL[key]&&CLready&&/حمود|فهد|آلاء|غنى|عليج|بطلة|تي |ين |لج|تسبق|فازت|صدّت|جربي|دوسي|كملي|شطورة/.test(String(t))){const tt=String(t);if(/^هلا والله|^خلصت|دوس/.test(tt))continue;const SP={'مبروك! طلع لج ملصق جديد':'مبروك! طلع لك ملصق جديد','قربت يا بطلة!':'ولا يهمك!','عادي، نتعلم سوا!':'عادي، نتعلم سوا!'};const jb=tt.match(/^جبتي (\d) أقوال!$/);key='ar|'+(SP[tt]||(jb?'جبت '+jb[1]+' أقوال!':/صد|فاز|يسبق|تسبق|أقوى|الجاية/.test(tt)?'ولا يهمك!':pick(/آلاء|غنى|بطلة|عليج|تي |لج|شطورة/.test(tt)?['الله عليك!','عفية عليك!','يا سلام عليك!','صح لسانك!']:['كفو يا بطل!','الله عليك!','عفية عليك!','يا سلام عليك!'])))}
+  if(l!=='en'&&!CL[key]&&CLready&&/حمود|فهد|سعود|آلاء|غنى|عليج|بطلة|تي |ين |لج|تسبق|فازت|صدّت|جربي|دوسي|كملي|شطورة/.test(String(t))){const tt=String(t);if(/^هلا والله|^خلصت|دوس/.test(tt))continue;const SP={'مبروك! طلع لج ملصق جديد':'مبروك! طلع لك ملصق جديد','قربت يا بطلة!':'ولا يهمك!','عادي، نتعلم سوا!':'عادي، نتعلم سوا!'};const jb=tt.match(/^جبتي (\d) أقوال!$/);key='ar|'+(SP[tt]||(jb?'جبت '+jb[1]+' أقوال!':/صد|فاز|يسبق|تسبق|أقوى|الجاية/.test(tt)?'ولا يهمك!':pick(/آلاء|غنى|بطلة|عليج|تي |لج|شطورة/.test(tt)?['الله عليك!','عفية عليك!','يا سلام عليك!','صح لسانك!']:['كفو يا بطل!','الله عليك!','عفية عليك!','يا سلام عليك!'])))}
   const bf=await getBuf(key);if(tok!==sayTok)return;
   if(bf&&a){await new Promise(res=>{const s=a.createBufferSource();s.buffer=bf;const g=a.createGain();g.gain.value=1.4;s.connect(g);g.connect(a.destination);s.onended=()=>res();curSrc=s;s.start();setTimeout(res,(bf.duration+1)*1000)});await new Promise(r=>setTimeout(r,60))}
   else if('speechSynthesis' in window)await ttsOne(t,l);
