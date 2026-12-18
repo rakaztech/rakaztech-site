@@ -366,7 +366,7 @@ const SFX={
 /* speech: recorded voice packs + fallback */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let CL={},CLready=false,BUF={},curSrc=null,sayTok=0;
-['ar','en','num'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
+['ar','en','num','kids2'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
 function b64buf(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
 function getBuf(key){if(BUF[key])return Promise.resolve(BUF[key]);const a=ac();if(!a||!CL[key])return Promise.resolve(null);return new Promise(res=>{try{a.decodeAudioData(b64buf(CL[key]),bf=>{BUF[key]=bf;res(bf)},()=>res(null))}catch(e){res(null)}})}
 let voices=[];function lv(){try{voices=speechSynthesis.getVoices()}catch(e){}}
