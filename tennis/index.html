@@ -6,17 +6,17 @@
 <title>YOUNG Academy | نموذج التطبيق</title>
 <meta name="description" content="سجّل اللاعب، اختر الوقت، ادفع، وتابع الحصص من التلفون.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0F3D2E">
+<meta name="theme-color" content="#14150A">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rakaztech.com/tennis/">
 <meta property="og:title" content="تطبيق YOUNG Academy">
 <meta property="og:description" content="نموذج تجريبي: تسجيل، اشتراكات، حجز ملاعب ودفع، ولوحة للإدارة.">
-<meta property="og:image" content="https://rakaztech.com/tennis/og.jpg">
+<meta property="og:image" content="https://rakaztech.com/tennis/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png?v=2">
+<link rel="apple-touch-icon" href="icon.png?v=2">
 <link rel="preload" href="alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Alexandria;font-weight:400 700;font-display:swap;src:url(alexandria-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
@@ -24,11 +24,11 @@
 :root{
   color-scheme:light;
   --font:Alexandria,"SF Arabic","Geeza Pro",Tahoma,sans-serif;
-  --deep:#0F3D2E;--court:#1D6A4E;--court-soft:#DDEBE3;--line:#D5DCD3;
-  --chalk:#F4F6F0;--card:#FFFFFF;--ink:#13241C;--mute:#53645B;
-  --ball:#DDF247;--clay:#A63D1B;--clay-soft:#F9E5DC;--amber:#7A5200;--amber-soft:#FBEFCF;
-  --on-deep:#FFFFFF;--on-deep-mute:#C5DACF;--field:#7C8D83;--shade:rgba(9,30,22,.55);
-  --b-red:#D8432B;--b-orange:#F08A24;--b-green:#4CAF50;--b-yellow:#DDF247;--b-blue:#5AA9E6;
+  --deep:#14150A;--court:#4A5208;--court-soft:#ECEEDA;--line:#DADBD0;
+  --chalk:#F8F8F4;--card:#FFFFFF;--ink:#17180E;--mute:#5A5B50;
+  --ball:#DBE610;--clay:#A63D1B;--clay-soft:#F9E5DC;--amber:#7A5200;--amber-soft:#FBEFCF;
+  --on-deep:#FFFFFF;--on-deep-mute:#D3D4C6;--field:#83847A;--shade:rgba(16,17,8,.6);
+  --b-red:#D8432B;--b-orange:#F08A24;--b-green:#4CAF50;--b-yellow:#DBE610;--b-blue:#5AA9E6;
   --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -71,7 +71,7 @@ button:active{opacity:.75}
 .small{min-height:44px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;border:1.5px solid var(--line);background:var(--card);white-space:nowrap}
 
 .hero{margin:0 -16px;background:var(--deep) url(court.webp) center/cover;color:var(--on-deep);position:relative;padding:18px 16px 20px;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,42,31,.80),rgba(9,42,31,.62) 45%,rgba(9,42,31,.92))}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,15,6,.80),rgba(14,15,6,.62) 45%,rgba(14,15,6,.92))}
 .kids{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
 .kids button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:500;border:1.5px solid var(--on-deep-mute);white-space:nowrap}
 .kids [aria-pressed=true]{background:var(--ball);border-color:var(--ball);color:var(--ink);font-weight:600}
@@ -253,6 +253,7 @@ const IC={
 };
 /* كرة التنس: علامة التطبيق، ولون كل مجموعة، وعدّاد الحصص */
 const ball=(c='var(--ball)',s=24,off=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.500" fill="${off?'none':c}" stroke="${off?'var(--field)':'var(--ink)'}" stroke-width="1.500" ${off?'stroke-dasharray="3 3"':''}/>${off?'':'<path d="M4.600 4.700c4.300 3.900 4.300 10.700 0 14.600M19.400 4.700c-4.300 3.900-4.300 10.700 0 14.600" fill="none" stroke="var(--ink)" stroke-width="1.500"/>'}</svg>`;
+const LOGO='<svg width="30" height="31" viewBox="0 0 369 382" aria-hidden="true" style="display:block"><path fill="currentColor" d="M0 0h88l88 88v88zM115 134l61 58v136l-63 54zM276 107h93L184 278v-84z"/></svg>';
 const gball=(g,s)=>ball(GROUPS[g].c,s||24);
 const COURT=`<svg class="lines" viewBox="0 0 200 300" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" aria-hidden="true"><path d="M14 14h172v272H14zM32 14v272M168 14v272M32 88h136M32 212h136M100 88v124"/><path d="M6 150h188" stroke-opacity=".95" stroke-width="3"/></svg>`;
 
@@ -556,7 +557,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')back();
   if(e.key==='Enter'&&e.target.matches('#rn,#rt'))A.who();
 });
-$('#acName').textContent=ACADEMY.name;$('#acArea').textContent=ACADEMY.area;$('#logo').innerHTML=ball('var(--ball)',34);
+$('#acName').textContent=ACADEMY.name;$('#acArea').textContent=ACADEMY.area;$('#logo').innerHTML=LOGO;
 if(history.state&&history.state.k)history.replaceState(null,'');
 draw();
 </script>
