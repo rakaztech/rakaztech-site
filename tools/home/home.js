@@ -60,33 +60,88 @@ $$('input[name=kind]').forEach(i=>i.addEventListener('change',()=>topics(i.value
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind],[data-topic]');if(b)start(b.dataset.kind||'consult',b.dataset.topic)});
 start('consult');
 
-/* Sunday to Thursday, 5 to 9 pm in Kuwait (UTC+3 all year), at least 3 hours ahead: the app's rules */
+/* Times come from the booking server the app uses, so both show the same free times.
+   If it cannot be reached, the form offers the usual hours and sends the request by WhatsApp. */
+const API='https://rakaz-bookings.rakaztech.workers.dev/app/',KEY='rakaz-booking';
 const H=36e5,loc=AR?'ar-KW-u-nu-latn':'en-GB';
 const f=(d,o)=>new Intl.DateTimeFormat(loc,{timeZone:'Asia/Kuwait',...o}).format(d);
 const clock=m=>`${Math.floor(m/60)-12}:${String(m%60).padStart(2,'0')}`;
-const today=Math.floor((Date.now()+3*H)/(24*H))*24*H-3*H,open=[];
-for(let i=0;i<=14;i++){
-  const day=today+i*24*H;if(new Date(day+3*H).getUTCDay()>4)continue;
-  const s=[];for(let m=17*60;m<21*60;m+=30)if(day+m*6e4>=Date.now()+3*H)s.push(m);
-  if(s.length)open.push({day,s});
+const ms=s=>Date.parse(s+':00+03:00');
+const label=s=>{const d=ms(s),m=+s.slice(11,13)*60+ +s.slice(14);return `${f(d,{weekday:'long'})} ${f(d,{day:'numeric',month:'long'})}${AR?'، ':', '}${clock(m)} ${AR?'مساءً':'PM'}`};
+async function api(path,o={}){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(API+path,{...o,signal:c.signal});return{body:await r.json(),status:r.status}}catch{return{status:0}}finally{clearTimeout(t)}
 }
-days.innerHTML=open.map((o,i)=>opt('day',i,`${f(o.day,{weekday:'long'})}<b>${f(o.day,{day:'numeric'}).replace(/\D/g,'')}</b>${f(o.day,{month:'long'})}`)).join('');
-function slots(i){days.querySelectorAll('input')[i].checked=true;times.innerHTML=open[i].s.map(m=>opt('time',m,clock(m))).join('')}
-days.addEventListener('change',e=>slots(+e.target.value));slots(0);
+/* Sunday to Thursday, 5 to 9 pm, at least 3 hours ahead: the server's own rules */
+function usual(){
+  const l=[],now=Date.now(),day=Math.floor((now+3*H)/(24*H))*24*H;
+  for(let i=0;i<=14;i++){const d=new Date(day+i*24*H);if(d.getUTCDay()>4)continue;
+    for(let m=17*60;m<21*60;m+=30)if(+d-3*H+m*6e4>=now+3*H)l.push(`${d.toISOString().slice(0,10)}T${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`)}
+  return l;
+}
+let open=[],live=true;
+function draw(list){
+  const had=form.elements.time?.value,date=open[+form.elements.day?.value]?.d;open=[];
+  list.forEach(s=>{const d=s.slice(0,10);if(open.at(-1)?.d!==d)open.push({d,s:[]});open.at(-1).s.push(s)});
+  days.innerHTML=open.map((o,i)=>opt('day',i,`${f(ms(o.s[0]),{weekday:'long'})}<b>${f(ms(o.s[0]),{day:'numeric'}).replace(/\D/g,'')}</b>${f(ms(o.s[0]),{month:'long'})}`)).join('');
+  times.innerHTML='';$('#eTime').textContent=open.length?'':D.t.eFull;if(!open.length)return;
+  slots(Math.max(0,open.findIndex(o=>o.d===date)));
+  const same=$$('input',times).find(i=>i.value===had);if(same)same.checked=true;
+}
+function slots(i){days.querySelectorAll('input')[i].checked=true;times.innerHTML=open[i].s.map(s=>opt('time',s,clock(+s.slice(11,13)*60+ +s.slice(14)))).join('')}
+days.addEventListener('change',e=>slots(+e.target.value));
+async function refresh(){
+  const r=await api('slots');live=r.status===200&&Array.isArray(r.body.slots);
+  $('#send').textContent=D.t[live?'send':'sendWa'];$('#bookSub').textContent=D.t[live?'bookSub':'subWa'];if(live)draw(r.body.slots);return live;
+}
+draw(usual());
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();refresh()}},{rootMargin:'1600px 0px'}).observe(book);
 
-form.addEventListener('input',e=>{const x=e.target.closest('fieldset,.f');if(x)$('.err',x).textContent=''});
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=n=>(form.elements[n]?.value||'').trim(),bad=[];
-  const need=(id,ok,msg)=>{$(id).textContent=ok?'':msg;if(!ok)bad.push(id)};
-  need('#eTopic',v('topic'),D.t.eTopic);need('#eTime',v('time'),D.t.eTime);need('#eName',v('name').length>1,D.t.eName);
-  need('#eNote',v('kind')==='consult'||v('note').length>4,D.t.eIssue);
-  if(bad.length){const b=$(bad[0]).closest('fieldset,.f');b.scrollIntoView({block:'center'});$('input,textarea',b).focus({preventScroll:true});return}
-  const d=open[+v('day')].day,when=`${f(d,{weekday:'long'})} ${f(d,{day:'numeric',month:'long'})}${AR?'، ':', '}${clock(+v('time'))} ${AR?'مساءً':'PM'}`;
-  const text=[D.t[v('kind')==='consult'?'msgConsult':'msgMaint'],`${D.t.mTopic}: ${v('topic')}`,`${D.t.mWhen}: ${when}`,`${D.t.mName}: ${v('name')}`,v('note')&&`${D.t.mNote}: ${v('note')}`].filter(Boolean).join('\n');
+/* the booking this browser made */
+const done=$('#done'),undo=$('#undo');let mine=null;
+const keep=v=>{mine=v;try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch{}};
+function card(){
+  form.hidden=!!mine;done.hidden=!mine;if(!mine)return;
+  $('#doneH').textContent=D.t[mine.kind==='maintenance'?'okMaint':'okConsult'];$('#doneWhen').textContent=label(mine.start);$('#doneSub').hidden=mine.kind==='maintenance';
+  undo.textContent=D.t.cancel;delete undo.dataset.sure;$('#eUndo').textContent='';
+}
+const auth=()=>({headers:{Authorization:'Bearer '+mine.token}});
+try{mine=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(mine&&!(ms(mine.start)>Date.now()))keep(null);
+if(mine){card();api('bookings/'+mine.id,auth()).then(r=>{if(r.status===404||r.body?.status==='cancelled'){keep(null);card()}})}
+undo.addEventListener('click',async()=>{
+  if(!undo.dataset.sure){undo.dataset.sure=1;undo.textContent=D.t.sure;return}
+  undo.disabled=true;const r=await api(`bookings/${mine.id}/cancel`,{method:'POST',...auth()});undo.disabled=false;
+  if(r.status!==200&&r.status!==404){card();$('#eUndo').textContent=D.t.eCancel;return}
+  keep(null);card();await refresh();$('#sentText').textContent=D.t.cancelled;$('#sentLink').hidden=true;$('#sent').hidden=false;form.scrollIntoView({block:'start'});
+});
+
+form.addEventListener('input',e=>{const x=e.target.closest('fieldset,.f');const m=x&&$('.err',x);if(m)m.textContent='';$('#sent').hidden=true});
+const v=n=>(form.elements[n]?.value||'').trim();
+const phone=()=>v('phone').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(00)?965(?=\d{8}$)/,'');
+const flag=(id,msg)=>{$(id).textContent=msg;const b=$(id).closest('fieldset,.f');b.scrollIntoView({block:'center'});$('input,textarea',b)?.focus({preventScroll:true})};
+function whatsapp(why){
+  const text=[D.t[v('kind')==='consult'?'msgConsult':'msgMaint'],`${D.t.mTopic}: ${v('topic')}`,`${D.t.mWhen}: ${label(v('time'))}`,`${D.t.mName}: ${v('name')}`,`${D.t.mPhone}: ${phone()}`,v('note')&&`${D.t.mNote}: ${v('note')}`].filter(Boolean).join('\n');
   const url='https://wa.me/96560625335?text='+encodeURIComponent(text);
-  $('#sentLink').href=url;$('#sent').hidden=false;
-  window.open(url,'_blank','noopener');$('#sent').scrollIntoView({block:'nearest'});
+  $('#sentLink').href=url;$('#sentLink').hidden=false;$('#sentText').textContent=why||D.t.sent;$('#sentLink').textContent=D.t[why?'sendWa':'sentLink'];$('#sent').hidden=false;
+  if(!why)window.open(url,'_blank','noopener');$('#sent').scrollIntoView({block:'nearest'});
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const send=$('#send');if(send.disabled)return;
+  const bad=[],need=(id,ok,msg)=>{$(id).textContent=ok?'':msg;if(!ok)bad.push([id,msg])};
+  need('#eTopic',v('topic'),D.t.eTopic);need('#eTime',v('time'),open.length?D.t.eTime:D.t.eFull);need('#eName',v('name').length>1,D.t.eName);
+  need('#ePhone',/^[24569]\d{7}$/.test(phone()),D.t.ePhone);need('#eNote',v('kind')==='consult'||v('note').length>4,D.t.eIssue);
+  if(bad.length)return flag(...bad[0]);
+  if(!live)return whatsapp();
+  const kind=v('kind'),start=v('time'),maint=kind==='maintenance';
+  send.disabled=true;send.textContent=D.t.busy;
+  const r=await api('bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,via:maint?'':D.t.via,topic:v('topic'),issue:maint?v('note'):'',note:maint?'':v('note'),start,name:v('name'),phone:phone()})});
+  send.disabled=false;send.textContent=D.t.send;
+  if(r.status===201){keep({id:r.body.id,token:r.body.token,start:r.body.start,kind});card();$('#doneH').focus({preventScroll:true});done.scrollIntoView({block:'center'});return}
+  if(r.body?.error==='slot_taken'){await refresh();return flag('#eTime',D.t.eTaken)}
+  if(r.body?.error==='has_appointment')return flag('#ePhone',D.t.eHas);
+  if(r.body?.error==='invalid_phone')return flag('#ePhone',D.t.ePhone);
+  whatsapp(D.t.eDown);
 });
 
 /* what suits me */

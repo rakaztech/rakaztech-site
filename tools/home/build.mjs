@@ -48,14 +48,19 @@ const T = {
   whatWeDo: ['شنو نسوي', 'What we do'], from: ['من', 'From'], kwd: ['د.ك', 'KWD'], pick: ['احجز استشارة', 'Book a consultation'], fine: ['أسعار افتتاح. الدفع 50% مقدم و50% عند التسليم.', 'Launch prices. Payment is 50% upfront and 50% on delivery.'],
   appH: ['ركاز بتلفونك', 'Rakaz on your phone'], appP: ['احجز موعدك، وشوف مواعيدك وكل الأسعار من التطبيق.', 'Book, keep track of your appointments and see every price in the app.'], appB: ['حمّله من App Store', 'Get it on the App Store'],
   faqH: ['الأسئلة الشائعة', 'Common questions'],
-  bookSub: ['اختر الوقت، ونأكد لك الموعد على الواتساب.', 'Choose a time and we will confirm it on WhatsApp.'], office: ['مكتب ركاز تك، بادل يارد، أبو الحصانية', 'Rakaz Tech office, Padel Yard, Abu Al Hasaniya'], map: ['افتح الموقع بالخريطة', 'Open in Google Maps'], wa: ['أو كلمنا على الواتساب', 'Or message us on WhatsApp'],
-  kind: ['نوع الموعد', 'Appointment type'], kConsult: ['استشارة مجانية', 'Free consultation'], kMaint: ['صيانة', 'Maintenance'], time: ['اليوم والوقت (مساءً)', 'Day and time (PM)'], name: ['اسمك', 'Your name'], send: ['أرسل الطلب بالواتساب', 'Send request on WhatsApp'],
+  bookSub: ['اختر الوقت اللي يناسبك، وينحجز لك على طول.', 'Choose a time that suits you and it is booked right away.'], office: ['مكتب ركاز تك، بادل يارد، أبو الحصانية', 'Rakaz Tech office, Padel Yard, Abu Al Hasaniya'], map: ['افتح الموقع بالخريطة', 'Open in Google Maps'], wa: ['أو كلمنا على الواتساب', 'Or message us on WhatsApp'],
+  kind: ['نوع الموعد', 'Appointment type'], kConsult: ['استشارة مجانية', 'Free consultation'], kMaint: ['صيانة', 'Maintenance'], time: ['اليوم والوقت (مساءً)', 'Day and time (PM)'], name: ['اسمك', 'Your name'], phone: ['رقم تلفونك', 'Your phone number'], send: ['احجز الموعد', 'Book the appointment'],
   sent: ['جهزنا رسالتك بالواتساب. اضغط إرسال هناك عشان يوصلنا طلبك.', 'Your WhatsApp message is ready. Press send there so your request reaches us.'], sentLink: ['ما انفتح؟ افتحه من هني', 'Did not open? Open it here'],
+  doneSub: ['ننطرك بمكتبنا ببادل يارد، أبو الحصانية.', 'See you at our office in Padel Yard, Abu Al Hasaniya.'], change: ['كلمنا على الواتساب', 'Message us on WhatsApp'], cancel: ['إلغاء الموعد', 'Cancel appointment'],
   nojs: ['للحجز، كلمنا على الواتساب 60625335.', 'To book, message us on WhatsApp at +965 60625335.'],
   q1: ['شنو نشاطك؟', 'What is your business?'], q2: ['شنو أهم شي الحين؟', 'What matters most right now?'],
   legal: ['شركة ركاز تك الذكية لبيع البرمجيات غير المعدة بناءا على طلب، الكويت', 'Rakaz Tech Smart Software Sales Company, Kuwait'], cr: ['سجل تجاري', 'Commercial register'], lic: ['رخصة أعمال حرة', 'Freelance licence'], privacy: ['سياسة الخصوصية', 'Privacy policy'], email: ['الإيميل', 'Email'], ig: ['انستقرام', 'Instagram'], tt: ['تيك توك', 'TikTok'], whats: ['واتساب', 'WhatsApp'],
 };
 const formText = {
+  via: ['حضوري بالمكتب', 'حضوري بالمكتب'],
+  send: T.send, cancel: T.cancel, sent: T.sent, sentLink: T.sentLink, bookSub: T.bookSub, subWa: ['اختر الوقت، ونأكد لك الموعد على الواتساب.', 'Choose a time and we will confirm it on WhatsApp.'], sendWa: ['أرسل الطلب بالواتساب', 'Send request on WhatsApp'], busy: ['نحجز لك الموعد', 'Booking your time'],
+  ePhone: ['اكتب رقم كويتي من 8 أرقام', 'Enter an 8-digit Kuwait number.'], eTaken: ['انحجز هالوقت قبل شوي. اختر وقت ثاني.', 'That time was just taken. Choose another one.'], eHas: ['عندك موعد جاي على هالرقم. إذا تبي تغيره كلمنا على الواتساب.', 'This number already has an upcoming appointment. To change it, message us on WhatsApp.'], eFull: ['كل المواعيد محجوزة الحين. كلمنا على الواتساب ونرتب لك وقت.', 'Every time is taken right now. Message us on WhatsApp and we will arrange one.'], eDown: ['ما قدرنا نأكد الحجز من هني.', 'We could not confirm the booking here.'],
+  okConsult: ['استشارتك محجوزة', 'Your consultation is booked'], okMaint: ['موعد الصيانة محجوز', 'Your maintenance visit is booked'], sure: ['متأكد؟ اضغط مرة ثانية للإلغاء', 'Sure? Press again to cancel'], cancelled: ['انلغى موعدك. تقدر تختر وقت ثاني.', 'Your appointment is cancelled. You can choose another time.'], eCancel: ['ما قدرنا نلغيه الحين. جرب مرة ثانية أو كلمنا على الواتساب.', 'We could not cancel it. Try again or message us on WhatsApp.'], mPhone: ['التلفون', 'Phone'],
   topicConsult: ['عن شنو الاستشارة؟', 'What is the consultation about?'], topicMaint: ['شنو اللي يحتاج صيانة؟', 'What needs maintenance?'], note: ['شي تحب نعرفه؟ (اختياري)', 'Anything we should know? (optional)'], issue: ['شنو المشكلة؟', 'What is the problem?'],
   eTopic: ['اختر من القائمة عشان نجهز لك', 'Choose an option so we can prepare for you.'], eTime: ['اختر وقت عشان نكمل', 'Choose a time to continue.'], eName: ['اكتب اسمك', 'Enter your name.'], eIssue: ['اكتب لنا المشكلة بجملة وحدة على الأقل', 'Describe the problem in at least one sentence.'],
   msgConsult: ['هلا ركاز تك، أبي أحجز استشارة مجانية', 'Hello Rakaz Tech, I would like to book a free consultation'], msgMaint: ['هلا ركاز تك، أبي موعد صيانة', 'Hello Rakaz Tech, I need a maintenance appointment'],
@@ -180,7 +185,7 @@ ${work.map((w) => `  <article class="work" style="--c:var(--${w.field})"><div cl
 </section>
 
 <section class="wrap book" id="book">
-  <div class="side"><h2 class="h2">${x.bookTime}</h2><p>${x.bookSub}</p>
+  <div class="side"><h2 class="h2">${x.bookTime}</h2><p id="bookSub">${x.bookSub}</p>
     <address>${x.office}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=PADEL+YARD+ACADEMY&amp;query_place_id=ChIJsZrv4CMLzz8ROSS0-Wzq5ps" ${ext}>${x.map}</a></address>
     <a class="wa" href="${wa}" ${ext}>${x.wa}</a></div>
   <form novalidate>
@@ -189,10 +194,17 @@ ${work.map((w) => `  <article class="work" style="--c:var(--${w.field})"><div cl
     <fieldset><legend id="topicLab">${t(formText.topicConsult)}</legend><div class="opts" id="topics"></div><p class="err" id="eTopic" role="alert"></p></fieldset>
     <fieldset><legend>${x.time}</legend><div class="opts days" id="days"></div><div class="opts times" id="times"></div><p class="err" id="eTime" role="alert"></p></fieldset>
     <div class="f"><label class="lab" for="name">${x.name}</label><input type="text" id="name" name="name" autocomplete="name" maxlength="60"><p class="err" id="eName" role="alert"></p></div>
+    <div class="f"><label class="lab" for="phone">${x.phone}</label><input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="16" dir="ltr"><p class="err" id="ePhone" role="alert"></p></div>
     <div class="f"><label class="lab" for="note" id="noteLab">${t(formText.note)}</label><textarea id="note" name="note" maxlength="500"></textarea><p class="err" id="eNote" role="alert"></p></div>
-    <div><button class="btn" type="submit">${x.send}</button></div>
-    <p class="sent" id="sent" role="status" hidden>${x.sent} <a id="sentLink" href="${wa}" ${ext}>${x.sentLink}</a></p>
+    <div><button class="btn" type="submit" id="send">${x.send}</button></div>
+    <p class="sent" id="sent" role="status" hidden><span id="sentText">${x.sent}</span> <a id="sentLink" href="${wa}" ${ext}>${x.sentLink}</a></p>
   </form>
+  <div class="done" id="done" hidden>
+    <h3 id="doneH" tabindex="-1"></h3><p class="when" id="doneWhen"></p>
+    <p id="doneSub">${x.doneSub}</p>
+    <div class="acts"><a class="btn" href="${wa}" ${ext}>${x.change}</a><button class="btn line" type="button" id="undo">${x.cancel}</button></div>
+    <p class="err" id="eUndo" role="alert"></p>
+  </div>
 </section>
 </main>
 

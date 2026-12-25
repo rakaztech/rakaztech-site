@@ -224,11 +224,16 @@ legend,.lab{font-size:16.5px;font-weight:600;margin-bottom:10px;display:block}
 .times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
 .times span{border-radius:16px;font:600 15px var(--num);padding-inline:4px}
 @media(max-width:480px){.times{grid-template-columns:repeat(3,minmax(0,1fr))}}
-input[type=text],textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:11px 14px;font-size:16px}
+input[type=text],input[type=tel],textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:11px 14px;font-size:16px}
 textarea{min-height:96px;resize:vertical}
 .err{color:var(--err);font-size:14.5px;margin-top:8px}.err:empty{display:none}
 form .btn{width:100%;min-height:52px;font-size:16px}
 .sent{background:var(--lime);color:var(--night);border-radius:18px;padding:18px 20px}
+:dir(rtl)>input[type=tel]{text-align:right}
+.done{background:var(--lime);color:var(--night);border-radius:var(--r);padding:clamp(24px,3.4vw,40px)}
+.done h3{font-size:clamp(21px,2vw,26px);font-weight:700;outline-offset:6px}.done .when{font-size:17.5px;font-weight:600;margin-top:6px}.done p{margin-top:4px}.done .btn:not(.line){background:var(--night);color:var(--white)}
+.done .acts{margin-top:22px}.done .err{color:var(--night);font-weight:600}
+form .btn:disabled,.done .btn:disabled{opacity:.6;cursor:default}
 .sent a{font-weight:600;text-decoration:underline;text-underline-offset:5px}
 [hidden]{display:none!important}
 @media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}.book .side{position:static}}
@@ -379,7 +384,7 @@ dialog::backdrop{background:var(--veil)}
 </section>
 
 <section class="wrap book" id="book">
-  <div class="side"><h2 class="h2">Book your time</h2><p>Choose a time and we will confirm it on WhatsApp.</p>
+  <div class="side"><h2 class="h2">Book your time</h2><p id="bookSub">Choose a time that suits you and it is booked right away.</p>
     <address>Rakaz Tech office, Padel Yard, Abu Al Hasaniya<br><a href="https://www.google.com/maps/search/?api=1&amp;query=PADEL+YARD+ACADEMY&amp;query_place_id=ChIJsZrv4CMLzz8ROSS0-Wzq5ps" target="_blank" rel="noopener">Open in Google Maps</a></address>
     <a class="wa" href="https://wa.me/96560625335?text=Hello%20Rakaz%20Tech" target="_blank" rel="noopener">Or message us on WhatsApp</a></div>
   <form novalidate>
@@ -388,10 +393,17 @@ dialog::backdrop{background:var(--veil)}
     <fieldset><legend id="topicLab">What is the consultation about?</legend><div class="opts" id="topics"></div><p class="err" id="eTopic" role="alert"></p></fieldset>
     <fieldset><legend>Day and time (PM)</legend><div class="opts days" id="days"></div><div class="opts times" id="times"></div><p class="err" id="eTime" role="alert"></p></fieldset>
     <div class="f"><label class="lab" for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="60"><p class="err" id="eName" role="alert"></p></div>
+    <div class="f"><label class="lab" for="phone">Your phone number</label><input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="numeric" maxlength="16" dir="ltr"><p class="err" id="ePhone" role="alert"></p></div>
     <div class="f"><label class="lab" for="note" id="noteLab">Anything we should know? (optional)</label><textarea id="note" name="note" maxlength="500"></textarea><p class="err" id="eNote" role="alert"></p></div>
-    <div><button class="btn" type="submit">Send request on WhatsApp</button></div>
-    <p class="sent" id="sent" role="status" hidden>Your WhatsApp message is ready. Press send there so your request reaches us. <a id="sentLink" href="https://wa.me/96560625335?text=Hello%20Rakaz%20Tech" target="_blank" rel="noopener">Did not open? Open it here</a></p>
+    <div><button class="btn" type="submit" id="send">Book the appointment</button></div>
+    <p class="sent" id="sent" role="status" hidden><span id="sentText">Your WhatsApp message is ready. Press send there so your request reaches us.</span> <a id="sentLink" href="https://wa.me/96560625335?text=Hello%20Rakaz%20Tech" target="_blank" rel="noopener">Did not open? Open it here</a></p>
   </form>
+  <div class="done" id="done" hidden>
+    <h3 id="doneH" tabindex="-1"></h3><p class="when" id="doneWhen"></p>
+    <p id="doneSub">See you at our office in Padel Yard, Abu Al Hasaniya.</p>
+    <div class="acts"><a class="btn" href="https://wa.me/96560625335?text=Hello%20Rakaz%20Tech" target="_blank" rel="noopener">Message us on WhatsApp</a><button class="btn line" type="button" id="undo">Cancel appointment</button></div>
+    <p class="err" id="eUndo" role="alert"></p>
+  </div>
 </section>
 </main>
 
@@ -415,7 +427,7 @@ dialog::backdrop{background:var(--veil)}
   <fieldset id="goals" hidden><legend>What matters most right now?</legend><div class="opts"><label class="opt"><input type="radio" name="goal" value="pres"><span>Be found online</span></label><label class="opt"><input type="radio" name="goal" value="sell"><span>Sell and take orders</span></label><label class="opt"><input type="radio" name="goal" value="ops"><span>Organize my operations</span></label><label class="opt"><input type="radio" name="goal" value="grow"><span>Get more customers</span></label></div></fieldset>
   <div id="answer" aria-live="polite"></div>
 </dialog>
-<script type="application/json" id="data">{"t":{"topicConsult":"What is the consultation about?","topicMaint":"What needs maintenance?","note":"Anything we should know? (optional)","issue":"What is the problem?","eTopic":"Choose an option so we can prepare for you.","eTime":"Choose a time to continue.","eName":"Enter your name.","eIssue":"Describe the problem in at least one sentence.","msgConsult":"Hello Rakaz Tech, I would like to book a free consultation","msgMaint":"Hello Rakaz Tech, I need a maintenance appointment","mTopic":"Topic","mWhen":"Time","mName":"Name","mNote":"Note","suggest":"We recommend","bookConsult":"Book a consultation"},"topics":{"consult":["Website","Online store","Restaurant or café","Salon or clinic","Social media","System or app","I need your advice"],"maintenance":["Website","Online store","App","System","Restaurant system","Social media account","Something else"]},"hero":[{"field":"lime","name":"Padel Yard","kind":"Court booking app"},{"field":"sand","name":"AuraHome","kind":"Online store"},{"field":"amber","name":"Rabsha","kind":"Party games app"},{"field":"mint","name":"Sales and accounting system","kind":"Business system, in development"}]}</script>
+<script type="application/json" id="data">{"t":{"via":"حضوري بالمكتب","send":"Book the appointment","cancel":"Cancel appointment","sent":"Your WhatsApp message is ready. Press send there so your request reaches us.","sentLink":"Did not open? Open it here","bookSub":"Choose a time that suits you and it is booked right away.","subWa":"Choose a time and we will confirm it on WhatsApp.","sendWa":"Send request on WhatsApp","busy":"Booking your time","ePhone":"Enter an 8-digit Kuwait number.","eTaken":"That time was just taken. Choose another one.","eHas":"This number already has an upcoming appointment. To change it, message us on WhatsApp.","eFull":"Every time is taken right now. Message us on WhatsApp and we will arrange one.","eDown":"We could not confirm the booking here.","okConsult":"Your consultation is booked","okMaint":"Your maintenance visit is booked","sure":"Sure? Press again to cancel","cancelled":"Your appointment is cancelled. You can choose another time.","eCancel":"We could not cancel it. Try again or message us on WhatsApp.","mPhone":"Phone","topicConsult":"What is the consultation about?","topicMaint":"What needs maintenance?","note":"Anything we should know? (optional)","issue":"What is the problem?","eTopic":"Choose an option so we can prepare for you.","eTime":"Choose a time to continue.","eName":"Enter your name.","eIssue":"Describe the problem in at least one sentence.","msgConsult":"Hello Rakaz Tech, I would like to book a free consultation","msgMaint":"Hello Rakaz Tech, I need a maintenance appointment","mTopic":"Topic","mWhen":"Time","mName":"Name","mNote":"Note","suggest":"We recommend","bookConsult":"Book a consultation"},"topics":{"consult":["Website","Online store","Restaurant or café","Salon or clinic","Social media","System or app","I need your advice"],"maintenance":["Website","Online store","App","System","Restaurant system","Social media account","Something else"]},"hero":[{"field":"lime","name":"Padel Yard","kind":"Court booking app"},{"field":"sand","name":"AuraHome","kind":"Online store"},{"field":"amber","name":"Rabsha","kind":"Party games app"},{"field":"mint","name":"Sales and accounting system","kind":"Business system, in development"}]}</script>
 <script>
 (()=>{
 const D=JSON.parse(document.getElementById('data').textContent),AR=document.documentElement.lang==='ar';
@@ -479,33 +491,88 @@ $$('input[name=kind]').forEach(i=>i.addEventListener('change',()=>topics(i.value
 document.addEventListener('click',e=>{const b=e.target.closest('[data-kind],[data-topic]');if(b)start(b.dataset.kind||'consult',b.dataset.topic)});
 start('consult');
 
-/* Sunday to Thursday, 5 to 9 pm in Kuwait (UTC+3 all year), at least 3 hours ahead: the app's rules */
+/* Times come from the booking server the app uses, so both show the same free times.
+   If it cannot be reached, the form offers the usual hours and sends the request by WhatsApp. */
+const API='https://rakaz-bookings.rakaztech.workers.dev/app/',KEY='rakaz-booking';
 const H=36e5,loc=AR?'ar-KW-u-nu-latn':'en-GB';
 const f=(d,o)=>new Intl.DateTimeFormat(loc,{timeZone:'Asia/Kuwait',...o}).format(d);
 const clock=m=>`${Math.floor(m/60)-12}:${String(m%60).padStart(2,'0')}`;
-const today=Math.floor((Date.now()+3*H)/(24*H))*24*H-3*H,open=[];
-for(let i=0;i<=14;i++){
-  const day=today+i*24*H;if(new Date(day+3*H).getUTCDay()>4)continue;
-  const s=[];for(let m=17*60;m<21*60;m+=30)if(day+m*6e4>=Date.now()+3*H)s.push(m);
-  if(s.length)open.push({day,s});
+const ms=s=>Date.parse(s+':00+03:00');
+const label=s=>{const d=ms(s),m=+s.slice(11,13)*60+ +s.slice(14);return `${f(d,{weekday:'long'})} ${f(d,{day:'numeric',month:'long'})}${AR?'، ':', '}${clock(m)} ${AR?'مساءً':'PM'}`};
+async function api(path,o={}){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(API+path,{...o,signal:c.signal});return{body:await r.json(),status:r.status}}catch{return{status:0}}finally{clearTimeout(t)}
 }
-days.innerHTML=open.map((o,i)=>opt('day',i,`${f(o.day,{weekday:'long'})}<b>${f(o.day,{day:'numeric'}).replace(/\D/g,'')}</b>${f(o.day,{month:'long'})}`)).join('');
-function slots(i){days.querySelectorAll('input')[i].checked=true;times.innerHTML=open[i].s.map(m=>opt('time',m,clock(m))).join('')}
-days.addEventListener('change',e=>slots(+e.target.value));slots(0);
+/* Sunday to Thursday, 5 to 9 pm, at least 3 hours ahead: the server's own rules */
+function usual(){
+  const l=[],now=Date.now(),day=Math.floor((now+3*H)/(24*H))*24*H;
+  for(let i=0;i<=14;i++){const d=new Date(day+i*24*H);if(d.getUTCDay()>4)continue;
+    for(let m=17*60;m<21*60;m+=30)if(+d-3*H+m*6e4>=now+3*H)l.push(`${d.toISOString().slice(0,10)}T${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`)}
+  return l;
+}
+let open=[],live=true;
+function draw(list){
+  const had=form.elements.time?.value,date=open[+form.elements.day?.value]?.d;open=[];
+  list.forEach(s=>{const d=s.slice(0,10);if(open.at(-1)?.d!==d)open.push({d,s:[]});open.at(-1).s.push(s)});
+  days.innerHTML=open.map((o,i)=>opt('day',i,`${f(ms(o.s[0]),{weekday:'long'})}<b>${f(ms(o.s[0]),{day:'numeric'}).replace(/\D/g,'')}</b>${f(ms(o.s[0]),{month:'long'})}`)).join('');
+  times.innerHTML='';$('#eTime').textContent=open.length?'':D.t.eFull;if(!open.length)return;
+  slots(Math.max(0,open.findIndex(o=>o.d===date)));
+  const same=$$('input',times).find(i=>i.value===had);if(same)same.checked=true;
+}
+function slots(i){days.querySelectorAll('input')[i].checked=true;times.innerHTML=open[i].s.map(s=>opt('time',s,clock(+s.slice(11,13)*60+ +s.slice(14)))).join('')}
+days.addEventListener('change',e=>slots(+e.target.value));
+async function refresh(){
+  const r=await api('slots');live=r.status===200&&Array.isArray(r.body.slots);
+  $('#send').textContent=D.t[live?'send':'sendWa'];$('#bookSub').textContent=D.t[live?'bookSub':'subWa'];if(live)draw(r.body.slots);return live;
+}
+draw(usual());
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();refresh()}},{rootMargin:'1600px 0px'}).observe(book);
 
-form.addEventListener('input',e=>{const x=e.target.closest('fieldset,.f');if(x)$('.err',x).textContent=''});
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=n=>(form.elements[n]?.value||'').trim(),bad=[];
-  const need=(id,ok,msg)=>{$(id).textContent=ok?'':msg;if(!ok)bad.push(id)};
-  need('#eTopic',v('topic'),D.t.eTopic);need('#eTime',v('time'),D.t.eTime);need('#eName',v('name').length>1,D.t.eName);
-  need('#eNote',v('kind')==='consult'||v('note').length>4,D.t.eIssue);
-  if(bad.length){const b=$(bad[0]).closest('fieldset,.f');b.scrollIntoView({block:'center'});$('input,textarea',b).focus({preventScroll:true});return}
-  const d=open[+v('day')].day,when=`${f(d,{weekday:'long'})} ${f(d,{day:'numeric',month:'long'})}${AR?'، ':', '}${clock(+v('time'))} ${AR?'مساءً':'PM'}`;
-  const text=[D.t[v('kind')==='consult'?'msgConsult':'msgMaint'],`${D.t.mTopic}: ${v('topic')}`,`${D.t.mWhen}: ${when}`,`${D.t.mName}: ${v('name')}`,v('note')&&`${D.t.mNote}: ${v('note')}`].filter(Boolean).join('\n');
+/* the booking this browser made */
+const done=$('#done'),undo=$('#undo');let mine=null;
+const keep=v=>{mine=v;try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch{}};
+function card(){
+  form.hidden=!!mine;done.hidden=!mine;if(!mine)return;
+  $('#doneH').textContent=D.t[mine.kind==='maintenance'?'okMaint':'okConsult'];$('#doneWhen').textContent=label(mine.start);$('#doneSub').hidden=mine.kind==='maintenance';
+  undo.textContent=D.t.cancel;delete undo.dataset.sure;$('#eUndo').textContent='';
+}
+const auth=()=>({headers:{Authorization:'Bearer '+mine.token}});
+try{mine=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(mine&&!(ms(mine.start)>Date.now()))keep(null);
+if(mine){card();api('bookings/'+mine.id,auth()).then(r=>{if(r.status===404||r.body?.status==='cancelled'){keep(null);card()}})}
+undo.addEventListener('click',async()=>{
+  if(!undo.dataset.sure){undo.dataset.sure=1;undo.textContent=D.t.sure;return}
+  undo.disabled=true;const r=await api(`bookings/${mine.id}/cancel`,{method:'POST',...auth()});undo.disabled=false;
+  if(r.status!==200&&r.status!==404){card();$('#eUndo').textContent=D.t.eCancel;return}
+  keep(null);card();await refresh();$('#sentText').textContent=D.t.cancelled;$('#sentLink').hidden=true;$('#sent').hidden=false;form.scrollIntoView({block:'start'});
+});
+
+form.addEventListener('input',e=>{const x=e.target.closest('fieldset,.f');const m=x&&$('.err',x);if(m)m.textContent='';$('#sent').hidden=true});
+const v=n=>(form.elements[n]?.value||'').trim();
+const phone=()=>v('phone').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(00)?965(?=\d{8}$)/,'');
+const flag=(id,msg)=>{$(id).textContent=msg;const b=$(id).closest('fieldset,.f');b.scrollIntoView({block:'center'});$('input,textarea',b)?.focus({preventScroll:true})};
+function whatsapp(why){
+  const text=[D.t[v('kind')==='consult'?'msgConsult':'msgMaint'],`${D.t.mTopic}: ${v('topic')}`,`${D.t.mWhen}: ${label(v('time'))}`,`${D.t.mName}: ${v('name')}`,`${D.t.mPhone}: ${phone()}`,v('note')&&`${D.t.mNote}: ${v('note')}`].filter(Boolean).join('\n');
   const url='https://wa.me/96560625335?text='+encodeURIComponent(text);
-  $('#sentLink').href=url;$('#sent').hidden=false;
-  window.open(url,'_blank','noopener');$('#sent').scrollIntoView({block:'nearest'});
+  $('#sentLink').href=url;$('#sentLink').hidden=false;$('#sentText').textContent=why||D.t.sent;$('#sentLink').textContent=D.t[why?'sendWa':'sentLink'];$('#sent').hidden=false;
+  if(!why)window.open(url,'_blank','noopener');$('#sent').scrollIntoView({block:'nearest'});
+}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const send=$('#send');if(send.disabled)return;
+  const bad=[],need=(id,ok,msg)=>{$(id).textContent=ok?'':msg;if(!ok)bad.push([id,msg])};
+  need('#eTopic',v('topic'),D.t.eTopic);need('#eTime',v('time'),open.length?D.t.eTime:D.t.eFull);need('#eName',v('name').length>1,D.t.eName);
+  need('#ePhone',/^[24569]\d{7}$/.test(phone()),D.t.ePhone);need('#eNote',v('kind')==='consult'||v('note').length>4,D.t.eIssue);
+  if(bad.length)return flag(...bad[0]);
+  if(!live)return whatsapp();
+  const kind=v('kind'),start=v('time'),maint=kind==='maintenance';
+  send.disabled=true;send.textContent=D.t.busy;
+  const r=await api('bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,via:maint?'':D.t.via,topic:v('topic'),issue:maint?v('note'):'',note:maint?'':v('note'),start,name:v('name'),phone:phone()})});
+  send.disabled=false;send.textContent=D.t.send;
+  if(r.status===201){keep({id:r.body.id,token:r.body.token,start:r.body.start,kind});card();$('#doneH').focus({preventScroll:true});done.scrollIntoView({block:'center'});return}
+  if(r.body?.error==='slot_taken'){await refresh();return flag('#eTime',D.t.eTaken)}
+  if(r.body?.error==='has_appointment')return flag('#ePhone',D.t.eHas);
+  if(r.body?.error==='invalid_phone')return flag('#ePhone',D.t.ePhone);
+  whatsapp(D.t.eDown);
 });
 
 /* what suits me */

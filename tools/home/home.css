@@ -196,11 +196,16 @@ legend,.lab{font-size:16.5px;font-weight:600;margin-bottom:10px;display:block}
 .times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
 .times span{border-radius:16px;font:600 15px var(--num);padding-inline:4px}
 @media(max-width:480px){.times{grid-template-columns:repeat(3,minmax(0,1fr))}}
-input[type=text],textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:11px 14px;font-size:16px}
+input[type=text],input[type=tel],textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:11px 14px;font-size:16px}
 textarea{min-height:96px;resize:vertical}
 .err{color:var(--err);font-size:14.5px;margin-top:8px}.err:empty{display:none}
 form .btn{width:100%;min-height:52px;font-size:16px}
 .sent{background:var(--lime);color:var(--night);border-radius:18px;padding:18px 20px}
+:dir(rtl)>input[type=tel]{text-align:right}
+.done{background:var(--lime);color:var(--night);border-radius:var(--r);padding:clamp(24px,3.4vw,40px)}
+.done h3{font-size:clamp(21px,2vw,26px);font-weight:700;outline-offset:6px}.done .when{font-size:17.5px;font-weight:600;margin-top:6px}.done p{margin-top:4px}.done .btn:not(.line){background:var(--night);color:var(--white)}
+.done .acts{margin-top:22px}.done .err{color:var(--night);font-weight:600}
+form .btn:disabled,.done .btn:disabled{opacity:.6;cursor:default}
 .sent a{font-weight:600;text-decoration:underline;text-underline-offset:5px}
 [hidden]{display:none!important}
 @media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}.book .side{position:static}}
