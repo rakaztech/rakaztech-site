@@ -6,7 +6,7 @@ const read = (f) => readFileSync(new URL(f, here), 'utf8');
 const { categories, faq } = JSON.parse(read('catalog.json'));
 const css = read('home.css'), js = read('home.js');
 
-const FIELD = { web: 'lime', store: 'sand', rest: 'amber', salon: 'rose', social: 'lilac', sys: 'mint', extra: 'stone' };
+const FIELD = { web: 'lilac', store: 'sand', rest: 'amber', salon: 'rose', social: 'lime', sys: 'mint', extra: 'stone' };
 const phone = (img, w, x, y, a) => ({ img, w, x, y, a, h: 2.12 });
 const screen = (img, w, x, y, a) => ({ img, w, x, y, a, h: 0.64, s: true });
 const phones = (id) => [phone(`${id}-back`, 46, 23, 12, 9), phone(id, 50, -14, 5, -4)];
@@ -17,20 +17,19 @@ const work = [
     about: ['حجز ملاعب ودفع فوري، مباريات مفتوحة، أكاديمية وبطولات.', 'Court booking with instant payment, open matches, an academy and tournaments.'],
     links: [['App Store', APPLE + 'padel-yard/id6836940955'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.padelyard']] },
   { id: 'aura', field: 'sand', name: ['AuraHome', 'AuraHome'], kind: ['متجر إلكتروني', 'Online store'], devs: mixed('aura'),
-    about: ['متجر ديكور منزلي، عربي وإنجليزي، ودفع إلكتروني.', 'A home décor store in Arabic and English with online payment.'],
+    about: ['متجر ديكور منزلي فاخر، عربي وإنجليزي، ودفع إلكتروني.', 'A luxury home décor store in Arabic and English with online payment.'],
     links: [[['زور المتجر', 'Visit the store'], 'https://aurahomekw.net']] },
-  { id: 'diwaniya', field: 'amber', name: ['منصة الديوانية', 'Diwaniya platform'], kind: ['منصة ألعاب جماعية، تحت الإنشاء', 'Party games platform, in development'], devs: mixed('diwaniya'),
-    about: ['التلفزيون يصير الطاولة، وكل واحد يلعب من تلفونه. تحت الإنشاء.', 'The TV becomes the table and everyone plays from their phone. In development.'],
-    links: [[['جرب تحدّي الديوانية', 'Try Diwaniya Challenge'], 'https://diwaniya-challenge.rakaztech.workers.dev']] },
+  { id: 'rabsha', field: 'amber', name: ['ربشة', 'Rabsha'], kind: ['تطبيق ألعاب جماعية', 'Party games app'], devs: mixed('rabsha'),
+    about: ['ست ألعاب للربع بتطبيق واحد، منها المافيا وتحدّي الديوانية. من التلفون والتلفزيون.', 'Six party games in one app, including Mafia and Diwaniya Challenge. On your phone and TV.'],
+    links: [['App Store', APPLE + 'id6847832364'], [['العب من المتصفح', 'Play in the browser'], 'https://rabsha.rakaztech.com']] },
   { id: 'erp', field: 'mint', name: ['نظام المبيعات والمحاسبة', 'Sales and accounting system'], kind: ['نظام شركات، تحت الإنشاء', 'Business system, in development'],
     devs: [screen('erp-back', 80, -13, 3, -5), screen('erp', 84, 5, 24, 3)],
     about: ['كاشير ومخزون ومحاسبة بنظام واحد. تحت الإنشاء، وأول شركة عليه طاقة المستقبل.', 'POS, inventory and accounting in one system. In development, starting with Future Energy.'], links: [] },
-  { id: 'mafia', field: 'rose', name: ['لعبة المافيا', 'Al Mafia Game'], devs: phones('mafia'),
-    about: ['لعبة ديوانية كويتية: دورك سر بتلفونك، وراوي بصوت كويتي.', 'A Kuwaiti diwaniya game: your role stays secret on your phone, with a Kuwaiti narrator.'], links: [['App Store', APPLE + 'id6824475331']] },
-  { id: 'pov', field: 'lilac', name: ['دليل POV', 'POV guide'], devs: phones('pov'),
-    about: ['أكثر من 500 مكان بالكويت بأقسام وخريطة.', 'More than 500 places in Kuwait, with categories and a map.'], links: [[['شوف الدليل', 'See the guide'], 'https://pov.rakaztech.com']] },
+  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], devs: phones('sayyer'),
+    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
+    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
 ];
-const heroWork = ['padel', 'aura', 'diwaniya', 'erp'].map((id) => work.find((w) => w.id === id));
+const heroWork = ['padel', 'aura', 'rabsha', 'erp'].map((id) => work.find((w) => w.id === id));
 
 const topics = {
   consult: [['موقع', 'Website'], ['متجر إلكتروني', 'Online store'], ['مطعم أو كافيه', 'Restaurant or café'], ['صالون أو عيادة', 'Salon or clinic'], ['سوشال ميديا', 'Social media'], ['نظام أو تطبيق', 'System or app'], ['أبي نصيحتكم', 'I need your advice']],
@@ -111,7 +110,7 @@ function page(l) {
 <link rel="alternate" hreflang="en" href="https://rakaztech.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://rakaztech.com/">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<meta name="theme-color" content="#CDF23C">
+<meta name="theme-color" content="#D2EE62">
 <link rel="icon" href="/assets/home/icon.png">
 <link rel="apple-touch-icon" href="/assets/home/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/home/padel.webp">
