@@ -472,6 +472,21 @@ body{height:auto;min-height:100%}
 }
 @media (max-width:640px){.nmface{display:none}.dside .opt{font-size:34px;min-height:76px}.tscene{gap:10px}}
 </style>
+<style>
+/* 25 Dec: full name + gift box */
+.nmw.full{font-size:clamp(32px,6vw,64px)}
+.nmw .fw{opacity:.35;transition:opacity .3s}.nmw .fw.done{opacity:.75;color:#16a34a}.nmw .fw.cur{opacity:1;display:inline-block;border-bottom:6px solid var(--acc2);padding:0 4px}
+.giftbox{font-size:clamp(110px,22vw,170px);background:none;line-height:1;margin:30px auto 20px;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.st.gift{background:linear-gradient(135deg,#fef9c3,#fde68a);border:3px solid #facc15;box-shadow:0 6px 0 #ca8a04}
+@media (prefers-reduced-motion:no-preference){
+.nmw .fw.cur{animation:okPop .6s ease}
+.giftbox{animation:giftWob 1.2s ease-in-out infinite}
+.giftbox.open{animation:giftOpen .9s ease forwards}
+@keyframes giftWob{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-10deg) scale(1.05)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@keyframes giftOpen{0%{transform:scale(1)}30%{transform:scale(1.3) rotate(-15deg)}60%{transform:scale(.8) rotate(15deg)}100%{transform:scale(2.4);opacity:0}}
+.st.gift{animation:popIn .5s cubic-bezier(.3,1.6,.5,1) backwards,floaty 3s ease-in-out infinite 1s}
+}
+</style>
 </head>
 <body>
 <div class="clouds"><div class="cloud" style="top:6%;animation-duration:70s"></div><div class="cloud" style="top:18%;animation-duration:95s;animation-delay:-40s;transform:scale(.7)"></div><div class="cloud" style="top:32%;animation-duration:120s;animation-delay:-80s"></div></div>
@@ -497,7 +512,7 @@ body{height:auto;min-height:100%}
 const AR=[['أ','ألف','أسد','🦁'],['ب','باء','بطة','🦆'],['ت','تاء','تفاحة','🍎'],['ث','ثاء','ثعلب','🦊'],['ج','جيم','جمل','🐫'],['ح','حاء','حصان','🐴'],['خ','خاء','خروف','🐑'],['د','دال','دب','🐻'],['ذ','ذال','ذرة','🌽'],['ر','راء','روبوت','🤖'],['ز','زاي','زرافة','🦒'],['س','سين','سمكة','🐟'],['ش','شين','شمس','☀️'],['ص','صاد','صاروخ','🚀'],['ض','ضاد','ضفدع','🐸'],['ط','طاء','طيارة','✈️'],['ظ','ظاء','ظرف','✉️'],['ع','عين','عنب','🍇'],['غ','غين','غيمة','☁️'],['ف','فاء','فيل','🐘'],['ق','قاف','قطة','🐱'],['ك','كاف','كورة','⚽'],['ل','لام','ليمون','🍋'],['م','ميم','موز','🍌'],['ن','نون','نحلة','🐝'],['هـ','هاء','هدية','🎁'],['و','واو','وردة','🌹'],['ي','ياء','يد','✋']];
 const EN=[['A','apple','🍎'],['B','ball','⚽'],['C','car','🚗'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','goat','🐐'],['H','hat','🎩'],['I','ice cream','🍦'],['J','juice','🧃'],['K','kite','🪁'],['L','lion','🦁'],['M','moon','🌙'],['N','nose','👃'],['O','orange','🍊'],['P','pizza','🍕'],['Q','queen','👸'],['R','robot','🤖'],['S','sun','☀️'],['T','truck','🚚'],['U','umbrella','☂️'],['V','van','🚐'],['W','watch','⌚'],['X','fox','🦊'],['Y','yo-yo','🪀'],['Z','zebra','🦓']];
 const EN_F=EN.filter(x=>x[0]!=='X');
-const STICKERS=['🏎️','⚽','🚓','🥅','🚒','🏆','🚀','👟','🚜','🥇','🏍️','🧤','🚑','🏁','✈️','⭐','🛻','🦁','🚕','🦅','🚁','👑','🏟️','💎'];
+const STICKERS=['🏎️','⚽','🚓','🥅','🚒','🏆','🚀','👟','🚜','🥇','🏍️','🧤','🚑','🏁','✈️','⭐','🛻','🦁','🚕','🦅','🚁','👑','🏟️','💎','🦖','🛸','🐉','🦈','🏀','🎮','🛹','🚂','🦄','⚡','🌋','🎸','🐯','🏰','🛰️','🧸','🦊','🏹','🎯','🌈','🐬','🪐','🦸','🐲'];
 const OBJ=['🚗','⚽','⭐','🏎️','🍎','🏆','🎈','🍩'];
 
 /* ---------- characters ---------- */
@@ -578,9 +593,9 @@ function starSVG(c='#facc15'){return `<svg viewBox="0 0 200 180" class="chr"><el
 <circle cx="70" cy="106" r="7" fill="#fb7185" opacity=".5"/><circle cx="130" cy="106" r="7" fill="#fb7185" opacity=".5"/>
 <path d="M88 108 Q100 122 112 108" stroke="#14213d" stroke-width="5" fill="#fff" stroke-linecap="round"/></g></svg>`}
 const KIDS={
- khalid:{key:'khalid',bro:'abd',name:'خالد',nick:'خالد',face:khalidSVG,grade:2,gradeTxt:'ثاني ابتدائي',buddy:'برق',svg:carSVG,c:'#2563eb',c2:'#ff5a36'},
+ khalid:{key:'khalid',bro:'abd',name:'خالد',nick:'خالد',face:khalidSVG,grade:2,pl:3,gradeTxt:'ثاني ابتدائي',buddy:'برق',svg:carSVG,c:'#2563eb',c2:'#ff5a36'},
  hammoud:{key:'hammoud',bro:'fahd',name:'حمود',nick:'حمود',face:hammoudSVG,grade:2,gradeTxt:'ثاني ابتدائي',buddy:'رعد',svg:()=>carSVG('#0ea5e9','#0369a1','H'),c:'#0891b2',c2:'#f59e0b'},
- abd:{key:'abd',bro:'khalid',name:'عبدالرحمن',nick:'حمني',face:hamniSVG,grade:1,gradeTxt:'أولى ابتدائي',buddy:'شوتي',svg:ballSVG,c:'#16a34a',c2:'#f59e0b'},
+ abd:{key:'abd',bro:'khalid',name:'عبدالرحمن',nick:'حمني',face:hamniSVG,grade:1,pl:2,gradeTxt:'أولى ابتدائي',buddy:'شوتي',svg:ballSVG,c:'#16a34a',c2:'#f59e0b'},
  fahd:{key:'fahd',bro:'hammoud',name:'فهد',nick:'فهد',face:fahdSVG,grade:0.5,gradeTxt:'ثاني روضة',buddy:'هدّاف',svg:()=>ballSVG('#ea580c'),c:'#ea580c',c2:'#2563eb'},
  munther:{key:'munther',bro:'abd',name:'منذر',nick:'منذر',face:muntherSVG,grade:0,gradeTxt:'أولى روضة',buddy:'زوم',svg:()=>carSVG('#a855f7','#7e22ce','M'),c:'#7c3aed',c2:'#f97316'},
  saud:{key:'saud',bro:'abd',name:'سعود',nick:'سعود',face:saudSVG,grade:1,gradeTxt:'أولى ابتدائي',buddy:'صقر',svg:()=>carSVG('#10b981','#047857','S'),c:'#059669',c2:'#f59e0b'},
@@ -624,7 +639,7 @@ const SFX={
 /* speech: recorded voice packs + fallback */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 let CL={},CLready=false,BUF={},curSrc=null,sayTok=0;
-['ar','en','num','kids2','kids3'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
+['ar','en','num','kids2','kids3','kids4'].forEach(f=>{try{fetch('voice/'+f+'.json').then(r=>r.ok?r.json():{}).then(j=>{Object.assign(CL,j);CLready=true}).catch(()=>{})}catch(e){}});
 function b64buf(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
 function getBuf(key){if(BUF[key])return Promise.resolve(BUF[key]);const a=ac();if(!a||!CL[key])return Promise.resolve(null);return new Promise(res=>{try{a.decodeAudioData(b64buf(CL[key]),bf=>{BUF[key]=bf;res(bf)},()=>res(null))}catch(e){res(null)}})}
 let voices=[];function lv(){try{voices=speechSynthesis.getVoices()}catch(e){}}
@@ -666,7 +681,7 @@ const fk=t=>fx(t,cur.kid&&KIDS[cur.kid]);
 function choose(pool,it,n,key){const others=shuffle(pool.filter(x=>key(x)!==key(it))).slice(0,n-1);return shuffle([it,...others])}
 function fresh(pool,G,key){let it,t=0;do{it=pick(pool);t++}while(G.recent.includes(key(it))&&t<30);G.recent.push(key(it));if(G.recent.length>8)G.recent.shift();return it}
 function genAR(G){
- const g=G.k.grade,n=g===0?2:g<=1?3:4;const t=pick(g<=1?['find','find','first','first']:['first','pic','missing','find']);
+ const g=gl(G.k),n=g===0?2:g<=1?3:4;const t=pick(g<=1?['find','find','first','first']:g>=3?['missing','missing','pic','first','pic']:['first','pic','missing','find']);
  const it=fresh(AR,G,x=>x[0]);const fix=[[it[2]+'، أولها حرف ال'+it[1],'ar']];
  if(t==='find'){const o=choose(AR,it,n,x=>x[0]);return{prompt:'اسمع 👂 وين الحرف؟',say:[['وينه حرف ال'+it[1]+'؟','ar']],opts:o.map(x=>({h:`<span class="L">${x[0]}</span>`,v:x[0]})),ans:it[0],fix:[['هذا هو حرف ال'+it[1],'ar']]}}
  if(t==='first'){const o=choose(AR,it,n,x=>x[0]);return{prompt:'شنو أول حرف بالكلمة؟',vis:`<div class="emo">${it[3]}</div>`,say:[[it[2],'ar'],['شنو أول حرف فيها؟','ar']],opts:o.map(x=>({h:`<span class="L">${x[0]}</span>`,v:x[0]})),ans:it[0],fix,reveal:it[2]}}
@@ -675,29 +690,31 @@ function genAR(G){
  return{prompt:'شنو الحرف اللي ناقص؟',vis:`<div class="emo" style="font-size:56px">${it[3]}</div><div class="word"><span class="blank">؟</span>${rest}</div>`,say:[[it[2],'ar'],['شنو الحرف اللي ناقص؟','ar']],opts:o.map(x=>({h:`<span class="L">${x[0]}</span>`,v:x[0]})),ans:it[0],fix}
 }
 function genEN(G){
- const g=G.k.grade,n=g===0?2:g<=1?3:4;const t=pick(g===0?['find']:g<1?['find','find','first']:g===1?['find','find','first','first']:['first','case','hear','find']);
- if(t==='find'){const it=fresh(EN,G,x=>x[0]);const low=g===2&&Math.random()<.5;const o=choose(EN,it,n,x=>x[0]);const f=x=>low?x[0].toLowerCase():x[0];
+ const g=gl(G.k),n=g===0?2:g<=1?3:4;const t=pick(g===0?['find']:g<1?['find','find','first']:g===1?['find','find','first','first']:g>=3?['case','first','hear','case','first']:['first','case','hear','find']);
+ if(t==='find'){const it=fresh(EN,G,x=>x[0]);const low=g>=2&&Math.random()<.5;const o=choose(EN,it,n,x=>x[0]);const f=x=>low?x[0].toLowerCase():x[0];
   return{prompt:'اسمع 👂 وين الحرف؟',say:[['وينه حرف','ar'],[it[0]+'.','en']],opts:o.map(x=>({h:`<span class="L en">${f(x)}</span>`,v:x[0]})),ans:it[0],fix:[['This is','en'],[it[0]+'.','en']]}}
  const it=fresh(EN_F,G,x=>x[0]);const fix=[[it[1]+' starts with '+it[0]+'.','en']];
- if(t==='first'){const o=choose(EN,it,n,x=>x[0]);return{prompt:'شنو أول حرف بالكلمة؟',vis:`<div class="emo">${it[2]}</div>`,say:[[it[1],'en'],['شنو أول حرف فيها؟','ar']],opts:o.map(x=>({h:`<span class="L en">${g===2?x[0].toLowerCase():x[0]}</span>`,v:x[0]})),ans:it[0],fix,reveal:it[1]}}
+ if(t==='first'){const o=choose(EN,it,n,x=>x[0]);return{prompt:'شنو أول حرف بالكلمة؟',vis:`<div class="emo">${it[2]}</div>`,say:[[it[1],'en'],['شنو أول حرف فيها؟','ar']],opts:o.map(x=>({h:`<span class="L en">${g>=2?x[0].toLowerCase():x[0]}</span>`,v:x[0]})),ans:it[0],fix,reveal:it[1]}}
  if(t==='case'){const o=choose(EN,it,n,x=>x[0]);return{prompt:'وينه الحرف الصغيّر مال هذا؟',vis:`<div class="bigL en">${it[0]}</div>`,say:[['وينه الحرف الصغيّر مال','ar'],[it[0]+'.','en']],opts:o.map(x=>({h:`<span class="L en">${x[0].toLowerCase()}</span>`,v:x[0]})),ans:it[0],fix:[[it[0]+'. small '+it[0].toLowerCase(),'en']]}}
  const o=choose(EN_F,it,n,x=>x[0]);return{prompt:'اسمع 👂 وين الصورة؟',say:[[it[1],'en']],opts:o.map(x=>({h:`<span>${x[2]}</span>`,v:x[0]})),ans:it[0],fix:[['This is '+it[1],'en']]}
 }
 function numOpts(ans,n,max){const s=new Set([ans]);let t=0;while(s.size<n&&t<80){t++;const d=ans+(rnd(9)-4);if(d>=0&&d<=max)s.add(d)}let k=0;while(s.size<n)s.add(max+(++k));return shuffle([...s]).map(v=>({h:numH(v),v}))}
 function genNUM(G){
- const g=G.k.grade,n=g===0?2:g<=1?3:4;
- const t=pick(g===0?['count','count','hear']:g<1?['count','count','hear','add']:g===1?['count','count','hear','add','big']:['add','sub','hear','big','seq','add']);
+ const g=gl(G.k),n=g===0?2:g<=1?3:4;
+ const t=pick(g===0?['count','count','hear']:g<1?['count','count','hear','add']:g===1?['count','count','hear','add','big']:g>=3?['add','sub','mul','big','seq','add','sub']:['add','sub','hear','big','seq','add']);
  if(t==='count'){const c=1+rnd(g===0?5:10),e=pick(OBJ);return{prompt:'عِدّ وياي! كم واحد؟',vis:`<div class="cnt">${Array(c).fill(e).join('')}</div>`,say:[['عِدّ وياي! كم واحد تشوف؟','ar']],opts:numOpts(c,n,12),ans:c,fix:[['كلهم','ar'],[c,'ar']]}}
  if(t==='hear'){const m=g===0?10:g<=1?20:100,v=g===0?1+rnd(10):g<=1?1+rnd(20):11+rnd(89);return{prompt:'اسمع 👂 أي رقم؟',say:[['وينه رقم','ar'],[v,'ar']],opts:numOpts(v,n,m),ans:v,fix:[['هذا رقم','ar'],[v,'ar']]}}
- if(t==='add'){let a,b;if(g<1){a=1+rnd(3);b=1+rnd(2)}else if(g===1){a=1+rnd(5);b=1+rnd(5)}else{a=3+rnd(12);b=2+rnd(20-a-1)}const e=pick(OBJ);
+ if(t==='add'){let a,b;if(g<1){a=1+rnd(3);b=1+rnd(2)}else if(g===1){a=1+rnd(5);b=1+rnd(5)}else if(g>=3){a=10+rnd(30);b=5+rnd(20)}else{a=3+rnd(12);b=2+rnd(20-a-1)}const e=pick(OBJ);
   const vis=g<=1?`<div><div class="math">${a} + ${b}</div><div class="cnt" style="font-size:30px">${Array(a).fill(e).join('')} ➕ ${Array(b).fill(e).join('')}</div></div>`:`<div class="math">${a} + ${b} = ?</div>`;
-  return{prompt:'كم يصير؟',vis,say:[[a,'ar'],['زايد','ar'],[b,'ar'],['كم يصير؟','ar']],opts:numOpts(a+b,n,g<=1?12:25),ans:a+b,fix:[[a,'ar'],['زايد','ar'],[b,'ar'],['يصير','ar'],[a+b,'ar']]}}
- if(t==='sub'){const a=6+rnd(15),b=1+rnd(a-1);return{prompt:'كم يبقى؟',vis:`<div class="math">${a} − ${b} = ?</div>`,say:[[a,'ar'],['ناقص','ar'],[b,'ar'],['كم يصير؟','ar']],opts:numOpts(a-b,n,20),ans:a-b,fix:[[a,'ar'],['ناقص','ar'],[b,'ar'],['يصير','ar'],[a-b,'ar']]}}
+  return{prompt:'كم يصير؟',vis,say:[[a,'ar'],['زايد','ar'],[b,'ar'],['كم يصير؟','ar']],opts:numOpts(a+b,n,g<=1?12:g>=3?70:25),ans:a+b,fix:[[a,'ar'],['زايد','ar'],[b,'ar'],['يصير','ar'],[a+b,'ar']]}}
+ if(t==='mul'){const a=pick([2,5,10,2,5,3]),b=1+rnd(10);return{prompt:'اضرب! ✖️',vis:`<div class="math">${a} × ${b} = ?</div>`,say:[[a,'ar'],['ضرب','ar'],[b,'ar'],['كم يصير؟','ar']],opts:numOpts(a*b,n,100),ans:a*b,fix:[[a,'ar'],['ضرب','ar'],[b,'ar'],['يصير','ar'],[a*b,'ar']]}}
+ if(t==='sub'){const a=g>=3?20+rnd(31):6+rnd(15),b=g>=3?5+rnd(a-6):1+rnd(a-1);return{prompt:'كم يبقى؟',vis:`<div class="math">${a} − ${b} = ?</div>`,say:[[a,'ar'],['ناقص','ar'],[b,'ar'],['كم يصير؟','ar']],opts:numOpts(a-b,n,g>=3?50:20),ans:a-b,fix:[[a,'ar'],['ناقص','ar'],[b,'ar'],['يصير','ar'],[a-b,'ar']]}}
  if(t==='big'){const m=g===1?20:100;let a=1+rnd(m),b;do{b=1+rnd(m)}while(b===a);const mx=Math.max(a,b);return{prompt:'أي رقم أكبر؟ 🐘',say:[['أي رقم الأكبر؟','ar']],opts:shuffle([a,b]).map(v=>({h:numH(v),v})),ans:mx,fix:[[mx,'ar'],['هو الأكبر','ar']]}}
- const st=pick([1,2,5,10]),s0=st*(rnd(6)+1),seq=[s0,s0+st,s0+2*st],a=s0+3*st;
+ const st=pick(g>=3?[2,3,4,5,10]:[1,2,5,10]),s0=st*(rnd(6)+1),seq=[s0,s0+st,s0+2*st],a=s0+3*st;
  return{prompt:'شنو الرقم اللي بعده؟',vis:`<div class="math" style="font-size:44px">${seq.join(' , ')} , ?</div>`,say:[['شنو الرقم اللي بعده؟','ar']],opts:numOpts(a,n,120),ans:a,fix:[['اللي بعده','ar'],[a,'ar']]}
 }
-const NUMSK=[['عِدّ','count','العدّ'],['اسمع','hear','سماع الأرقام'],['كم يصير','add','الجمع'],['كم يبقى','sub','الطرح'],['أكبر','big','الأكبر والأصغر'],['بعده','seq','الرقم اللي بعده']];
+const NUMSK=[['عِدّ','count','العدّ'],['اسمع','hear','سماع الأرقام'],['كم يصير','add','الجمع'],['كم يبقى','sub','الطرح'],['أكبر','big','الأكبر والأصغر'],['بعده','seq','الرقم اللي بعده'],['اضرب','mul','الضرب']];
+const gl=k=>k.pl||k.grade;
 const tagQ=(f,fn)=>G=>{const q=f(G);q.tag=fn(q);return q};
 const tAR=tagQ(genAR,q=>'ar:'+q.ans),tEN=tagQ(genEN,q=>'en:'+q.ans),tNUM=tagQ(genNUM,q=>'num:'+((NUMSK.find(x=>q.prompt.includes(x[0]))||[0,'other'])[1]));
 const GEN={ar:tAR,en:tEN,num:tNUM,mix:G=>pick([tAR,tEN,tNUM])(G)};
@@ -718,7 +735,7 @@ function openWorld(key){
  const greet=fx(p.dayStars>=5?`خلصت هدف اليوم! إنت بطل يا ${k.nick} 🏆`:`هلا والله ب${k.nick}! أنا ${k.buddy} 👋 شنو نلعب اليوم؟`,k);
  const w=$('#world');w.innerHTML=`
  <div class="hdr"><button class="hbtn" onclick="SFX.tap();renderHome()">🏠</button><div class="hface">${k.face()}</div><div class="hname">${k.name}</div>
- <div class="stat"><span class="chip">⭐ ${p.stars}</span><span class="chip">🏅 ${lvl(p.stars)}</span>${(p.streak||0)>1&&(p.lastDay===today()||p.lastDay===yday())?`<span class="chip">🔥 ${p.streak}</span>`:''}${p.champ?`<span class="chip">🏆 ${p.champ}</span>`:''}</div></div>
+ <div class="stat"><span class="chip">⭐ ${p.stars}</span><span class="chip">🏅 ${lvl(p.stars)}</span>${(p.streak||0)>1&&(p.lastDay===today()||p.lastDay===yday())?`<span class="chip">🔥 ${p.streak}</span>`:''}${p.champ?`<span class="chip">🏆 ${p.champ}</span>`:''}${k.pl?`<span class="chip">🚀 مستوى متقدم</span>`:''}</div></div>
  <div class="greet"><div class="mini" id="wchr">${k.svg()}</div><div style="flex:1"><div class="bubble">${greet}</div>
  <div class="daily">🎯 هدف اليوم: ${ds} من 5 نجوم</div><div class="goalbar"><i style="width:${ds*20}%"></i></div></div></div>
  <div class="sec">🎮 العب واجمع نجوم</div>
@@ -733,18 +750,19 @@ function openWorld(key){
  <div class="sec">📚 تعلّم واكتشف</div>
  <div class="tiles">
   <button class="tile t-sky" onclick="openName()"><span class="best">${p.best.name?'⭐⭐⭐':''}</span><span class="ic">✍️</span><b>اكتب اسمي</b><small>${NAMES[key][0]} • <span class="en">${NAMES[key][1]}</span></small></button>
+  ${FULL[key]?`<button class="tile t-indigo" onclick="openName(true)"><span class="best">${p.best.full?'⭐⭐⭐':''}</span><span class="ic">👨‍👩‍👦</span><b>اسمي الكامل</b><small>عربي • <span class="en">English</span></small></button>`:''}
   <button class="tile t-purple" onclick="openLearn('ar')"><span class="ic">ا ب ت</span><b>الحروف العربية</b><small>اضغط واسمع</small></button>
   <button class="tile t-teal" onclick="openLearn('en')"><span class="ic en">ABC</span><b class="en">Learn ABC</b><small>اضغط واسمع</small></button>
   <button class="tile t-pink" onclick="openLearn('num')"><span class="ic en">123</span><b>الأرقام</b><small>عربي وإنجليزي</small></button>
  </div>`;
- show('world');setTimeout(()=>say([[fx(p.dayStars>=5?`خلصت هدف اليوم! إنت بطل يا ${k.nick}`:`هلا والله ب${k.nick}! أنا ${k.buddy}، شنو نلعب اليوم؟`,k),'ar']]),250);react($('#wchr'),'happy');
+ show('world');if(GIFT25[key]&&!p.s25){setTimeout(()=>surprise(key),700);return}setTimeout(()=>say([[fx(p.dayStars>=5?`خلصت هدف اليوم! إنت بطل يا ${k.nick}`:`هلا والله ب${k.nick}! أنا ${k.buddy}، شنو نلعب اليوم؟`,k),'ar']]),250);react($('#wchr'),'happy');
 }
 
 /* ---------- game engine ---------- */
 let G=null;
 function startGame(id){
  ac();SFX.whistle();const k=KIDS[cur.kid],B=KIDS[k.bro],gm=GAMES.find(g=>g.id===id)||XG[id];
- G={id:Date.now(),gm,k,B,streak:0,warned:false,near:false,recent:[],ok:0,bad:0,qn:0,rival:0,shots:[],goal:gm.mode==='race'?(k.grade===0?6:k.grade<1?7:8):(id==='mix'?(k.grade===0?5:7):5),busy:false};
+ G={id:Date.now(),gm,k,B,streak:0,warned:false,near:false,recent:[],ok:0,bad:0,qn:0,rival:0,shots:[],goal:gm.mode==='race'?(gl(k)===0?6:gl(k)<1?7:gl(k)>=3?10:8):(id==='mix'?(k.grade===0?5:7):5),busy:false};
  const scene=gm.mode==='time'?`<div class="tscene"><div class="tclock" id="tclk" style="--p:100"><b>60</b></div><div class="tmid">${fx('جاوب أكثر شي تقدر!',k)}<small>${prof(k.key).best.timeRec?'🥇 رقمك القياسي: '+prof(k.key).best.timeRec:'أول مرة! سوّ رقم قياسي'}</small></div><div class="tscore">✅ <span id="tsc">0</span></div></div>`:gm.mode==='race'
   ?`<div class="track"><div class="flag">🏁</div><div class="finish"></div><div class="lane"><span class="nm">${k.name}</span><span class="car" id="me">🏎️<span class="pilot">${k.face()}</span></span></div><div class="lane"><span class="nm">${B.name}</span><span class="car" id="rv">🚙<span class="pilot">${B.face()}</span></span></div></div>`
   :`<div class="pitch"><div class="goal"><div class="keeper" id="kp"><div class="hd kf">${B.face()}</div><div class="bd"></div></div></div><div class="spot"></div><div class="shooter">${k.face()}</div><div class="ball" id="bl">⚽</div><div class="gooal" id="gl">قوووول!</div></div>`;
@@ -785,7 +803,7 @@ function answer(i,btn){
   else if(!G.warned&&G.rival+1.5>G.ok){G.warned=true;first=[`يالله يا ${N}! ${BN} قاعد يسبقك!`,'ar']}
   say([[fxb(fx(first[0],G.k),G.B),'ar'],...q.fix])}
  if(G.gm.mode==='race'){
-  const rate=G.k.grade===0?.3:G.k.grade<1?.35:G.k.grade===1?.4:.5;G.rival+=rate+(ok?0:1);
+  const rate=gl(G.k)===0?.3:gl(G.k)<1?.35:gl(G.k)===1?.4:gl(G.k)>=3?.55:.5;G.rival+=rate+(ok?0:1);
   const me=$('#me'),rv=$('#rv');const pos=v=>(2+Math.min(v,G.goal)/G.goal*84)+'%';
   setTimeout(()=>{if(!G||G.id!==gid)return;if(ok){me.classList.remove('zoom');void me.offsetWidth;me.classList.add('zoom');SFX.vroom()}me.style.right=pos(G.ok);rv.style.right=pos(G.rival)},250);
  }else if(G.gm.mode==='pen'){shoot(ok,gid);G.shots.push(ok)}
@@ -823,7 +841,7 @@ function closeOv(){$('#ov').classList.remove('on')}
 
 /* ---------- learn ---------- */
 let L=null;
-function learnItems(t){const g=KIDS[cur.kid].grade;if(t==='ar')return AR.map(x=>({l:x[0],x}));if(t==='en')return EN.map(x=>({l:x[0],x}));const a=[];for(let i=1;i<=(g===0?10:20);i++)a.push({l:i,x:i});if(g===2)for(let i=30;i<=100;i+=10)a.push({l:i,x:i});return a}
+function learnItems(t){const g=gl(KIDS[cur.kid]);if(t==='ar')return AR.map(x=>({l:x[0],x}));if(t==='en')return EN.map(x=>({l:x[0],x}));const a=[];for(let i=1;i<=(g===0?10:20);i++)a.push({l:i,x:i});if(g>=2)for(let i=30;i<=100;i+=10)a.push({l:i,x:i});return a}
 function openLearn(t){
  ac();SFX.tap();const k=KIDS[cur.kid];L={t,seen:new Set(),done:false};const items=learnItems(t);
  const ttl={ar:'الحروف العربية',en:'Learn ABC',num:'الأرقام'}[t];
@@ -847,6 +865,7 @@ function openStickers(){
  SFX.tap();const k=KIDS[cur.kid],p=prof(k.key),got=Math.min(STICKERS.length,Math.floor(p.stars/3));
  $('#stickers').innerHTML=`<div class="hdr"><button class="hbtn" onclick="SFX.tap();openWorld(cur.kid)">↩︎</button><div class="hname">ملصقات ${k.name}</div><div class="stat"><span class="chip">🎁 ${got} / ${STICKERS.length}</span></div></div>
  <div class="greet"><div class="mini" style="width:110px">${k.svg()}</div><div class="bubble">${got<STICKERS.length?`كل 3 نجوم = ملصق جديد! باقي ${3-(p.stars%3)} ⭐`:'جمعت كل الملصقات! أسطورة 👑'}</div></div>
+${p.gifts&&p.gifts.length?`<div class="sec">🎁 هدايا خاصة</div><div class="sgrid">${p.gifts.map((s,i)=>`<div class="st got gift" style="animation-delay:${i*.06}s" onclick="SFX.pop()">${s}</div>`).join('')}</div><div class="sec">⭐ ملصقاتي</div>`:''}
  <div class="sgrid">${STICKERS.map((s,i)=>i<got?`<div class="st got" style="animation-delay:${i*.04}s" onclick="SFX.pop()">${s}</div>`:`<div class="st lock">🔒</div>`).join('')}</div>`;
  show('stickers');
 }
@@ -887,22 +906,27 @@ const ARN={'ا':'الألف','أ':'الألف','آ':'الألف','إ':'الأل�
 function arLName(c){if(ARN[c])return ARN[c];const x=AR.find(a=>a[0]===c);return x?'ال'+x[1]:null}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let NM=null;
-function openName(){ac();SFX.tap();stopSay();const k=KIDS[cur.kid];NM={k,lang:'ar',tok:Date.now()};renderName();
- say([[fx(`يالله نكتب اسمك يا ${k.nick}! دوس على الحروف بالترتيب`,k),'ar'],[NAMES[k.key][0],'ar']])}
+const FULL={khalid:{ar:['خالد','مشاري','عايد','الشمري'],en:['Khalid','Meshari','Ayed','Alshammari']},abd:{ar:['عبدالرحمن','مشاري','عايد','الشمري'],en:['Abdulrahman','Meshari','Ayed','Alshammari']}};
+const FLAB=['اسمك','اسم أبوك','اسم جدك','اسم العايلة'],FSTEP=['','الحين اسم أبوك!','الحين اسم جدك!','الحين اسم العايلة!'];
+const nmWord=()=>NM.full?FULL[NM.k.key][NM.lang][NM.wi]:NAMES[NM.k.key][NM.lang==='ar'?0:1];
+function openName(full){ac();SFX.tap();stopSay();const k=KIDS[cur.kid];full=!!(full&&FULL[k.key]);NM={k,lang:'ar',wi:0,full,tok:Date.now()};renderName();
+ if(full)say([[`يالله نكتب اسمك الكامل يا ${k.nick}!`,'ar'],[FULL[k.key].ar.join(' '),'ar'],[FLAB[0]+'، '+FULL[k.key].ar[0],'ar']].slice(0,2).concat([[FULL[k.key].ar[0],'ar']]));
+ else say([[fx(`يالله نكتب اسمك يا ${k.nick}! دوس على الحروف بالترتيب`,k),'ar'],[NAMES[k.key][0],'ar']])}
 function renderName(){
- const k=NM.k,[arN,enN]=NAMES[k.key],ar=NM.lang==='ar',w=[...(ar?arN:enN)];
+ const k=NM.k,[arN,enN]=NAMES[k.key],ar=NM.lang==='ar',cw=nmWord(),w=[...cw];
+ const model=NM.full?FULL[k.key][NM.lang].map((x,i)=>`<span class="fw ${i===NM.wi?'cur':i<NM.wi?'done':''}">${x}</span>`).join(' '):(ar?arN:enN);
  NM.w=w;NM.pos=0;NM.busy=false;NM.help=k.grade<=1||w.length>6;
  const nd=k.grade===0?0:k.grade<1?1:k.grade===1?2:3;
  const pool=ar?AR.map(x=>x[0]==='هـ'?'ه':x[0]).filter(c=>c!=='أ'&&c!=='ه'&&!w.includes(c)):EN.map(x=>x[0].toLowerCase()).filter(c=>!w.map(x=>x.toLowerCase()).includes(c));
  const tiles=shuffle([...w,...shuffle(pool).slice(0,nd)]);
- $('#name').innerHTML=`<div class="hdr"><button class="hbtn" onclick="SFX.tap();stopSay();NM=null;openWorld(cur.kid)">↩︎</button><div class="hface">${k.face()}</div><div class="hname">✍️ ${ar?'اكتب اسمي':'<span class="en">My name</span>'}</div><div class="stat"><span class="chip">${ar?'١ عربي':'٢ English'}</span></div></div>
+ $('#name').innerHTML=`<div class="hdr"><button class="hbtn" onclick="SFX.tap();stopSay();NM=null;openWorld(cur.kid)">↩︎</button><div class="hface">${k.face()}</div><div class="hname">${NM.full?'👨‍👩‍👦 اسمي الكامل':'✍️ '+(ar?'اكتب اسمي':'<span class="en">My name</span>')}</div><div class="stat"><span class="chip">${ar?'عربي':'English'}${NM.full?' • '+(NM.wi+1)+'/4':''}</span></div></div>
  <div class="nmtop"><div class="nmface" id="nmf">${k.face()}<div class="buddy">${k.svg()}</div></div>
- <div class="nmmodel" id="nmm"><small>${ar?fx('هذا اسمك بالعربي 👇',k):fx('هذا اسمك بالإنجليزي 👇',k)}</small><div class="nmw ${ar?'':'en'}" dir="${ar?'rtl':'ltr'}">${ar?arN:enN}</div><button class="say" onclick="nameSay()">🔊</button></div></div>
+ <div class="nmmodel" id="nmm"><small>${NM.full?FLAB[NM.wi]+(ar?' بالعربي 👇':' بالإنجليزي 👇'):ar?fx('هذا اسمك بالعربي 👇',k):fx('هذا اسمك بالإنجليزي 👇',k)}</small><div class="nmw ${ar?'':'en'} ${NM.full?'full':''}" dir="${ar?'rtl':'ltr'}">${model}</div><button class="say" onclick="nameSay()">🔊</button></div></div>
  <div class="slots ${ar?'':'en'}" id="slots" dir="${ar?'rtl':'ltr'}">${w.map((c,i)=>`<div class="slot" id="sl${i}"><span class="gh">${NM.help?c:''}</span></div>`).join('')}</div>
  <div class="ntiles ${ar?'':'en'}">${tiles.map(c=>`<button class="ntile" onclick="nameTap(this,'${c}')">${c}</button>`).join('')}</div>`;
  show('name');
 }
-function nameSay(){if(!NM)return;const [a,e]=NAMES[NM.k.key];say(NM.lang==='ar'?[[a,'ar']]:[[e+'.','en']])}
+function nameSay(){if(!NM)return;const w=nmWord();say(NM.lang==='ar'?[[w,'ar']]:[[w+'.','en']])}
 function fly(from,to,txt,cb){const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();const d=document.createElement('div');d.className='flyL';d.textContent=txt;d.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;font-size:${getComputedStyle(from).fontSize}`;document.body.appendChild(d);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.9) rotate(360deg)`}));
  setTimeout(()=>{d.remove();cb()},460)}
@@ -917,6 +941,13 @@ function nameTap(b,c){
 async function nameDone(){
  if(!NM)return;const nm=NM,k=nm.k,ar=nm.lang==='ar',[arN,enN]=NAMES[k.key];
  SFX.fanfare();confetti(50);react($('#nmf'),'happy');$('#slots').classList.add('done');document.querySelectorAll('.slot').forEach((s,i)=>s.style.animationDelay=(i*.08)+'s');$('#nmm').classList.add('win');
+ if(nm.full){const F=FULL[k.key],cw=F[nm.lang][nm.wi];
+  if(nm.wi<3){await Promise.all([say([[cw+(ar?'':'.'),ar?'ar':'en']]),sleep(1500)]);if(NM!==nm)return;nm.wi++;renderName();const nw=F[nm.lang][nm.wi];say([[FSTEP[nm.wi],'ar'],[nw+(ar?'':'.'),ar?'ar':'en']]);return}
+  if(ar){await Promise.all([say([[F.ar.join(' '),'ar'],['برافو! كتبت اسمك بالعربي، الحين بالإنجليزي!','ar']]),sleep(3000)]);if(NM!==nm)return;nm.lang='en';nm.wi=0;renderName();say([[F.en[0]+'.','en']]);return}
+  await sleep(900);if(NM!==nm)return;NM=null;const p=prof(k.key);p.games++;p.best.full=3;const news=addStars(k.key,3);const msg='واو! تعرف تكتب اسمك الكامل بالعربي والإنجليزي!';
+  $('#ovc').innerHTML=`<div class="res-chr happy" style="position:relative">${k.face()}<div class="buddy" style="width:42%">${k.svg()}</div></div><div class="bigname" style="font-size:clamp(34px,6vw,58px)">${F.ar.join(' ')}</div><div class="bigname en" style="font-size:clamp(28px,5vw,48px)">${F.en.join(' ')}</div><div class="stars3">${[0,1,2].map(i=>`<span style="animation-delay:${.2+i*.25}s">⭐</span>`).join('')}</div><p>${msg}</p>
+  ${news.length?`<div class="newst">🎁 ملصق جديد! <span class="e">${news.join(' ')}</span></div>`:''}<div class="btns"><button class="btn" onclick="closeOv();openName(true)">🔁 مرة ثانية</button><button class="btn alt" onclick="closeOv();openWorld('${k.key}')">🏠 رجوع</button></div>`;
+  $('#ov').classList.add('on');confetti(120);say([[msg,'ar'],[F.ar.join(' '),'ar'],[F.en.join(' ')+'.','en']]);return}
  if(ar){await Promise.all([say([[arN,'ar'],[fx('برافو! كتبت اسمك بالعربي، الحين بالإنجليزي!',k),'ar']]),sleep(2600)]);if(NM!==nm)return;nm.lang='en';renderName();say([[enN+'.','en']]);return}
  await sleep(900);if(NM!==nm)return;NM=null;
  const p=prof(k.key);p.games++;p.best.name=3;const news=addStars(k.key,2);const X=EXTRA;
@@ -944,7 +975,7 @@ function duelTopic(bk){SFX.tap();const B=KIDS[bk];
  <div class="btns"><button class="btn alt" onclick="openDuel()">↩︎ رجوع</button></div>`;
 }
 function startDuel(bk,topic){
- ac();stopSay();const A=KIDS[cur.kid],B=KIDS[bk],low=A.grade<=B.grade?A:B;
+ ac();stopSay();const A=KIDS[cur.kid],B=KIDS[bk],low=gl(A)<=gl(B)?A:B;
  D={id:Date.now(),A,B,topic,low,sc:{A:0,B:0},lock:{A:false,B:false},goal:5,busy:true,gen:{k:low,recent:[]}};
  const side=(s,k)=>`<div class="dside" id="ds${s}" style="--c:${k.c}"><h4>${k.name}</h4><div class="opts" id="do${s}"></div></div>`;
  $('#duel').innerHTML=`<div class="gtop"><button class="hbtn" onclick="quitDuel()">✕</button><div class="gtitle">⚔️ ${A.name} ضد ${B.name}</div></div>
@@ -1001,6 +1032,17 @@ function openBoard(){ac();SFX.tap();const arr=Object.values(KIDS).map(k=>({k,p:p
 }
 /* floating background */
 (function(){const b=document.createElement('div');b.className='fxbg';const em=['⭐','🎈','✨','🫧','⭐','🎈','✨','⚽','🚗','⭐'];b.innerHTML=em.map((e,i)=>`<i style="left:${4+i*9.6}%;font-size:${20+(i*7)%22}px;animation-duration:${16+(i*5)%14}s;animation-delay:${-i*2.7}s">${e}</i>`).join('');document.body.prepend(b)})();
+
+
+/* ---------- level-up surprise + gift box (25 Dec) ---------- */
+const GIFT25={khalid:['🐲','🦅','🛡️','🎖️','🌟','🏅'],abd:['🐲','🦅','🛡️','🎖️','🌟','🏅']};
+function surprise(key){const k=KIDS[key];
+ $('#ovc').innerHTML=`<h3>🎉 مفاجأة يا ${k.nick}!</h3><p>رقّيناك مستوى جديد 🚀 وعندك هدايا جديدة!</p><button class="giftbox" id="gbox" onclick="openGift('${key}')">🎁</button><p class="small">دوس على الصندوق وافتح هديتك</p>`;
+ $('#ov').classList.add('on');SFX.fanfare();confetti(60);say([[`مفاجأة يا ${k.nick}! رقّيناك مستوى جديد!`,'ar'],['دوس على الصندوق وافتح هديتك!','ar']]);}
+function openGift(key){const b=$('#gbox');if(!b||b.classList.contains('open'))return;b.classList.add('open');SFX.tap();
+ setTimeout(()=>{const k=KIDS[key],p=prof(key);p.s25=1;p.gifts=GIFT25[key].slice();save();SFX.cheer();confetti(120);
+  $('#ovc').innerHTML=`<h3>🎁 هداياك الجديدة!</h3><div class="sgrid" style="grid-template-columns:repeat(3,1fr)">${p.gifts.map((s,i)=>`<div class="st got gift" style="animation-delay:${.1+i*.12}s">${s}</div>`).join('')}</div><p>${k.name}: الأسئلة صارت أصعب، وفيه ملصقات جديدة تجمعها ⭐</p><div class="btns"><button class="btn" onclick="closeOv();openWorld('${key}')">يالله نلعب!</button></div>`;
+  say([['يا سلام! هذي هداياك الجديدة!','ar']])},900)}
 
 renderHome();
 </script>
