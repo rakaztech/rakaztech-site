@@ -5,21 +5,21 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* hero: goes through the projects once, then rests on the first */
-const st=$('.stages'),slides=$$('.slide'),dots=$$('.dots button'),name=$('#nowName'),kind=$('#nowKind');
+const slides=$$('.slide'),dots=$$('.dots button'),name=$('#nowName'),kind=$('#nowKind');
 let at=0,turns=0,timer,seen=true;
 function show(i){
   i=(i+slides.length)%slides.length;
   slides.forEach((s,k)=>{s.classList.toggle('out',k===at&&k!==i);s.classList.toggle('on',k===i);s.tabIndex=-1});
   dots.forEach((d,k)=>d.setAttribute('aria-pressed',k===i));
   at=i;const w=D.hero[i];
-  st.className=`stages f-${w.field}`;name.textContent=w.name;kind.textContent=w.kind;
+  document.documentElement.style.setProperty('--field',`var(--${w.field})`);name.textContent=w.name;kind.textContent=w.kind;
   $$('img[data-src]',slides[(i+1)%slides.length]).forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
   $$('img[data-src]',slides[i]).forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src')});
 }
 function next(){clearTimeout(timer);if(still||turns>=slides.length)return;timer=setTimeout(()=>{if(seen&&!document.hidden){turns++;show(at+1)}next()},3800)}
 const stop=()=>{turns=slides.length;clearTimeout(timer)};
 dots.forEach((d,i)=>d.addEventListener('click',()=>{stop();show(i)}));
-let x0=null;
+let x0=null;const st=$('.stages');
 st.addEventListener('pointerdown',e=>{x0=e.clientX});
 st.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){stop();show(at+((dx>0)===AR?1:-1))}});
 st.addEventListener('dragstart',e=>e.preventDefault());
@@ -28,11 +28,12 @@ show(0);next();
 /* header and booking bar */
 const head=$('header'),bar=$('.bar'),book=$('#book');let bookSeen=false;
 const paint=()=>{head.classList.toggle('past',!seen);bar.classList.toggle('on',!seen&&!bookSeen)};
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;paint()},{rootMargin:'-76px 0px 0px'}).observe($('.edge'));
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;paint()},{rootMargin:'-64px 0px 0px'}).observe($('.edge'));
 new IntersectionObserver(([e])=>{bookSeen=e.isIntersecting||e.boundingClientRect.top<0;paint()}).observe(book);
 
 /* services: one open at a time, and the line you tapped stays where it was */
 const cats=$$('.cat');
+if(matchMedia('(max-width:700px)').matches&&!location.hash.startsWith('#s-'))cats[0].open=false;
 cats.forEach(c=>$('summary',c).addEventListener('click',()=>{
   if(c.open)return;const y=c.getBoundingClientRect().top;
   cats.forEach(o=>{if(o!==c)o.open=false});
@@ -94,7 +95,7 @@ finder.addEventListener('change',()=>{
   const a=$('[name=act]:checked')?.value,g=$('[name=goal]:checked')?.value;
   if(a)$('#goals').hidden=false;if(!a||!g)return;
   const src=document.getElementById(MAP[a][g]),out=$('#answer');
-  out.innerHTML=`<div class="answer ${src.closest('.cat').className.match(/f-\w+/)[0]}"><p>${esc(D.t.suggest)}</p><h3>${$('h4',src).innerHTML}</h3>${$('.cost',src).outerHTML}<p>${$$('li',src).map(l=>l.innerHTML).join(AR?'، ':', ')}</p><a class="btn night" href="#book" data-topic="${esc($('h4',src).textContent)}">${esc(D.t.bookConsult)}</a></div>`;
+  out.innerHTML=`<div class="answer" style="--c:${src.closest('.cat').style.getPropertyValue('--c')}"><p>${esc(D.t.suggest)}</p><h3>${$('h4',src).innerHTML}</h3>${$('.cost',src).outerHTML}<p>${$$('li',src).map(l=>l.innerHTML).join(AR?'، ':', ')}</p><a class="btn night" href="#book" data-topic="${esc($('h4',src).textContent)}">${esc(D.t.bookConsult)}</a></div>`;
   out.scrollIntoView({block:'end',behavior:still?'auto':'smooth'});
 });
 })();
