@@ -17,20 +17,19 @@ const work = [
     about: ['حجز ملاعب ودفع فوري، مباريات مفتوحة، أكاديمية وبطولات.', 'Court booking with instant payment, open matches, an academy and tournaments.'],
     links: [['App Store', APPLE + 'padel-yard/id6836940955'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.padelyard']] },
   { id: 'aura', field: 'sand', name: ['AuraHome', 'AuraHome'], kind: ['متجر إلكتروني', 'Online store'], devs: mixed('aura'),
-    about: ['متجر ديكور منزلي، عربي وإنجليزي، ودفع إلكتروني.', 'A home décor store in Arabic and English with online payment.'],
+    about: ['متجر ديكور منزلي فاخر، عربي وإنجليزي، ودفع إلكتروني.', 'A luxury home décor store in Arabic and English with online payment.'],
     links: [[['زور المتجر', 'Visit the store'], 'https://aurahomekw.net']] },
-  { id: 'diwaniya', field: 'amber', name: ['منصة الديوانية', 'Diwaniya platform'], kind: ['منصة ألعاب جماعية، تحت الإنشاء', 'Party games platform, in development'], devs: mixed('diwaniya'),
-    about: ['التلفزيون يصير الطاولة، وكل واحد يلعب من تلفونه. تحت الإنشاء.', 'The TV becomes the table and everyone plays from their phone. In development.'],
-    links: [[['جرب تحدّي الديوانية', 'Try Diwaniya Challenge'], 'https://diwaniya-challenge.rakaztech.workers.dev']] },
+  { id: 'rabsha', field: 'amber', name: ['ربشة', 'Rabsha'], kind: ['تطبيق ألعاب جماعية', 'Party games app'], devs: mixed('rabsha'),
+    about: ['ست ألعاب للربع بتطبيق واحد، منها المافيا وتحدّي الديوانية. من التلفون والتلفزيون.', 'Six party games in one app, including Mafia and Diwaniya Challenge. On your phone and TV.'],
+    links: [['App Store', APPLE + 'id6847832364'], [['العب من المتصفح', 'Play in the browser'], 'https://rabsha.rakaztech.com']] },
   { id: 'erp', field: 'mint', name: ['نظام المبيعات والمحاسبة', 'Sales and accounting system'], kind: ['نظام شركات، تحت الإنشاء', 'Business system, in development'],
     devs: [screen('erp-back', 80, -13, 3, -5), screen('erp', 84, 5, 24, 3)],
     about: ['كاشير ومخزون ومحاسبة بنظام واحد. تحت الإنشاء، وأول شركة عليه طاقة المستقبل.', 'POS, inventory and accounting in one system. In development, starting with Future Energy.'], links: [] },
-  { id: 'mafia', field: 'rose', name: ['لعبة المافيا', 'Al Mafia Game'], devs: phones('mafia'),
-    about: ['لعبة ديوانية كويتية: دورك سر بتلفونك، وراوي بصوت كويتي.', 'A Kuwaiti diwaniya game: your role stays secret on your phone, with a Kuwaiti narrator.'], links: [['App Store', APPLE + 'id6824475331']] },
-  { id: 'pov', field: 'lilac', name: ['دليل POV', 'POV guide'], devs: phones('pov'),
-    about: ['أكثر من 500 مكان بالكويت بأقسام وخريطة.', 'More than 500 places in Kuwait, with categories and a map.'], links: [[['شوف الدليل', 'See the guide'], 'https://pov.rakaztech.com']] },
+  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], devs: phones('sayyer'),
+    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
+    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
 ];
-const heroWork = ['padel', 'aura', 'diwaniya', 'erp'].map((id) => work.find((w) => w.id === id));
+const heroWork = ['padel', 'aura', 'rabsha', 'erp'].map((id) => work.find((w) => w.id === id));
 
 const topics = {
   consult: [['موقع', 'Website'], ['متجر إلكتروني', 'Online store'], ['مطعم أو كافيه', 'Restaurant or café'], ['صالون أو عيادة', 'Salon or clinic'], ['سوشال ميديا', 'Social media'], ['نظام أو تطبيق', 'System or app'], ['أبي نصيحتكم', 'I need your advice']],
@@ -44,7 +43,7 @@ const T = {
   bookFree: ['احجز استشارتك المجانية', 'Book your free consultation'], seeWork: ['شوف أعمالنا', 'See our work'],
   skip: ['تخطى للمحتوى', 'Skip to content'], services: ['الخدمات والأسعار', 'Services and prices'], work: ['أعمالنا', 'Our work'], how: ['شلون نشتغل', 'How we work'], faqNav: ['الأسئلة', 'FAQ'],
   book: ['احجز موعد', 'Book'], menu: ['القائمة', 'Menu'], close: ['إغلاق', 'Close'], home: ['الرئيسية', 'Home'], projects: ['اختر المشروع', 'Choose a project'],
-  first: ['أول استشارة علينا', 'Your first consultation is on us'], firstSub: ['30 دقيقة بمكتبنا نفهم فيها مشروعك.<br>الأحد للخميس، من 5 إلى 9 مساءً.', '30 minutes at our office to understand your project.<br>Sunday to Thursday, 5 to 9 PM.'], bookTime: ['احجز موعدك', 'Book your time'],
+  first: ['أول استشارة علينا', 'Your first consultation is on us'], firstSub: ['30 دقيقة بمكتبنا نفهم فيها مشروعك. الأحد للخميس، من 5 إلى 9 مساءً.', '30 minutes at our office to understand your project. Sunday to Thursday, 5 to 9 PM.'], bookTime: ['احجز موعدك', 'Book your time'],
   maint: ['موعد صيانة', 'Maintenance'], maintSub: ['خلل بموقعك أو نظامك', 'An issue with your site or system'], fit: ['شنو يناسبني؟', 'What suits me?'], fitSub: ['سؤالين ونرشح لك', 'Two questions, one answer'],
   whatWeDo: ['شنو نسوي', 'What we do'], from: ['من', 'From'], kwd: ['د.ك', 'KWD'], pick: ['احجز استشارة', 'Book a consultation'], fine: ['أسعار افتتاح. الدفع 50% مقدم و50% عند التسليم.', 'Launch prices. Payment is 50% upfront and 50% on delivery.'],
   appH: ['ركاز بتلفونك', 'Rakaz on your phone'], appP: ['احجز موعدك، وشوف مواعيدك وكل الأسعار من التطبيق.', 'Book, keep track of your appointments and see every price in the app.'], appB: ['حمّله من App Store', 'Get it on the App Store'],
@@ -111,7 +110,8 @@ function page(l) {
 <link rel="alternate" hreflang="en" href="https://rakaztech.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://rakaztech.com/">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<meta name="theme-color" content="#CDF23C">
+<meta name="theme-color" content="#F7F7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/home/icon.png">
 <link rel="apple-touch-icon" href="/assets/home/apple-touch-icon.png">
 <link rel="preload" as="image" href="/assets/home/padel.webp">
@@ -135,12 +135,12 @@ ${css}</style>
   <div class="say">
     <h1>${x.h1}</h1>
     <p>${x.sub}</p>
-    <div class="acts"><a class="btn night" href="#book" data-kind="consult">${x.bookFree}</a><a class="btn line" href="#work">${x.seeWork}</a></div>
-    <div class="now"><div><b id="nowName">${t(heroWork[0].name)}</b><span id="nowKind">${t(heroWork[0].kind)}</span></div>
-    <div class="dots" role="group" aria-label="${x.projects}">${heroWork.map((w, i) => `<button type="button" aria-pressed="${!i}" aria-label="${t(w.name)}"><i></i></button>`).join('')}</div></div>
+    <div class="acts"><a class="btn" href="#book" data-kind="consult">${x.bookFree}</a><a class="btn line" href="#work">${x.seeWork}</a></div>
   </div>
-  <div class="stages">${heroWork.map((w, i) => `<div class="slide${i ? '' : ' on'}">${stage(w.devs, false, i > 0)}</div>`).join('')}</div>
-</div><span class="edge" style="position:absolute;inset:0 0 34px;pointer-events:none"></span></div>
+  <div class="stages f-${heroWork[0].field}">${heroWork.map((w, i) => `<div class="slide${i ? '' : ' on'}">${stage(w.devs, false, i > 0)}</div>`).join('')}</div>
+  <div class="now"><div><b id="nowName">${t(heroWork[0].name)}</b><span id="nowKind">${t(heroWork[0].kind)}</span></div>
+    <div class="dots" role="group" aria-label="${x.projects}">${heroWork.map((w, i) => `<button type="button" aria-pressed="${!i}" aria-label="${t(w.name)}"><i></i></button>`).join('')}</div></div>
+</div><span class="edge" style="position:absolute;inset:0;pointer-events:none"></span></div>
 
 <main id="main">
 <section class="quick wrap">
@@ -152,7 +152,7 @@ ${css}</style>
 <section class="wrap" id="services">
   <h2 class="h2">${x.whatWeDo}</h2>
   <div class="svc">
-${categories.map((c, i) => `  <details class="cat" id="s-${c.id}" style="--c:var(--${FIELD[c.id]})"${i ? '' : ' open'}><summary><i class="px"></i><h3>${t(c.name)}</h3><span class="from">${x.from} <b>${fromPrice(c)}</b> ${x.kwd}</span>${PLUS}</summary>
+${categories.map((c) => `  <details class="cat f-${FIELD[c.id]}" id="s-${c.id}"><summary><i class="px"></i><h3>${t(c.name)}</h3><span class="from">${x.from} <b>${fromPrice(c)}</b> ${x.kwd}</span>${PLUS}</summary>
     <div class="pane"><p>${t(c.sub)}</p><div class="pkgs">${c.packages.map(pkg).join('\n')}</div></div></details>`).join('\n')}
   </div>
   <p class="fine">${x.fine}</p>
@@ -161,7 +161,7 @@ ${categories.map((c, i) => `  <details class="cat" id="s-${c.id}" style="--c:var
 <section class="wrap" id="work">
   <h2 class="h2">${x.work}</h2>
   <div class="works">
-${work.map((w) => `  <article class="work" style="--c:var(--${w.field})"><div class="wt"><h3>${t(w.name)}</h3><p>${t(w.about)}</p>${w.links.length ? `<div class="links">${w.links.map(([s, h]) => `<a href="${h}" ${ext}>${Array.isArray(s) ? t(s) : s}</a>`).join('')}</div>` : ''}</div>${stage(w.devs, true)}</article>`).join('\n')}
+${work.map((w) => `  <article class="work f-${w.field}"><div class="wt"><h3>${t(w.name)}</h3><p>${t(w.about)}</p>${w.links.length ? `<div class="links">${w.links.map(([s, h]) => `<a href="${h}" ${ext}>${Array.isArray(s) ? t(s) : s}</a>`).join('')}</div>` : ''}</div>${stage(w.devs, true)}</article>`).join('\n')}
   </div>
 </section>
 
@@ -170,8 +170,8 @@ ${work.map((w) => `  <article class="work" style="--c:var(--${w.field})"><div cl
   <ol class="steps">${steps.map(([h, p], i) => `<li><b aria-hidden="true">${i + 1}</b><h3>${t(h)}</h3><p>${t(p)}</p></li>`).join('')}</ol>
 </section>
 
-<section class="wrap" id="app"><div class="app">
-  <div><h2 class="h2">${x.appH}</h2><p>${x.appP}</p><a class="btn night" href="${APPLE}rakaz-tech/id6829939380" ${ext}>${x.appB}</a></div>
+<section class="wrap" id="app"><div class="app f-lilac">
+  <div><h2 class="h2">${x.appH}</h2><p>${x.appP}</p><a class="btn" href="${APPLE}rakaz-tech/id6829939380" ${ext}>${x.appB}</a></div>
   ${stage([phone('app-services', 42, 21, 13, 7), phone('app-home', 46, -15, 6, -4)], true)}
 </div></section>
 
