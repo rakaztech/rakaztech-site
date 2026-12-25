@@ -26,7 +26,7 @@ const opt = (name) => { try { return literal(name, "{"); } catch { return {}; } 
 const updated = /const LAST_UPDATE\s*=\s*"(.*?)"/.exec(html)[1];
 const cats = literal("CATEGORIES", "[");
 const GEO = opt("GEO"), IG = opt("IG"), MENU = opt("MENU"), TAGS = opt("TAGS"), MAPQ = opt("MAPQ");
-const LOGOS = opt("LOGOS"), LOGOS_R = opt("LOGOS_R"), BN = opt("BN_IMG");
+const LOGOS = opt("LOGOS"), LOGOS_R = opt("LOGOS_R"), BN = opt("BN_IMG"), EXPIRES = opt("EXPIRES");
 
 fs.mkdirSync(outDir + "/logos", { recursive: true });
 // صور الأماكن: مجلد لكل مكان داخل pov-app/photos/ باسم الـ slug، والصور داخله تترتب بالاسم.
@@ -79,8 +79,16 @@ const banner = (id) => {
 };
 const data = {
   updated,
-  categories: cats.map((c) => ({ id: c.id, ar: c.ar, en: c.en, icon: c.icon || "", banner: banner(c.id), items: c.items.map(nameOf) })),
+  categories: cats.map((c) => {
+    const out = { id: c.id, ar: c.ar, en: c.en, icon: c.icon || "", banner: banner(c.id), items: c.items.map(nameOf) };
+    // شارة NEW بالموقع: {n:"...", isNew:true}
+    const fresh = c.items.filter((it) => typeof it === "object" && it.isNew).map(nameOf);
+    if (fresh.length) out.new = fresh;
+    return out;
+  }),
   places,
+  // آخر يوم يطلع فيه المكان (التطبيق يشيله بعده مثل الموقع)
+  expires: EXPIRES,
 };
 if (data.categories.length < 3 || Object.keys(places).length < 50) throw new Error("data looks broken, not publishing");
 fs.writeFileSync(outDir + "/data.json", JSON.stringify(data));
