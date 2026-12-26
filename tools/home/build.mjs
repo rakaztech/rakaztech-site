@@ -22,14 +22,14 @@ const work = [
   { id: 'rabsha', field: 'amber', name: ['ربشة', 'Rabsha'], kind: ['تطبيق ألعاب جماعية', 'Party games app'], devs: mixed('rabsha'),
     about: ['ست ألعاب للربع بتطبيق واحد، منها المافيا وتحدّي الديوانية. من التلفون والتلفزيون.', 'Six party games in one app, including Mafia and Diwaniya Challenge. On your phone and TV.'],
     links: [['App Store', APPLE + 'id6847832364'], [['العب من المتصفح', 'Play in the browser'], 'https://rabsha.rakaztech.com']] },
+  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], kind: ['تطبيق دليل الكويت', 'Kuwait guide app'], devs: phones('sayyer'),
+    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
+    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
   { id: 'erp', field: 'mint', name: ['نظام المبيعات والمحاسبة', 'Sales and accounting system'], kind: ['نظام شركات، تحت الإنشاء', 'Business system, in development'],
     devs: [screen('erp-back', 80, -13, 3, -5), screen('erp', 84, 5, 24, 3)],
     about: ['كاشير ومخزون ومحاسبة بنظام واحد. تحت الإنشاء، وأول شركة عليه طاقة المستقبل.', 'POS, inventory and accounting in one system. In development, starting with Future Energy.'], links: [] },
-  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], devs: phones('sayyer'),
-    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
-    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
 ];
-const heroWork = ['padel', 'aura', 'rabsha', 'erp'].map((id) => work.find((w) => w.id === id));
+const heroWork = ['padel', 'aura', 'rabsha', 'sayyer', 'erp'].map((id) => work.find((w) => w.id === id));
 
 const topics = {
   consult: [['موقع', 'Website'], ['متجر إلكتروني', 'Online store'], ['مطعم أو كافيه', 'Restaurant or café'], ['صالون أو عيادة', 'Salon or clinic'], ['سوشال ميديا', 'Social media'], ['نظام أو تطبيق', 'System or app'], ['أبي نصيحتكم', 'I need your advice']],
