@@ -20,16 +20,16 @@ const work = [
     about: ['متجر ديكور منزلي فاخر، عربي وإنجليزي، ودفع إلكتروني.', 'A luxury home décor store in Arabic and English with online payment.'],
     links: [[['زور المتجر', 'Visit the store'], 'https://aurahomekw.net']] },
   { id: 'rabsha', field: 'amber', name: ['ربشة', 'Rabsha'], kind: ['تطبيق ألعاب جماعية', 'Party games app'], devs: mixed('rabsha'),
-    about: ['ست ألعاب للربع بتطبيق واحد، منها المافيا وتحدّي الديوانية. من التلفون والتلفزيون.', 'Six party games in one app, including Mafia and Diwaniya Challenge. On your phone and TV.'],
+    about: ['ست ألعاب للربع بتطبيق واحد، منها المافيا وتحدّي الديوانية. من التليفون والتلفزيون.', 'Six party games in one app, including Mafia and Diwaniya Challenge. On your phone and TV.'],
     links: [['App Store', APPLE + 'id6847832364'], [['العب من المتصفح', 'Play in the browser'], 'https://rabsha.rakaztech.com']] },
+  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], kind: ['تطبيق دليل الكويت', 'Kuwait guide app'], devs: phones('sayyer'),
+    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
+    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
   { id: 'erp', field: 'mint', name: ['نظام المبيعات والمحاسبة', 'Sales and accounting system'], kind: ['نظام شركات، تحت الإنشاء', 'Business system, in development'],
     devs: [screen('erp-back', 80, -13, 3, -5), screen('erp', 84, 5, 24, 3)],
     about: ['كاشير ومخزون ومحاسبة بنظام واحد. تحت الإنشاء، وأول شركة عليه طاقة المستقبل.', 'POS, inventory and accounting in one system. In development, starting with Future Energy.'], links: [] },
-  { id: 'sayyer', field: 'stone', name: ['سيّر', 'SAYYER'], devs: phones('sayyer'),
-    about: ['دليل الكويت: أكثر من 500 مطعم وكافيه ومكان، بأقسام وخريطة.', 'A Kuwait guide with more than 500 restaurants, cafés and places, by category and on a map.'],
-    links: [['App Store', APPLE + 'id6838959116'], ['Google Play', 'https://play.google.com/store/apps/details?id=com.rakaztech.pov'], [['شوف الدليل', 'See the guide'], 'https://sayyer.rakaztech.com']] },
 ];
-const heroWork = ['padel', 'aura', 'rabsha', 'erp'].map((id) => work.find((w) => w.id === id));
+const heroWork = ['padel', 'aura', 'rabsha', 'sayyer', 'erp'].map((id) => work.find((w) => w.id === id));
 
 const topics = {
   consult: [['موقع', 'Website'], ['متجر إلكتروني', 'Online store'], ['مطعم أو كافيه', 'Restaurant or café'], ['صالون أو عيادة', 'Salon or clinic'], ['سوشال ميديا', 'Social media'], ['نظام أو تطبيق', 'System or app'], ['أبي نصيحتكم', 'I need your advice']],
@@ -46,10 +46,10 @@ const T = {
   first: ['أول استشارة علينا', 'Your first consultation is on us'], firstSub: ['30 دقيقة بمكتبنا نفهم فيها مشروعك.<br>الأحد للخميس، من 5 إلى 9 مساءً.', '30 minutes at our office to understand your project.<br>Sunday to Thursday, 5 to 9 PM.'], bookTime: ['احجز موعدك', 'Book your time'],
   maint: ['موعد صيانة', 'Maintenance'], maintSub: ['خلل بموقعك أو نظامك', 'An issue with your site or system'], fit: ['شنو يناسبني؟', 'What suits me?'], fitSub: ['سؤالين ونرشح لك', 'Two questions, one answer'],
   whatWeDo: ['شنو نسوي', 'What we do'], from: ['من', 'From'], kwd: ['د.ك', 'KWD'], pick: ['احجز استشارة', 'Book a consultation'], fine: ['أسعار افتتاح. الدفع 50% مقدم و50% عند التسليم.', 'Launch prices. Payment is 50% upfront and 50% on delivery.'],
-  appH: ['ركاز بتلفونك', 'Rakaz on your phone'], appP: ['احجز موعدك، وشوف مواعيدك وكل الأسعار من التطبيق.', 'Book, keep track of your appointments and see every price in the app.'], appB: ['حمّله من App Store', 'Get it on the App Store'],
+  appH: ['ركاز بتليفونك', 'Rakaz on your phone'], appP: ['احجز موعدك، وشوف مواعيدك وكل الأسعار من التطبيق.', 'Book, keep track of your appointments and see every price in the app.'], appB: ['حمّله من App Store', 'Get it on the App Store'],
   faqH: ['الأسئلة الشائعة', 'Common questions'],
   bookSub: ['اختر الوقت اللي يناسبك، وينحجز لك على طول.', 'Choose a time that suits you and it is booked right away.'], office: ['مكتب ركاز تك، بادل يارد، أبو الحصانية', 'Rakaz Tech office, Padel Yard, Abu Al Hasaniya'], map: ['افتح الموقع بالخريطة', 'Open in Google Maps'], wa: ['أو كلمنا على الواتساب', 'Or message us on WhatsApp'],
-  kind: ['نوع الموعد', 'Appointment type'], kConsult: ['استشارة مجانية', 'Free consultation'], kMaint: ['صيانة', 'Maintenance'], time: ['اليوم والوقت (مساءً)', 'Day and time (PM)'], name: ['اسمك', 'Your name'], phone: ['رقم تلفونك', 'Your phone number'], send: ['احجز الموعد', 'Book the appointment'],
+  kind: ['نوع الموعد', 'Appointment type'], kConsult: ['استشارة مجانية', 'Free consultation'], kMaint: ['صيانة', 'Maintenance'], time: ['اليوم والوقت (مساءً)', 'Day and time (PM)'], name: ['اسمك', 'Your name'], phone: ['رقم تليفونك', 'Your phone number'], send: ['احجز الموعد', 'Book the appointment'],
   sent: ['جهزنا رسالتك بالواتساب. اضغط إرسال هناك عشان يوصلنا طلبك.', 'Your WhatsApp message is ready. Press send there so your request reaches us.'], sentLink: ['ما انفتح؟ افتحه من هني', 'Did not open? Open it here'],
   doneSub: ['ننطرك بمكتبنا ببادل يارد، أبو الحصانية.', 'See you at our office in Padel Yard, Abu Al Hasaniya.'], change: ['كلمنا على الواتساب', 'Message us on WhatsApp'], cancel: ['إلغاء الموعد', 'Cancel appointment'],
   nojs: ['للحجز، كلمنا على الواتساب 60625335.', 'To book, message us on WhatsApp at +965 60625335.'],
@@ -60,7 +60,7 @@ const formText = {
   via: ['حضوري بالمكتب', 'حضوري بالمكتب'],
   send: T.send, cancel: T.cancel, sent: T.sent, sentLink: T.sentLink, bookSub: T.bookSub, subWa: ['اختر الوقت، ونأكد لك الموعد على الواتساب.', 'Choose a time and we will confirm it on WhatsApp.'], sendWa: ['أرسل الطلب بالواتساب', 'Send request on WhatsApp'], busy: ['نحجز لك الموعد', 'Booking your time'],
   ePhone: ['اكتب رقم كويتي من 8 أرقام', 'Enter an 8-digit Kuwait number.'], eTaken: ['انحجز هالوقت قبل شوي. اختر وقت ثاني.', 'That time was just taken. Choose another one.'], eHas: ['عندك موعد جاي على هالرقم. إذا تبي تغيره كلمنا على الواتساب.', 'This number already has an upcoming appointment. To change it, message us on WhatsApp.'], eFull: ['كل المواعيد محجوزة الحين. كلمنا على الواتساب ونرتب لك وقت.', 'Every time is taken right now. Message us on WhatsApp and we will arrange one.'], eDown: ['ما قدرنا نأكد الحجز من هني.', 'We could not confirm the booking here.'],
-  okConsult: ['استشارتك محجوزة', 'Your consultation is booked'], okMaint: ['موعد الصيانة محجوز', 'Your maintenance visit is booked'], sure: ['متأكد؟ اضغط مرة ثانية للإلغاء', 'Sure? Press again to cancel'], cancelled: ['انلغى موعدك. تقدر تختر وقت ثاني.', 'Your appointment is cancelled. You can choose another time.'], eCancel: ['ما قدرنا نلغيه الحين. جرب مرة ثانية أو كلمنا على الواتساب.', 'We could not cancel it. Try again or message us on WhatsApp.'], mPhone: ['التلفون', 'Phone'],
+  okConsult: ['استشارتك محجوزة', 'Your consultation is booked'], okMaint: ['موعد الصيانة محجوز', 'Your maintenance visit is booked'], sure: ['متأكد؟ اضغط مرة ثانية للإلغاء', 'Sure? Press again to cancel'], cancelled: ['انلغى موعدك. تقدر تختر وقت ثاني.', 'Your appointment is cancelled. You can choose another time.'], eCancel: ['ما قدرنا نلغيه الحين. جرب مرة ثانية أو كلمنا على الواتساب.', 'We could not cancel it. Try again or message us on WhatsApp.'], mPhone: ['التليفون', 'Phone'],
   topicConsult: ['عن شنو الاستشارة؟', 'What is the consultation about?'], topicMaint: ['شنو اللي يحتاج صيانة؟', 'What needs maintenance?'], note: ['شي تحب نعرفه؟ (اختياري)', 'Anything we should know? (optional)'], issue: ['شنو المشكلة؟', 'What is the problem?'],
   eTopic: ['اختر من القائمة عشان نجهز لك', 'Choose an option so we can prepare for you.'], eTime: ['اختر وقت عشان نكمل', 'Choose a time to continue.'], eName: ['اكتب اسمك', 'Enter your name.'], eIssue: ['اكتب لنا المشكلة بجملة وحدة على الأقل', 'Describe the problem in at least one sentence.'],
   msgConsult: ['هلا ركاز تك، أبي أحجز استشارة مجانية', 'Hello Rakaz Tech, I would like to book a free consultation'], msgMaint: ['هلا ركاز تك، أبي موعد صيانة', 'Hello Rakaz Tech, I need a maintenance appointment'],
@@ -69,7 +69,7 @@ const formText = {
 const steps = [
   [['نسمع فكرتك', 'We listen'], ['استشارة مجانية نفهم فيها شغلك وهدفك.', 'A free consultation to understand your business and goal.']],
   [['نصمم ونعرض', 'We design'], ['تشوف نموذج وتعدل عليه قبل البناء.', 'You see a sample and adjust it before we build.']],
-  [['نبني ونختبر', 'We build and test'], ['نجرب كل شي على التلفون والكمبيوتر.', 'We try everything on phone and computer.']],
+  [['نبني ونختبر', 'We build and test'], ['نجرب كل شي على التليفون والكمبيوتر.', 'We try everything on phone and computer.']],
   [['نطلق وندعمك', 'We launch and support'], ['ونظل معاك بعد التسليم.', 'And we stay with you after delivery.']],
 ];
 const acts = [['rest', 'مطعم أو كافيه', 'Restaurant or café'], ['salon', 'صالون أو عيادة', 'Salon or clinic'], ['home', 'مشروع منزلي', 'Home business'], ['co', 'شركة أو مكتب', 'Company or office'], ['idea', 'فكرة جديدة', 'New idea']];

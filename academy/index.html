@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>تطبيق الأكاديميات الرياضية | نموذج</title>
-<meta name="description" content="سجّل اللاعب، اختار الوقت، ادفع، وتابع الحصص والمستوى من تلفونك.">
+<meta name="description" content="سجّل اللاعب، اختار الوقت، ادفع، وتابع الحصص والمستوى من تليفونك.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#08130C">
 <meta property="og:type" content="website">
@@ -557,7 +557,7 @@ home(){
   <section class="lvl"><img class="im" src="${CFG.s}-2.webp" alt="" loading="lazy" width="800" height="600"><div class="in"><h2>${L('مستوى '+first(p),first(p)+'’s level')}</h2><p>${L('المدرب يحدّثه وانت تشوفه أول بأول.','The coach updates it and you see it right away.')}</p>${path(p)}</div></section>
   ${fr.a.length?`<section class="sec"><div class="h"><h2>${L('متاح ','Open ')}${dayMid(fr.d)}</h2><button class="link" data-act="tab" data-v="book">${L('كل الأوقات','All times')}</button></div>
   <div class="rail">${fr.a.map(x=>`<button class="tile" data-act="slot" data-h="${x.h}" data-c="${x.c}" data-d="${iso(fr.d)}"><b>${tm(x.h)}</b>${venue(x.c)}</button>`).join('')}</div></section>`:''}
-  <section class="sec"><h2>${L('سجّل لاعب ثاني','Add another player')}</h2><p class="lead">${L(`الاشتراك من ${kd(PACKS.k8.p)} بالشهر، والتسجيل والدفع من التلفون.`,`From ${kd(PACKS.k8.p)} a month. Register and pay from your phone.`)}</p><button class="btn line" style="margin-top:18px" data-act="reg">${L('سجّل لاعب','Add player')}</button></section>${credit()}`;
+  <section class="sec"><h2>${L('سجّل لاعب ثاني','Add another player')}</h2><p class="lead">${L(`الاشتراك من ${kd(PACKS.k8.p)} بالشهر، والتسجيل والدفع من التليفون.`,`From ${kd(PACKS.k8.p)} a month. Register and pay from your phone.`)}</p><button class="btn line" style="margin-top:18px" data-act="reg">${L('سجّل لاعب','Add player')}</button></section>${credit()}`;
 },
 plan(){
   const p=cur(),d=addD(new Date(),day),kid=isKid(slot(p.slot).g),ls=daySlots(d).filter(s=>isKid(s.g)===kid),ups=upcoming(p),mineK=ups.filter(u=>!u.off).map(u=>key(u.s,u.d)),c=S.credit[p.id]||0;
@@ -707,7 +707,7 @@ who(){
   <label class="f"><span>${L('اسم اللاعب','Player name')}</span><input id="rn" value="${esc(R.n)}" autocomplete="off" maxlength="40" ${inv('n','en')}>${er('n','en')}</label>
   <label class="f"><span>${L('سنة الميلاد','Year of birth')}</span><select id="ry" ${inv('y','ey')}><option value="">${L('اختار السنة','Choose a year')}</option>${Array.from({length:56},(_,i)=>YEAR-5-i).map(y=>`<option ${+R.y===y?'selected':''}>${y}</option>`).join('')}</select>${er('y','ey')}</label>
   <div id="gnote">${g?gnote(g):''}</div>
-  <label class="f"><span>${L('تلفون ولي الأمر','Parent’s phone')}</span><input id="rt" type="tel" inputmode="numeric" maxlength="8" value="${esc(R.t)}" autocomplete="off" ${inv('t','et')}>${er('t','et')}</label>`,
+  <label class="f"><span>${L('تليفون ولي الأمر','Parent’s phone')}</span><input id="rt" type="tel" inputmode="numeric" maxlength="8" value="${esc(R.t)}" autocomplete="off" ${inv('t','et')}>${er('t','et')}</label>`,
   `<button class="btn" data-act="who">${L('التالي','Next')}</button><button class="btn line" data-act="fill">${L('عبّه ببيانات تجريبية','Fill with sample details')}</button>`);
 },
 time(){
