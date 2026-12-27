@@ -40,6 +40,8 @@ html[lang=en]{--big:Big,"Arial Narrow",sans-serif;--o:left;--end:right}
 [data-sport=gymnastics]{--base:#101312;--up:#1B201E;--up2:#2A312E;--mid:#7A4A38;--ground:#3A2A24;--surf:#8C5642;--mute:#AEB4B0}
 [data-sport=martial]{--base:#120708;--up:#210F10;--up2:#33191A;--mid:#7E2322;--ground:#3F1414;--surf:#97302C;--mute:#BDABA8}
 [data-sport=tennis]{--base:#04101F;--up:#0B1D34;--up2:#142D4C;--mid:#1660A8;--ground:#0D3763;--surf:#1D72C4;--mute:#A4B3C6}
+/* An academy with its own logo: every tone comes from its colours (--b-*), set in theme() */
+[data-brand]{--base:var(--b-base);--mid:var(--b-mid);--on:var(--b-on);--up:color-mix(in srgb,var(--b-base) 88%,var(--b-mid));--up2:color-mix(in srgb,var(--b-base) 66%,var(--b-mid));--ground:color-mix(in srgb,var(--b-base) 50%,var(--b-mid));--surf:var(--b-mid);--mute:color-mix(in srgb,var(--text) 68%,var(--b-base))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--base);-webkit-text-size-adjust:100%;overflow-x:clip}
 body{font:400 16px/1.5 var(--font);color:var(--text);background:var(--base);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -256,6 +258,10 @@ h2+.list{margin-top:6px}
 .hero::after,.won .top::after{content:"";position:absolute;inset:auto 0 0;height:78%;z-index:-1;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--base) 52%,transparent) 34%,color-mix(in srgb,var(--base) 88%,transparent) 66%,var(--base))}
 .hero::before,.won .top::before{content:"";position:absolute;inset:0 0 auto;height:130px;z-index:-1;background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--base) 72%,transparent))}
 .brand{font:800 20px/1.3 var(--big);text-transform:uppercase;min-width:0;max-width:210px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;max-width:210px}
+.logo img{height:72px;width:auto;max-width:128px;object-fit:contain;flex:none}
+.logo.sq img{border-radius:12px}
+.logo .brand{font-size:17px}
 .hero h1 span,.won h2 span{font-weight:900}
 .who{margin-top:auto}
 
@@ -292,6 +298,8 @@ html[lang=en] [aria-checked=true] .k i{transform:translateX(28px)}
 .pass p{font-weight:600;font-size:19px;line-height:1.25}.pass small{font-size:14px;color:var(--soft)}
 .pass .ticks{margin-top:18px}.pass .ticks i.u{background:rgba(245,243,236,.28)}
 
+[data-brand] .pass{min-height:272px}
+
 /* Paid */
 .won{padding:0;background:var(--base)}
 .won .top{flex:1;min-height:360px;padding:calc(20px + env(safe-area-inset-top)) 20px 20px}
@@ -300,7 +308,10 @@ html[lang=en] [aria-checked=true] .k i{transform:translateX(28px)}
 @keyframes tick{from{stroke-dashoffset:30}}
 
 /* Customise */
-.demo .cz{display:flex;align-items:center;gap:8px;min-height:48px;font-weight:600;color:var(--acc)}
+.demo .set{display:flex;align-items:center;gap:4px}
+.demo .cz{display:grid;place-items:center;width:44px;height:48px;color:var(--mute)}
+.demo .lg{min-height:44px;padding:0 14px;font-weight:700;color:var(--text);position:relative}
+.demo .lg::before{content:"";position:absolute;inset:4px 0;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line2)}
 .sw2{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sw2 button{min-height:46px;padding:0 16px;border-radius:8px;font-weight:600;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--line2)}
 .sw2 button[aria-pressed=true]{background:var(--acc);color:var(--on);box-shadow:none}
@@ -331,7 +342,7 @@ html[lang=ar] .brand{font-size:17px;line-height:1.35}
 </head>
 <body>
 <div id="phone">
-  <header class="demo"><button class="cz" id="cz" data-act="cust"></button>
+  <header class="demo"><div class="set"><button class="lg" id="lg" data-act="lang"></button><button class="cz" id="cz" data-act="cust"></button></div>
     <div class="seg" role="group">
       <button data-act="mode" data-v="p"></button><button data-act="mode" data-v="a"></button>
     </div>
@@ -367,20 +378,46 @@ const ACC=['#FFD93B','#D8EE3C','#FF9447','#FF8877','#67CDFF','#F5F3EC'];
 const ACCN=[['أصفر','Yellow'],['ليموني','Lime'],['برتقالي','Orange'],['مرجاني','Coral'],['سماوي','Sky'],['أبيض','White']];
 const q0=new URLSearchParams(location.search);
 const CFG={s:SPORTS[q0.get('s')]?q0.get('s'):'football',n:(q0.get('n')||'').trim().slice(0,40),c:/^[0-5]$/.test(q0.get('c')||'')?+q0.get('c'):-1,l:q0.get('l')==='en'?'en':'ar'};
+/* Academies with their own logo and colours, found by the name in the link.
+   f logo file, a accent, b darkest tone, m middle tone (all from the logo), n Arabic and English names,
+   sq logo sits on its own square background, t the logo has no name in it, so write it beside */
+const BRANDS={
+  'nemo swim':{f:'nemo',n:['أكاديمية نيمو','Nemo Swim'],a:'#F07D38',b:'#05202B',m:'#12739B'},
+  'seventeen four':{f:'seventeen',a:'#F7CE42',b:'#121829',m:'#34436F'},
+  'brazuca soccer academy':{f:'brazuca',sq:1,n:['برازوكا أكاديمي','Brazuca Soccer Academy'],a:'#F9F81D',b:'#01020B',m:'#13628F'},
+  'alpha sports academy':{f:'alpha',n:['أكاديمية ألفا الرياضية','Alpha Sports Academy'],a:'#5AD0E5',b:'#020D1F',m:'#045B7E'},
+  'kuwait force academy':{f:'kforce',sq:1,n:['أكاديمية كويت فورس','Kuwait Force Academy'],a:'#FAFCFC',b:'#001446',m:'#447FAA'},
+  'best aquatics':{f:'best',sq:1,a:'#F99606',b:'#021D37',m:'#055BA8'},
+  'salto gymnastics':{f:'salto',sq:1,a:'#5B95BD',b:'#121212',m:'#8E3460'},
+  'sidekick academy':{f:'sidekick',sq:1,t:1,a:'#FCFCFC',b:'#000000',m:'#4A4A4A'},
+  'olympus gymnastics':{f:'olympus',sq:1,a:'#F66F2E',b:'#000000',m:'#974620'},
+  'sportstations':{f:'sportstations',sq:1,t:1,n:['سبورت ستيشنز','Sport Stations'],a:'#4AEBB5',b:'#020305',m:'#2F7A62'},
+  'selecao football academy':{f:'selecao',sq:1,n:['أكاديمية السيليساو','Seleção Football Academy'],a:'#F9E606',b:'#0B1531',m:'#224193'},
+  'british football academy':{f:'british',a:'#FCFDFC',b:'#0E1930',m:'#A9212D'},
+  'speed sports academy':{f:'speed',sq:1,a:'#F6835C',b:'#2A0717',m:'#A81A4A'},
+  'das academy':{f:'das',sq:1,a:'#01A1E1',b:'#041638',m:'#082C73'},
+  'psa kuwait':{f:'psa',sq:1,a:'#FDFBF7',b:'#250203',m:'#7A0A0A'},
+  'iba kuwait':{f:'iba',sq:1,a:'#FEFEFE',b:'#101130',m:'#982D22'},
+  'أكاديمية عزم الرياضية':{f:'azm',sq:1,n:['أكاديمية عزم الرياضية','Azm Sports Academy'],a:'#F69433',b:'#0A0706',m:'#933207'},
+  'leaders sports academy':{f:'leaders',sq:1,a:'#FDB704',b:'#1F0801',m:'#B02F05'}};
+const BR=()=>BRANDS[CFG.n.toLowerCase()];
 const L=(ar,en)=>CFG.l==='ar'?ar:en;
 const T=a=>L(a[0],a[1]);
 const SP=()=>SPORTS[CFG.s];
 const venue=c=>`${T(SP().v)} ${n(c)}`;
 /* "the pitch" inside a sentence */
 const theV=()=>L('ال'+SP().v[0],SP().v[1].toLowerCase());
-const acName=()=>CFG.n||L('اسم أكاديميتك','Your Academy');
+const acName=()=>{const b=BR();return b&&b.n?T(b.n):CFG.n||L('اسم أكاديميتك','Your Academy')};
 function link(){const u=new URLSearchParams();u.set('s',CFG.s);if(CFG.n)u.set('n',CFG.n);if(CFG.c>=0)u.set('c',CFG.c);if(CFG.l==='en')u.set('l','en');return location.origin+location.pathname+'?'+u}
 function theme(){
   const h=document.documentElement;h.lang=CFG.l;h.dir=L('rtl','ltr');h.dataset.sport=CFG.s;
-  h.style.setProperty('--acc',ACC[CFG.c<0?SP().acc:CFG.c]);h.style.setProperty('--hero',`url(${CFG.s}.webp)`);
+  const br=BR(),set=(k,v)=>v?h.style.setProperty(k,v):h.style.removeProperty(k);
+  h.toggleAttribute('data-brand',!!br);set('--b-base',br&&br.b);set('--b-mid',br&&br.m);set('--b-on',br&&br.b);
+  set('--acc',br?br.a:ACC[CFG.c<0?SP().acc:CFG.c]);h.style.setProperty('--hero',`url(${CFG.s}.webp)`);
   document.title=acName()+L(' | نموذج تطبيق',' | App demo');
   $('meta[name=theme-color]').content=getComputedStyle(h).getPropertyValue('--base').trim();
-  $('#cz').innerHTML=IC.tune+L('خصّصه','Customise');
+  $('#cz').innerHTML=IC.tune;$('#cz').setAttribute('aria-label',L('خصّص النموذج','Customise the demo'));
+  $('#lg').textContent=L('English','عربي');$('#lg').lang=L('en','ar');
   $('.seg').setAttribute('aria-label',L('شوفه من جهة','View as'));
   const b=document.querySelectorAll('.seg button');b[0].textContent=L('ولي الأمر','Parent');b[1].textContent=L('الإدارة','Admin');
   $('#tabs').setAttribute('aria-label',L('أقسام التطبيق','App sections'));
@@ -525,7 +562,7 @@ const daySlots=d=>SLOTS.filter(s=>s.days.includes(d.getDay())).sort((a,b)=>a.h-b
 /* ===== Screens ===== */
 let mode='p',tab='home',day=0,q='',fil='all',bc=1,bh=0,rolled=false,at=1;
 const credit=()=>`<p class="fine">${L('نموذج تجريبي، الأسماء والأسعار مو حقيقية','Demo. Names and prices are samples')}</p><div class="rkz-wrap"><a class="rkz" href="https://rakaztech.com" target="_blank" rel="noopener" aria-label="Powered by Rakaz Tech" dir="ltr"><span>Powered by</span><img src="rakaz-logo.png" width="68" height="17" alt="Rakaz Tech"></a></div>`;
-const brand=()=>`<span class="brand">${esc(acName())}</span>`;
+const brand=()=>{const b=BR(),nm=`<span class="brand">${esc(acName())}</span>`;return b?`<span class="logo ${b.sq?'sq':''}"><img src="logos/${b.f}.webp" alt="${b.t?'':esc(acName())}">${b.t?nm:''}</span>`:nm};
 /* Headline lines sized to fill the width */
 const paint=ls=>ls.map(t=>`<span data-fit>${t}</span>`).join('');
 function fit(){const mx=L(80,118);document.querySelectorAll('[data-fit]').forEach(e=>{const w=e.parentElement.clientWidth-6;e.style.display='inline-block';e.style.fontSize='100px';const r=e.offsetWidth;e.style.display='';e.style.fontSize=Math.min(mx,Math.floor(w/r*100))+'px'})}
@@ -686,7 +723,7 @@ function custSheet(){
   return sheet(`${head(L('خصّصه لأكاديميتك','Make it yours'))}
   <label class="f" style="margin-top:12px"><span>${L('اسم الأكاديمية','Academy name')}</span><input id="cn" value="${esc(CFG.n)}" maxlength="40" autocomplete="off" placeholder="${L('اكتب الاسم','Type the name')}"></label>
   <p class="lab">${L('الرياضة','Sport')}</p><div class="sw2" role="group" aria-label="${L('الرياضة','Sport')}">${Object.keys(SPORTS).map(k=>`<button data-act="cs" data-v="${k}" aria-pressed="${CFG.s===k}">${T(SPORTS[k].n)}</button>`).join('')}</div>
-  <p class="lab">${L('اللون','Colour')}</p><div class="sw2" role="group" aria-label="${L('اللون','Colour')}">${ACC.map((c,i)=>`<button class="c" style="--c:${c}" data-act="cc" data-v="${i}" aria-pressed="${(CFG.c<0?SP().acc:CFG.c)===i}" aria-label="${T(ACCN[i])}"></button>`).join('')}</div>
+  ${BR()?`<p class="muted" style="margin-top:24px">${L('الشعار والألوان من هوية الأكاديمية.','Logo and colours are the academy’s own.')}</p>`:`<p class="lab">${L('اللون','Colour')}</p><div class="sw2" role="group" aria-label="${L('اللون','Colour')}">${ACC.map((c,i)=>`<button class="c" style="--c:${c}" data-act="cc" data-v="${i}" aria-pressed="${(CFG.c<0?SP().acc:CFG.c)===i}" aria-label="${T(ACCN[i])}"></button>`).join('')}</div>`}
   <p class="lab">${L('اللغة','Language')}</p><div class="sw2" role="group" aria-label="${L('اللغة','Language')}"><button data-act="cl" data-v="ar" aria-pressed="${CFG.l==='ar'}">عربي</button><button data-act="cl" data-v="en" aria-pressed="${CFG.l==='en'}">English</button></div>
   <button class="btn" data-act="copy">${L('انسخ الرابط','Copy link')}</button><p class="muted">${L('الرابط يفتح بنفس الاسم والرياضة واللون.','The link opens with the same name, sport and colour.')}</p>
   <button class="btn line" style="margin-top:18px" data-act="reset">${L('امسح التجربة وابدأ من جديد','Clear the demo and start over')}</button>`);
@@ -770,6 +807,7 @@ const A={
   go(v){open(F[v])},
   lvup(v){const p=P(v);p.lv=lvOf(p)+1;save();closeAll(()=>{draw();toast(L(`انرفع مستوى ${nm(p).split(' ')[0]} وولي أمره يشوفه الحين`,`${nm(p).split(' ')[0]} moved up. The parent sees it now`))})},
   cust(){open(custSheet)},
+  lang(){CFG.l=L('en','ar');theme();syncUrl();rolled=true;draw();$('#lg').focus({preventScroll:true})},
   cs(v){CFG.s=v;CFG.c=-1;recast()},cc(v){CFG.c=+v;recast()},cl(v){CFG.l=v;recast()},
   copy(){const u=link(),ok=()=>toast(L('انتسخ الرابط','Link copied'));const old=()=>{const t=document.createElement('textarea');t.value=u;$('.sheet').append(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast(u)}t.remove()};navigator.clipboard?navigator.clipboard.writeText(u).then(ok,old):old()},
   reset(){S=startState();save();closeAll(()=>{mode='p';tab='home';q='';fil='all';day=bh=0;rolled=false;draw(1);toast(L('رجع مثل أول','Back to the start'))})},
