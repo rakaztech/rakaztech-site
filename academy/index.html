@@ -337,6 +337,78 @@ html[lang=ar] .rem b{font-size:24px;line-height:1.1}html[lang=ar] .sum30{font-si
 html[lang=ar] .wk b{font-size:19px;line-height:1.2}html[lang=ar] .pick .pr{font-size:30px}html[lang=ar] .pick .pr small{font-size:15px;font-family:var(--font);font-weight:600}
 html[lang=ar] .brand{font-size:17px;line-height:1.35}
 @media (max-width:359px){html[lang=ar] .page-h{font-size:32px}html[lang=ar] .t{width:78px;font-size:17px}html[lang=ar] .slot b{font-size:16px}html[lang=ar] .sum30{font-size:60px}.pass .big{font-size:104px}.brand{max-width:150px}}
+
+/* ===== New look: one hero shape per academy, set by h in BRANDS ===== */
+html[data-h]{--r:18px;--hb:var(--base);--hi:var(--text);--gc:var(--hi)}
+[data-lt]{color-scheme:light;--text:var(--b-ink);--mute:color-mix(in srgb,var(--b-ink) 68%,var(--base));--soft:color-mix(in srgb,var(--b-ink) 82%,var(--base));--up:color-mix(in srgb,var(--b-ink) 5%,var(--base));--up2:color-mix(in srgb,var(--b-ink) 11%,var(--base));--line:color-mix(in srgb,var(--b-ink) 14%,transparent);--line2:color-mix(in srgb,var(--b-ink) 34%,transparent);--bad:#B3261E;--warn:#8A5200;--ground:var(--up2);--surf:var(--b-mid)}
+html[data-h] .demo{background:var(--base)}
+html[data-h] .btn{border-radius:99px;min-height:58px}
+html[data-h] .small{border-radius:99px}
+html[data-h] .hero{height:auto;min-height:calc(100svh - 48px - 104px);margin:0 -20px;padding:16px 20px 26px;background:var(--hb);color:var(--hi);--mute:color-mix(in srgb,var(--hi) 76%,var(--hb));--text:var(--hi);--line2:color-mix(in srgb,var(--hi) 42%,transparent)}
+html[data-h] :is(.hero,.won .top)::before,html[data-h] :is(.hero,.won .top)::after{content:none}
+html[data-h] .hero .bar{position:relative;z-index:4}
+html[data-h] .logo img{height:78px;max-width:132px;border-radius:0}
+html[data-h] .kids{background:color-mix(in srgb,var(--hi) 12%,var(--hb))}
+html[data-h] .hero .kids button{color:var(--hi)}html[data-h] .hero .kids button[aria-pressed=true]{color:var(--hi)}
+html[data-h] .who{margin:0;text-shadow:none;font-weight:500}
+html[data-h] .hero .btn{background:var(--ba,var(--acc));color:var(--bo,var(--on))}
+html[data-h] .hero .btn.line{background:none;color:var(--hi);box-shadow:inset 0 0 0 1.5px var(--line2)}
+html[data-h] .md{overflow:hidden;background:var(--mid) var(--im) var(--ps,50% 40%)/var(--zs,cover) no-repeat}
+html[data-h] .facts{margin:12px 0 20px}html[data-h] .hero .facts div{color:color-mix(in srgb,var(--hi) 88%,var(--hb))}
+html[data-h][data-at] :is(.link,.now,.now span,.tag.me,.slot:not(:disabled):not([aria-pressed=true])){color:var(--text)}
+html[lang=ar][data-h] .hero h1{line-height:1.06;padding-bottom:6px}
+html[data-h] .hero h1 span{width:max-content}html[data-h] .hero h1 .n{display:inline}
+/* ball: the day behind a real ball, the time in front */
+.h-ball .g1{color:var(--gc);text-align:center;margin:2px auto 0}
+.h-ball h1{position:relative}
+.h-ball .ob{width:min(66vw,290px,33svh);height:auto;margin:-13% auto -4%;position:relative;z-index:1;filter:drop-shadow(0 26px 22px rgb(0 0 0/.28))}
+.h-ball .ob.go{animation:drop 1s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes drop{from{transform:translateY(-120px) rotate(-70deg)}}
+.h-ball .g2{position:relative;z-index:2}
+html[data-h=ball] .hero{border-end-end-radius:72px}
+html[data-h] .tabd{background:#fff;padding:70px 14px 10px;margin:-70px 0 0;border-radius:0 0 26px 26px}
+/* arch */
+.h-arch .md{height:min(39svh,350px);margin:14px 38px 0;border-radius:200px 200px 0 0}
+.h-arch .pn{margin:0 -20px -26px;padding:20px 20px 26px;background:var(--pb);color:var(--pi);--hi:var(--pi);--text:var(--pi);--mute:color-mix(in srgb,var(--pi) 78%,var(--pb));--line2:color-mix(in srgb,var(--pi) 45%,transparent);border-end-end-radius:72px;flex:1}
+/* curve */
+.h-curve .md{height:min(41svh,400px);margin:12px -20px 10px;border-end-start-radius:78% 56%}
+/* moon */
+.h-moon .md{width:min(98vw,42svh,430px);aspect-ratio:1;border-radius:50%;margin:-8px auto 8px;margin-inline-start:-46px;align-self:flex-start}
+/* night */
+.h-night{justify-content:flex-end;min-height:calc(100svh - 48px - 90px)!important}
+.h-night .bar{margin-bottom:auto}
+.h-night .md{position:absolute;inset:0;z-index:-1}
+.h-night .md::after{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(transparent,color-mix(in srgb,var(--hb) 80%,transparent) 48%,var(--hb) 86%)}
+/* The rest of the app in the same language */
+html[data-h] .left .big{color:var(--big1,var(--text))}
+html[data-h] .ticks i{height:12px;border-radius:99px}
+html[data-h] .tile{border-radius:22px;min-width:118px;padding:18px 16px 16px}
+html[data-h] .lvl .im{border-start-start-radius:0;border-end-start-radius:120px;aspect-ratio:1.25}
+html[data-h] .lvl .in{margin-top:22px}html[data-h] .lvl .in::before{content:none}
+html[data-h] .days{border:0;gap:6px;padding:0 20px}
+html[data-h] .days button{border-radius:99px;background:var(--up);min-height:84px;flex-basis:54px;padding:10px 0}
+html[data-h] .days button[aria-pressed=true]{background:var(--acc);color:var(--on);box-shadow:none}html[data-h] .days button[aria-pressed=true] b{color:var(--on)}
+html[data-h] .days i{top:auto;bottom:6px}html[data-h] .days [aria-pressed=true].mine i{background:var(--on)}
+html[data-h] .ground{border-radius:0 0 0 72px}html[data-h] .crt{border-radius:6px}
+html[data-h] .slot[aria-pressed=true]{border-radius:99px;margin:0 -10px;padding:0 16px}
+html[data-h] .pass{background:var(--hb);color:var(--hi);border-radius:28px 28px 28px 96px;--text:var(--hi);--soft:var(--hi)}
+html[data-h] .pass::after{content:none}html[data-h] .pass .ph{inset:auto;inset-inline-end:-46px;top:-40px;width:210px;height:210px;border-radius:50%;background:var(--mid) var(--im) var(--ps,50% 40%)/cover no-repeat;z-index:-1}
+html[data-h] .pass .ph.ball{background:var(--ob) center/contain no-repeat}
+html[data-h] .pass .ticks i{background:var(--hi)}html[data-h] .pass .ticks i.u{background:color-mix(in srgb,var(--hi) 26%,transparent)}
+html[data-h] .won .top{background:var(--hb);color:var(--hi);border-end-end-radius:96px}html[data-h] .won .sub{text-shadow:none}html[data-h] .tickbig{color:var(--hi)}
+html[data-h] .won .ph{inset:auto;inset-inline-end:-60px;top:90px;width:300px;height:300px;border-radius:50%;background:var(--mid) var(--im) var(--ps,50% 40%)/cover no-repeat;z-index:-1}
+html[data-h] .won .ph.ball{background:var(--ob) center/contain no-repeat}
+html[data-h] .pick button{border-radius:22px}
+html[data-h] .ev{border-radius:14px}[data-lt] .ev:not(.bk):not(.new){color:#fff}[data-lt] .ev:not(.bk):not(.new) b{color:#fff}
+[data-lt] .find{box-shadow:inset 0 0 0 1.5px var(--line)}[data-lt] #toast{background:var(--b-ink);color:var(--base)}
+html[data-h] .tabs{bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:440px;border:0;border-radius:99px;padding:6px;background:var(--tb);box-shadow:0 14px 30px -12px rgb(0 0 0/.5)}
+html[data-h] .tabs button{min-height:58px;border-radius:99px;color:color-mix(in srgb,var(--ti) 74%,var(--tb));gap:3px}
+html[data-h] .tabs [aria-current]{background:var(--ta);color:var(--to2)}
+html[data-h] .cta{bottom:calc(92px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:440px;border-radius:99px;padding:8px 8px 8px 24px;padding-inline:26px 8px;box-shadow:0 14px 30px -14px rgb(0 0 0/.5)}
+html[data-h] #toast{bottom:calc(104px + env(safe-area-inset-bottom));border-radius:99px;padding:14px 24px}
+@media (min-width:480px){.h-moon .md{margin-inline-start:-60px}}
+@media (max-height:800px){.h-ball .ob{width:min(54vw,25svh)}.h-curve .md{height:35svh}.h-moon .md{width:36svh}.h-arch .md{height:33svh;margin-top:8px}html[data-h] .facts{margin:6px 0 14px}html[data-h] .hero{padding-top:10px}}
+@media (max-height:700px){html[data-h] .logo img{height:60px}html[data-h] .hero .btn{min-height:50px}.h-ball .ob{width:22svh}.h-ball .g1{max-height:none}.h-curve .md{height:29svh}.h-moon .md{width:33svh}.h-arch .md{height:27svh}html[data-h] .hero .g1,html[data-h] .hero .g2{zoom:.84}html[data-h] .facts{margin:4px 0 10px}.h-arch .pn{padding-top:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 </style>
 </head>
@@ -392,19 +464,19 @@ const BRANDS={
   'sidekick academy':{f:'sidekick',sq:1,t:1,a:'#FCFCFC',b:'#000000',m:'#4A4A4A'},
   'olympus gymnastics':{f:'olympus',sq:1,a:'#F66F2E',b:'#000000',m:'#974620'},
   'sportstations':{f:'sportstations',sq:1,t:1,n:['سبورت ستيشنز','Sport Stations'],a:'#4AEBB5',b:'#020305',m:'#2F7A62'},
-  'selecao football academy':{f:'selecao',sq:1,n:['أكاديمية السيليساو','Seleção Football Academy'],a:'#F9E606',b:'#0B1531',m:'#224193'},
-  'british football academy':{f:'british',a:'#FCFDFC',b:'#0E1930',m:'#A9212D'},
-  'speed sports academy':{f:'speed',sq:1,a:'#F6835C',b:'#2A0717',m:'#A81A4A'},
-  'das academy':{f:'das',sq:1,a:'#01A1E1',b:'#041638',m:'#082C73'},
-  'psa kuwait':{f:'psa',sq:1,a:'#FDFBF7',b:'#250203',m:'#7A0A0A'},
-  'iba kuwait':{f:'iba',sq:1,a:'#FEFEFE',b:'#101130',m:'#982D22'},
-  'أكاديمية عزم الرياضية':{f:'azm',sq:1,n:['أكاديمية عزم الرياضية','Azm Sports Academy'],a:'#F69433',b:'#0A0706',m:'#933207'},
-  '8 limbs':{f:'limbs',sq:1,a:'#FFFFFF',b:'#000000',m:'#8F1618'},
-  'glory mma gym':{f:'glory',sq:1,a:'#FBFBFB',b:'#060606',m:'#9E1218'},
-  'absoluto kuwait':{f:'absoluto',a:'#FFFFFF',b:'#0E0E0E',m:'#444444'},
-  'فيوتشر سبورت أكاديمي':{f:'future',sq:1,n:['فيوتشر سبورت أكاديمي','Future Sports Academy'],a:'#409CB9',b:'#121112',m:'#1F6A85'},
-  'فيجن سبورت أكاديمي':{f:'vision',sq:1,n:['فيجن سبورت أكاديمي','Vision Soccer Academy'],a:'#FFFFFF',b:'#000000',m:'#444444'},
-  'leaders sports academy':{f:'leaders',sq:1,a:'#FDB704',b:'#1F0801',m:'#B02F05'}};
+  'selecao football academy':{f:'selecao',h:'ball',lt:1,ink:'#0B1531',base:'#fff',hb:'#F9E606',hi:'#0B1531',acc:'#0B1531',on:'#F9E606',lb:'#fff',sq:1,n:['أكاديمية السيليساو','Seleção Football Academy'],a:'#F9E606',b:'#0B1531',m:'#224193'},
+  'british football academy':{f:'british',h:'moon',base:'#0E1930',hb:'#A9212D',hi:'#FCFDFC',acc:'#FCFDFC',on:'#0E1930',im:'football-2',ps:'32% 60%',zs:'250%',a:'#FCFDFC',b:'#0E1930',m:'#A9212D'},
+  'speed sports academy':{f:'speed',h:'curve',lt:1,ink:'#2A0717',base:'#fff',hb:'#fff',hi:'#2A0717',acc:'#A81A4A',on:'#fff',im:'football-2',ps:'40% 70%',sq:1,a:'#F6835C',b:'#2A0717',m:'#A81A4A'},
+  'das academy':{f:'das',h:'ball',lt:1,ink:'#041638',base:'#fff',hb:'#fff',hi:'#041638',gc:'#01A1E1',acc:'#082C73',on:'#fff',sq:1,a:'#01A1E1',b:'#041638',m:'#082C73'},
+  'psa kuwait':{f:'psa',h:'ball',base:'#250203',hb:'#7A0A0A',hi:'#FDFBF7',acc:'#FDFBF7',on:'#250203',sq:1,a:'#FDFBF7',b:'#250203',m:'#7A0A0A'},
+  'iba kuwait':{f:'iba',h:'ball',lt:1,ink:'#101130',base:'#fff',hb:'#fff',hi:'#101130',gc:'#982D22',acc:'#101130',on:'#fff',sq:1,a:'#FEFEFE',b:'#101130',m:'#982D22'},
+  'أكاديمية عزم الرياضية':{f:'azm',h:'arch',base:'#0A0706',hb:'#F69433',hi:'#0A0706',pb:'#0A0706',pi:'#fff',acc:'#F69433',on:'#0A0706',im:'football',ps:'52% 24%',zs:'170%',sq:1,n:['أكاديمية عزم الرياضية','Azm Sports Academy'],a:'#F69433',b:'#0A0706',m:'#933207'},
+  '8 limbs':{f:'limbs',at:1,h:'night',base:'#000',hb:'#000',hi:'#fff',acc:'#C8201F',on:'#fff',im:'martial',ps:'34% 74%',zs:'185%',sq:1,a:'#FFFFFF',b:'#000000',m:'#8F1618'},
+  'glory mma gym':{f:'glory',at:1,h:'moon',base:'#060606',hb:'#060606',hi:'#FBFBFB',acc:'#D3171C',on:'#fff',im:'martial-2',ps:'60% 60%',sq:1,a:'#FBFBFB',b:'#060606',m:'#9E1218'},
+  'absoluto kuwait':{f:'absoluto',h:'arch',lt:1,ink:'#0E0E0E',base:'#fff',hb:'#E9E9E9',hi:'#0E0E0E',pb:'#0E0E0E',pi:'#fff',acc:'#0E0E0E',on:'#fff',ba:'#fff',bo:'#0E0E0E',im:'martial',ps:'40% 50%',a:'#FFFFFF',b:'#0E0E0E',m:'#444444'},
+  'فيوتشر سبورت أكاديمي':{f:'future',h:'curve',base:'#121112',hb:'#1F6A85',hi:'#fff',acc:'#409CB9',on:'#121112',ba:'#fff',bo:'#121112',im:'football',ps:'50% 30%',sq:1,n:['فيوتشر سبورت أكاديمي','Future Sports Academy'],a:'#409CB9',b:'#121112',m:'#1F6A85'},
+  'فيجن سبورت أكاديمي':{f:'vision',h:'ball',lt:1,ink:'#000',base:'#fff',hb:'#fff',hi:'#000',acc:'#000',on:'#fff',sq:1,n:['فيجن سبورت أكاديمي','Vision Soccer Academy'],a:'#FFFFFF',b:'#000000',m:'#444444'},
+  'leaders sports academy':{f:'leaders',h:'arch',lt:1,ink:'#1F0801',base:'#fff',hb:'#fff',hi:'#1F0801',pb:'#FDB704',pi:'#1F0801',acc:'#B02F05',on:'#fff',ba:'#1F0801',bo:'#FDB704',im:'football-2',ps:'36% 78%',zs:'190%',sq:1,a:'#FDB704',b:'#1F0801',m:'#B02F05'}};
 const BR=()=>BRANDS[CFG.n.toLowerCase()];
 const L=(ar,en)=>CFG.l==='ar'?ar:en;
 const T=a=>L(a[0],a[1]);
@@ -419,6 +491,11 @@ function theme(){
   const br=BR(),set=(k,v)=>v?h.style.setProperty(k,v):h.style.removeProperty(k);
   h.toggleAttribute('data-brand',!!br);set('--b-base',br&&br.b);set('--b-mid',br&&br.m);set('--b-on',br&&br.b);
   set('--acc',br?br.a:ACC[CFG.c<0?SP().acc:CFG.c]);h.style.setProperty('--hero',`url(${CFG.s}.webp)`);
+  const w=br&&br.h?br:{};br&&br.h?h.dataset.h=HB():delete h.dataset.h;h.toggleAttribute('data-lt',!!w.lt);h.toggleAttribute('data-at',!!w.at);
+  if(w.h){set('--b-base',w.base);set('--b-ink',w.ink);set('--b-on',w.on);set('--acc',w.acc)}
+  ['hb','hi','gc','pb','pi','ba','bo','ps','zs'].forEach(k=>set('--'+k,w[k]));
+  set('--im',w.h&&`url(${(w.im||'').startsWith(CFG.s)?w.im:CFG.s}.webp)`);set('--ob',w.h&&`url(x/ball-${CFG.s}.webp)`);
+  set('--tb',w.lt?w.ink:w.h&&`color-mix(in srgb,${w.base} 84%,#fff)`);set('--ti',w.h&&'#fff');set('--ta',w.lt?'#fff':w.acc);set('--to2',w.lt?w.ink:w.on);
   document.title=acName()+L(' | نموذج تطبيق',' | App demo');
   $('meta[name=theme-color]').content=getComputedStyle(h).getPropertyValue('--base').trim();
   $('#cz').innerHTML=IC.tune;$('#cz').setAttribute('aria-label',L('خصّص النموذج','Customise the demo'));
@@ -567,10 +644,11 @@ const daySlots=d=>SLOTS.filter(s=>s.days.includes(d.getDay())).sort((a,b)=>a.h-b
 /* ===== Screens ===== */
 let mode='p',tab='home',day=0,q='',fil='all',bc=1,bh=0,rolled=false,at=1;
 const credit=()=>`<p class="fine">${L('نموذج تجريبي، الأسماء والأسعار مو حقيقية','Demo. Names and prices are samples')}</p><div class="rkz-wrap"><a class="rkz" href="https://rakaztech.com" target="_blank" rel="noopener" aria-label="Powered by Rakaz Tech" dir="ltr"><span>Powered by</span><img src="rakaz-logo.png" width="68" height="17" alt="Rakaz Tech"></a></div>`;
-const brand=()=>{const b=BR(),nm=`<span class="brand">${esc(acName())}</span>`;return b?`<span class="logo ${b.sq?'sq':''}"><img src="logos/${b.f}.webp" alt="${b.t?'':esc(acName())}">${b.t?nm:''}</span>`:nm};
+const brand=()=>{const b=BR(),nm=`<span class="brand">${esc(acName())}</span>`;return b?`<span class="logo ${b.sq&&!b.h?'sq':''} ${b.lb?'tabd':''}"><img src="${b.h?'x':'logos'}/${b.f}.webp" alt="${b.t?'':esc(acName())}">${b.t?nm:''}</span>`:nm};
 /* Headline lines sized to fill the width */
+const HB=()=>{const h=(BR()||{}).h||'';return h==='ball'&&!/^(football|basketball)$/.test(CFG.s)?'arch':h},phc=()=>HB()==='ball'?'ball':'';
 const paint=ls=>ls.map(t=>`<span data-fit>${t}</span>`).join('');
-function fit(){const mx=L(80,118);document.querySelectorAll('[data-fit]').forEach(e=>{const w=e.parentElement.clientWidth-6;e.style.display='inline-block';e.style.fontSize='100px';const r=e.offsetWidth;e.style.display='';e.style.fontSize=Math.min(mx,Math.floor(w/r*100))+'px'})}
+function fit(){const mx=L(80,118);document.querySelectorAll('[data-fit]').forEach(e=>{const w=e.parentElement.clientWidth-6;e.style.display='inline-block';e.style.fontSize='100px';const r=e.offsetWidth;e.style.display='';e.style.fontSize=Math.min(+e.dataset.fit||mx,Math.floor(w/r*100))+'px'})}
 const ticks=(left,tot)=>`<span class="ticks" aria-hidden="true">${Array.from({length:tot},(_,i)=>`<i class="${i<left?'':'u'}"></i>`).join('')}</span>`;
 const total=p=>Math.max(PACKS[p.pkg].s,leftOf(p));
 const dateBox=d=>`<span class="date">${T(DSHORT[d.getDay()])}<b>${n(d.getDate())}</b></span>`;
@@ -587,13 +665,12 @@ const path=p=>{const b=SP().belts,l=lvOf(p);return `<ol class="path ${b?'belts':
 const V={
 home(){
   const p=cur(),nx=upcoming(p).find(x=>!x.off),fr=soonFree(),mine=S.players.filter(x=>x.mine),l=leftOf(p),go=!rolled;rolled=true;
-  return `<section class="hero"><div class="ph ${go?'go':''}"></div>
-    <div class="bar">${brand()}<div class="kids" role="group" aria-label="${L('اللاعب','Player')}">${mine.map(x=>`<button data-act="kid" data-v="${x.id}" aria-pressed="${x.id===p.id}">${first(x)}</button>`).join('')}<button class="add" data-act="reg" aria-label="${L('سجّل لاعب','Add player')}">${IC.plus}</button></div></div>
-    ${nx?`<p class="who">${L(`حصة ${first(p)} ${inTxt(nx)}`,`${first(p)}’s session ${inTxt(nx)}`)}</p><h1>${paint([dayName(nx.d),tm(nx.s.h)])}</h1>
+  const H=HB(),bar=`<div class="bar">${brand()}<div class="kids" role="group" aria-label="${L('اللاعب','Player')}">${mine.map(x=>`<button data-act="kid" data-v="${x.id}" aria-pressed="${x.id===p.id}">${first(x)}</button>`).join('')}<button class="add" data-act="reg" aria-label="${L('سجّل لاعب','Add player')}">${IC.plus}</button></div></div>`,ttl=ls=>H==='ball'?`<h1><span class="g1" data-fit="210">${ls[0]}</span><img class="ob ${go?'go':''}" src="x/ball-${CFG.s}.webp" alt="" width="620" height="620"><span class="g2" data-fit>${ls[1]}</span></h1>`:`<h1>${paint(H&&H!=='night'?[ls.join(' ')]:ls)}</h1>`;
+  const body=nx?`<p class="who">${L(`حصة ${first(p)} ${inTxt(nx)}`,`${first(p)}’s session ${inTxt(nx)}`)}</p>${ttl([dayName(nx.d),tm(nx.s.h)])}
     <div class="facts"><div>${L('المكان','Where')}<b>${venue(nx.s.court)}</b></div><div>${L('المدة','Length')}<b>${L('ساعة','60 minutes')}</b></div><div>${L('المجموعة','Group')}<b>${T(GROUPS[nx.s.g].n)}</b></div></div>
     <div class="pair"><button class="btn" data-act="tab" data-v="plan">${L('كل المواعيد','See schedule')}</button><button class="btn line" data-act="sess" data-s="${nx.s.id}" data-d="${iso(nx.d)}">${L('ما نقدر نحضر','Can’t make it')}</button></div>`
-    :`<p class="who">${L('خلصت حصص '+first(p),first(p)+' has no sessions left')}</p><h1>${paint(L(['جدد','الاشتراك'],['Renew','and play']))}</h1><div class="facts"><div>${L('جدد ويبقى نفس الوقت محجوز.','Renew to keep the same time.')}</div></div><button class="btn" data-act="renew">${L('جدد الاشتراك','Renew membership')}</button>`}
-  </section>
+    :`<p class="who">${L('خلصت حصص '+first(p),first(p)+' has no sessions left')}</p>${ttl(L(['جدد','الاشتراك'],['Renew','and play']))}<div class="facts"><div>${L('جدد ويبقى نفس الوقت محجوز.','Renew to keep the same time.')}</div></div><button class="btn" data-act="renew">${L('جدد الاشتراك','Renew membership')}</button>`;
+  return `<section class="hero ${H?'h-'+H:''}">${H?'':`<div class="ph ${go?'go':''}"></div>`}${bar}${H&&H!=='ball'?'<div class="md"></div>':''}${H==='arch'?`<div class="pn">${body}</div>`:body}</section>
   <section><button class="left" data-act="tab" data-v="sub"><span class="big">${l}</span><span><p>${unitLeft(l)}</p><small>${L(`من ${n(total(p))} هالشهر`,`of ${total(p)} this month`)}</small></span>${ticks(l,total(p))}</button>
   <button class="sw" role="switch" aria-checked="${!S.mute}" data-act="bell"><span><b>${L('تذكير الحصة','Session reminder')}</b><small>${L('قبل كل حصة بساعة','One hour before each session')}</small></span><span class="k" aria-hidden="true"><i></i></span></button></section>
   <section class="lvl"><img class="im" src="${CFG.s}-2.webp" alt="" loading="lazy" width="800" height="600"><div class="in"><h2>${L('مستوى '+first(p),first(p)+'’s level')}</h2><p>${L('المدرب يحدّثه وانت تشوفه أول بأول.','The coach updates it and you see it right away.')}</p>${path(p)}</div></section>
@@ -625,7 +702,7 @@ sub(){
   const p=cur(),s=slot(p.slot),st=statusOf(p),l=leftOf(p),pays=S.log.filter(x=>x.pid===p.id);
   if(p.id==='me1')pays.push({pkg:'k12',p:PACKS.k12.p,m:'knet',d:iso(addD(new Date(),-9))});
   return `<section><h1 class="page-h">${L('الاشتراك','Membership')}</h1>
-  <div class="pass"><div class="ph"></div>${brand()}<div class="row"><span class="big">${l}</span><span><p>${esc(nm(p))}</p><small>${unitLeft(l)} ${L('من','of')} ${n(total(p))}</small></span></div>${ticks(l,total(p))}</div>
+  <div class="pass"><div class="ph ${phc()}"></div>${brand()}<div class="row"><span class="big">${l}</span><span><p>${esc(nm(p))}</p><small>${unitLeft(l)} ${L('من','of')} ${n(total(p))}</small></span></div>${ticks(l,total(p))}</div>
   <button class="btn" data-act="renew" style="margin-top:16px">${L('جدد الاشتراك','Renew membership')}</button></section>
   <section style="margin-top:18px"><div class="kv"><span>${L('الباقة','Plan')}</span><span>${T(PACKS[p.pkg].n)}</span></div><div class="kv"><span>${L('الحالة','Status')}</span><span class="tag ${st[0]||'me'}">${st[1]}</span></div><div class="kv"><span>${L('المجموعة','Group')}</span><span>${T(GROUPS[s.g].n)}</span></div>
   ${slotsOf(p).map(x=>`<div class="kv"><span>${daysTxt(x)}</span><span>${tm(x.h)}${cm()}${venue(x.court)}</span></div>`).join('')}</section>
@@ -769,7 +846,7 @@ pay(){
 },
 done(){
   const p=P(R.id),up=!R.book&&upcoming(p).find(u=>!u.off),x=PACKS[R.pkg],b=R.book,v=b&&T(SP().v)+' '+b.c;
-  return `<div class="sheet full won" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="top"><div class="ph go"></div>${brand()}<svg class="tickbig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.500l6 6L21 6"/></svg><h2 id="dt" style="margin-top:auto">${paint(b?L([v,'صار لك'],[v,'is yours']):R.renew?L(['نفس الوقت','الشهر الجاي'],['Same time','next month']):L(['حياك',first(p)],['Welcome,',first(p)]))}</h2><p class="sub">${b?`${dayName(new Date(b.d+'T00:00'))} ${L('الساعة','at')} ${tm(b.h)}`:up?`${R.renew?L('الحصة الجاية ','Next session '):L('أول حصة ','First session ')}${dayMid(up.d)}${cm()}${dateTxt(up.d)} ${L('الساعة','at')} ${tm(up.s.h)}`:''}</p></div>
+  return `<div class="sheet full won" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="top"><div class="ph go ${phc()}"></div>${brand()}<svg class="tickbig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.500l6 6L21 6"/></svg><h2 id="dt" style="margin-top:auto">${paint(b?L([v,'صار لك'],[v,'is yours']):R.renew?L(['نفس الوقت','الشهر الجاي'],['Same time','next month']):L(['حياك',first(p)],['Welcome,',first(p)]))}</h2><p class="sub">${b?`${dayName(new Date(b.d+'T00:00'))} ${L('الساعة','at')} ${tm(b.h)}`:up?`${R.renew?L('الحصة الجاية ','Next session '):L('أول حصة ','First session ')}${dayMid(up.d)}${cm()}${dateTxt(up.d)} ${L('الساعة','at')} ${tm(up.s.h)}`:''}</p></div>
   <div class="btm"><div class="rec"><div class="kv"><span>${b?L('النوع','Type'):L('الباقة','Plan')}</span><span>${T(x.n)}</span></div><div class="kv"><span>${L('المدفوع','Paid')}</span><span>${kd(x.p)}${cm()}${T(PAY[R.m])}</span></div></div><button class="btn" data-act="fin" data-v="p">${L('تم','Done')}</button><button class="btn line" data-act="fin" data-v="a">${L('شوفها من جهة الإدارة','See it as Admin')}</button></div></div>`;
 }};
 const gnote=g=>`<p class="note"><span>${L(`مجموعة <b>${T(GROUPS[g].n)}</b>`,`<b>${T(GROUPS[g].n)}</b> group`)}${cm()}${T(GROUPS[g].age)}</span></p>`;
